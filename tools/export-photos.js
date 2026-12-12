@@ -3,7 +3,7 @@
    MVHA photograph export
    --------------------------------------------------------------------------
    Gathers every picture the website still loads from the old WordPress
-   server, downloads a copy, writes a catalogue of everything we know about
+   server, downloads a copy, writes a catalog of everything we know about
    each one, and puts the lot in a single .zip.
 
    Run it with:   node tools/export-photos.js
@@ -48,9 +48,9 @@ const slides = read('slider.json').slides || [];
 
 const items = new Map();   // url -> record
 
-/* A picture can turn up more than once — catalogued as a photograph, and
+/* A picture can turn up more than once — cataloged as a photograph, and
    again as it is used inside a page. The first description wins: what the
-   catalogue says about a photograph is better than the alt text written for
+   catalog says about a photograph is better than the alt text written for
    one page, and a photograph does not stop being one because a page uses it.
    Only blanks are filled in, and the list of pages always accumulates. */
 function add(url, rec) {
@@ -151,7 +151,7 @@ async function main() {
   let got = 0, failed = [];
 
   if (CATALOGUE_ONLY) {
-    console.log(`\nWriting the catalogue for ${all.length} pictures. No downloading.\n`);
+    console.log(`\nWriting the catalog for ${all.length} pictures. No downloading.\n`);
   } else {
     console.log(`\nDownloading ${all.length} pictures from the old WordPress server...\n`);
   }
@@ -179,7 +179,7 @@ async function main() {
     }
   }
 
-  /* ---- 5. The catalogue ---- */
+  /* ---- 5. The catalog ---- */
 
   const csv = ['File,Kind,Title,Date,Decade,Topic,Caption,Credit,Possibly already at the Internet Archive,Used on']
     .concat(all.map(r => [
@@ -207,7 +207,7 @@ async function main() {
     console.log(`\n  Made mvha-photographs.zip (${mb} MB) in the project folder.`);
   } catch (e) {
     console.log('\n  Could not make the .zip (' + e.message + ').');
-    console.log('  The pictures and the catalogue are in the photo-export folder.');
+    console.log('  The pictures and the catalog are in the photo-export folder.');
   }
 
   console.log(`\n  ${got} of ${all.length} pictures downloaded.`);
@@ -244,11 +244,11 @@ Made by \`tools/export-photos.js\` on ${new Date().toISOString().slice(0, 10)}.
 
 The Association's photographs fall into two groups.
 
-**The large group is safe.** About thirteen hundred photographs were digitised
+**The large group is safe.** About thirteen hundred photographs were digitized
 through California Revealed and are held permanently at the Internet Archive,
 in two collections — the City of Mountain View Public Library's, and the
 Association's own. The website does not store copies of those: it shows the
-Internet Archive's thumbnail and links to the item. They are catalogued in
+Internet Archive's thumbnail and links to the item. They are cataloged in
 \`data/photos-ia.json\`.
 
 **This package is the other group.** ${all.length} pictures that the website

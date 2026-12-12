@@ -25,7 +25,7 @@ the editing panel never touches anything except the Association's website.
 If you keep private projects of your own on GitHub, nothing here reads or
 changes them.
 
-GitHub also shows a grey box underneath saying the app is **not owned or
+GitHub also shows a gray box underneath saying the app is **not owned or
 operated by GitHub**, was **created recently**, and has **fewer than 10
 users**. All three are true and none is a problem: the sign-in gatekeeper was
 built for this website alone, by us, and there are only ever going to be a
@@ -35,7 +35,7 @@ not write itself.
 If the screen lists **Organization access** with the Mountain View Historical
 Association beside it, that has to be granted too, or the panel will sign you
 in and then find nothing to edit. If there is a **Grant** button there and it
-does not work for you, that is normal — only an organisation owner can press
+does not work for you, that is normal — only an organization owner can press
 it. Ask Craig, and he can approve it once for everybody.
 
 You can withdraw the whole permission whenever you like: on GitHub,
@@ -108,7 +108,7 @@ scans belong on the Internet Archive or YouTube — upload them there, then
 paste the address into Related materials.
 
 **A box or a map in an article** is written in a form the editor cannot show
-as formatted text. If you see code you do not recognise, leave it alone, or
+as formatted text. If you see code you do not recognize, leave it alone, or
 switch the box to its plain-text (Markdown) view to edit around it.
 
 ---
@@ -151,7 +151,7 @@ Register button then simply does not appear.
 **Photographs → Photographs → Add Photograph.**
 
 Most of the pictures on the Photographs page are not here. Around thirteen
-hundred of them were digitised by California Revealed and live permanently at
+hundred of them were digitized by California Revealed and live permanently at
 the Internet Archive; the website simply shows them and links across. Those
 cannot be changed from this panel, and they do not need to be. What you add
 here is the Association's own — photographs given to us, or taken at our own

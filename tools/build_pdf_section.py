@@ -47,7 +47,7 @@ PUBLISHERS = {
 }
 
 # The rest follow the imprint history of the San Jose city and Santa Clara County
-# directory, per Stanford's catalogue record (searchworks.stanford.edu/view/477067),
+# directory, per Stanford's catalog record (searchworks.stanford.edu/view/477067),
 # which states plainly: "Publishers: 1907/08-1925, Polk-Husted directory Co;
 # 1926- R. L. Polk & Co.", and that the series was "Preceded by San Jose city
 # directory, including Santa Clara County, published by F. M. Husted."
@@ -125,7 +125,7 @@ SCAN_PROV = "Scanned from the original volume."
 # put the changeover at 1962; it is actually 1950.
 LAST_EXCERPT_YEAR = 1949
 
-# Parent volume titles, from Stanford's catalogue record for the series.
+# Parent volume titles, from Stanford's catalog record for the series.
 PARENT_TITLES = [
     (1926, "Polk's San Jose City and Santa Clara County Directory"),
     (1907, "Polk-Husted Directory Co.'s San Jose City and Santa Clara County Directory"),

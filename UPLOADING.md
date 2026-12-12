@@ -111,7 +111,7 @@ Visit **https://dougnorris.com/mvhistory/**
 Check a few things:
 
 - The homepage appears with the green header.
-- **History → Historical Directories** shows the three grey filter buttons
+- **History → Historical Directories** shows the three gray filter buttons
   (*Show all*, *Businesses with addresses*, *Residences with addresses*) and,
   further down, **Browse the scanned directories** — 65 year tiles. Those tiles
   link to the Internet Archive and **will not work until the scans are uploaded

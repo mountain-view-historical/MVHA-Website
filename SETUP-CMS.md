@@ -70,7 +70,7 @@ writes are exactly what you do not want happening on two machines at once.
 
 Because the folder syncs by itself, you do **not** clone the repository on
 the second Mac. It is already there, `.git` and all. Just open GitHub Desktop
-on that machine and it will recognise the folder.
+on that machine and it will recognize the folder.
 
 > **If it ever does go wrong, it is a two-minute fix, not a disaster.**
 > Everything of value is on GitHub. Drag the local folder to the Trash,
@@ -80,8 +80,8 @@ on that machine and it will recognise the folder.
 > never something to fight with.
 
 > **Where this lives now.** The steps below describe setting the site up from
-> nothing, which is how it was first done. Since 2 September 2026 the
-> repository has lived in a GitHub **organisation**, `mountain-view-historical`, rather than under
+> nothing, which is how it was first done. Since September 2, 2026 the
+> repository has lived in a GitHub **organization**, `mountain-view-historical`, rather than under
 > one person's account — that is the only way it can have more than one owner,
 > so that nobody's personal login is a single point of failure. If you are
 > reading this to understand the existing setup rather than to build a new one,
@@ -90,12 +90,12 @@ on that machine and it will recognise the folder.
 >
 > Two things follow from that arrangement and are easy to trip over:
 >
-> - **New organisations block third-party sign-in apps by default.** If `/admin`
->   refuses everyone after a change to the organisation, approve the gatekeeper
->   under organisation **Settings → Third-party Access**.
+> - **New organizations block third-party sign-in apps by default.** If `/admin`
+>   refuses everyone after a change to the organization, approve the gatekeeper
+>   under organization **Settings → Third-party Access**.
 > - **Cloudflare's GitHub connection is installed per account.** If deployments
->   stop after a repository moves, Cloudflare needs authorising for the
->   organisation and the Worker's build settings re-pointing at the repository.
+>   stop after a repository moves, Cloudflare needs authorizing for the
+>   organization and the Worker's build settings re-pointing at the repository.
 
 ### Then: create the repository
 
@@ -147,7 +147,7 @@ Python folder, the `.zip` packages, and macOS's `.DS_Store` clutter.
 
 ## Step 2 — Put it on the web with Cloudflare
 
-> **A note on the menu.** Cloudflare has reorganised its sidebar since these
+> **A note on the menu.** Cloudflare has reorganized its sidebar since these
 > steps were written. **Workers & Pages** still exists, but it is now nested:
 > look under **Compute** in the left-hand sidebar, in the "Build" group. The **Domains** section is a different thing entirely — it lists
 > domains whose DNS Cloudflare manages, and it is correctly empty until MVHA
@@ -172,7 +172,7 @@ are already in the folder. You do not need to edit either.
 3. On the "Make something new" screen choose **Continue with GitHub**.
    (Ignore the "Continue to Pages" link at the bottom — that is the legacy
    route.)
-4. Authorise Cloudflare and pick the `mvha-website` repository. If it asks
+4. Authorize Cloudflare and pick the `mvha-website` repository. If it asks
    which repositories it may see, make sure `mvha-website` is ticked — a
    private repository will not appear otherwise.
 5. On the build settings screen:
@@ -363,7 +363,7 @@ Go to `https://your-address.workers.dev/admin`.
 You should get a **Sign in with GitHub** button. Sign in, and you should see
 sections for Articles, Events, Photographs, the Board of Directors and more.
 
-Make a small change — add a full stop somewhere — and press **Publish**.
+Make a small change — add a period somewhere — and press **Publish**.
 Then watch **Compute → Workers & Pages → your project → Deployments** in Cloudflare:
 a new build starts within a few seconds and the change is live when it
 finishes.

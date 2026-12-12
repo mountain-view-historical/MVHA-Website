@@ -90,7 +90,7 @@ the editing panel shows up without a rebuild, and a page per event would only
 exist after one.
 
 `annual` is the short list of yearly community events, and `archive` is the
-record of earlier quarterly programmes, kept as plain lines of text by year.
+record of earlier quarterly programs, kept as plain lines of text by year.
 
 ### Photographs
 
@@ -122,14 +122,14 @@ Copy an existing block and change the values:
 
 The Photographs page shows two things at once. `data/photos.json`, above, is
 the Association's own list — the one the editing panel writes to. Beside it
-sits `data/photos-ia.json`, a catalogue of the thirteen hundred photographs
-digitised through California Revealed, which are held by the Internet Archive
+sits `data/photos-ia.json`, a catalog of the thirteen hundred photographs
+digitized through California Revealed, which are held by the Internet Archive
 in two collections: the City library's and our own.
 
 We keep no copy of those pictures. The page shows the Archive's thumbnail and
 links to the item there. That is deliberate: the photographs outlive any
 website, we store and pay for nothing, and the visitor always reaches the full
-catalogue record.
+catalog record.
 
 **Do not edit `data/photos-ia.json` by hand.** It is generated:
 
@@ -137,7 +137,7 @@ catalogue record.
 node tools/ia/build-photos.js
 ```
 
-That reads `tools/ia/ia-photos-source.csv` — the catalogue export — and writes
+That reads `tools/ia/ia-photos-source.csv` — the catalog export — and writes
 the JSON. Everything else is worked out there: which shelf a photograph goes on
 (from its title, using the list of patterns near the top of the script), how
 its date should read, and the three Internet Archive addresses, which are built
@@ -209,7 +209,7 @@ Only `title` and `summary` are really needed. Everything else is optional:
   and in search; this just stops the menu growing without limit.
 - **`related`** becomes a "Related materials" panel of cards under the
   article. An Internet Archive item shows its thumbnail; a PDF, a newsletter,
-  a video or a recording is labelled as such. Files uploaded in the panel go
+  a video or a recording is labeled as such. Files uploaded in the panel go
   to `assets/documents/`. Keep them under 25 MB — that is Cloudflare's limit
   for a single file — and put recordings and big scans on the Internet
   Archive instead.
@@ -541,11 +541,11 @@ those Stripe pages are the only thing kept here, in `data/payments.json`, and
 they are meant to be public. **PAYMENTS.md** explains how to create the links,
 what each one is for, and how to look after them afterwards.
 
-**The volunteer and contact forms** still open the visitor's email programme
+**The volunteer and contact forms** still open the visitor's email program
 with the details filled in. That needs no server and costs nothing, but it is
 clumsy on some devices. When you are ready to improve them, point the form's
 `action` at **Formspree** or a similar service and submissions arrive by
-email instead; their free tiers cover an organisation this size.
+email instead; their free tiers cover an organization this size.
 
 ---
 
@@ -561,7 +561,7 @@ into `photo-export/`, with `README.md` and `catalogue.csv` describing each
 one, and a `mvha-photographs.zip` beside `index.html`.
 
 That package is also the shape you would want for uploading them to the
-Association's own Internet Archive collection — the catalogue notes which
+Association's own Internet Archive collection — the catalog notes which
 pictures are credited to somebody else and which may already be there. The
 export folder and the zip are deliberately kept out of the repository and off
 the live site.
@@ -587,8 +587,8 @@ index.html, about.html, ...     The built site. Do not edit these directly —
 sitemap.xml, robots.txt         Generated. For search engines.
 _redirects, .htaccess           Old WordPress URLs → new pages.
 
-assets/css/site.css             All styling. Colours and fonts are at the top.
-assets/js/site.js               All behaviour. Renders the data files.
+assets/css/site.css             All styling. Colors and fonts are at the top.
+assets/js/site.js               All behavior. Renders the data files.
 assets/images/                  Local image copies (after localise-images.sh).
 
 admin/index.html                The editing panel at /admin. See SETUP-CMS.md.
@@ -604,7 +604,7 @@ data/slider.json                The pictures that slide across the home page.
                                 Edit freely, or in /admin.
 data/payments.json              The Stripe pages the Donate and Membership
                                 buttons lead to. See PAYMENTS.md.
-data/photos-ia.json             Generated. The Internet Archive catalogue —
+data/photos-ia.json             Generated. The Internet Archive catalog —
                                 run tools/ia/build-photos.js, do not edit.
 data/timeline.json              City timeline. Edit freely.
 data/board.json                 Board of Directors. Edit freely.
@@ -615,13 +615,13 @@ data/directory_index.json       188,244 city directory listings, 1870–1968.
 data/pages.json                 Search index for the regular pages.
 
 tools/build.js                  Builds the pages. Also holds the navigation.
-tools/ia/build-photos.js        Turns the Internet Archive catalogue export
+tools/ia/build-photos.js        Turns the Internet Archive catalog export
                                 into data/photos-ia.json.
 tools/ia/ia-photos-source.csv   That export. The only file to edit if a
                                 photograph's title or description is wrong.
 tools/check.js                  Link and data checker.
 tools/export-photos.js          Downloads every picture still held on the old
-                                WordPress server, writes a catalogue of what
+                                WordPress server, writes a catalog of what
                                 is known about each, and zips the lot.
 tools/package.js                Builds the upload .zip.
 tools/index_newsletters.py      Reads the newsletter PDFs: full text for search,
@@ -632,13 +632,13 @@ tools/content/                  The page wording. This is what you edit.
 tools/content/articles/         Articles, one Markdown file each.
 ```
 
-## Colours and fonts
+## Colors and fonts
 
 Open `assets/css/site.css`. Everything is defined in the `:root` block at the
 very top — change a value once and it updates across the whole site.
 
 ```
---green   #2f5d50    Primary brand colour
+--green   #2f5d50    Primary brand color
 --clay    #b4642c    Accent (apricot / orchard)
 --paper   #faf8f4    Page background
 --ink     #1c1a17    Body text

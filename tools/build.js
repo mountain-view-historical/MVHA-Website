@@ -745,7 +745,7 @@ function plainText(html) {
 
    A related item that points at an Internet Archive item, at a photograph on
    our own Photos page, or at a picture, shows a thumbnail. A PDF, a video and
-   a newsletter are labelled as such, so a reader knows what they are opening.
+   a newsletter are labeled as such, so a reader knows what they are opening.
    ========================================================================== */
 
 const ARTICLES_SRC = path.join(CONTENT, 'articles');

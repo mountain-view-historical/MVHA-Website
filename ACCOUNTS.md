@@ -42,7 +42,7 @@ every time — more interruption than the thing you were trying to save them.
 
 **Nobody can tell who did what.** Stripe records team activity per person and
 keeps it for 180 days. Under a shared login everything reads as the owner. For
-an organisation where the account can move money, the board wants that record
+an organization where the account can move money, the board wants that record
 to say who actually did it — as much to protect the owner as anyone.
 
 **You lose access without warning.** Passwords get changed. Owners step back
@@ -100,7 +100,7 @@ That is a real separation: someone in this role can set up and run the giving,
 and cannot get money out of the account.
 
 **Two things it can't do that you will want.** It cannot set the branding (the
-logo and colour on the payment page) or edit the public business details (the
+logo and color on the payment page) or edit the public business details (the
 name that appears on receipts and bank statements). Those need an
 Administrator. They are one-off jobs of about five minutes, so the tidiest
 answer is to ask the owner to do those two themselves, or to give you
@@ -143,7 +143,7 @@ learn theirs.
 > anything.
 >
 > Two small jobs that need your own login rather than mine, if you don't mind:
-> setting the logo and colour under Settings → Business → Branding, and
+> setting the logo and color under Settings → Business → Branding, and
 > checking that Settings → Business → Public details says "Mountain View
 > Historical Association" — that's the name donors see on their bank statement.
 >
@@ -247,9 +247,9 @@ account on their own schedule whether or not anybody signs in.
 
 **HostGator.** They have a documented recovery process, including one for a
 deceased account holder. To become the Primary Contact you need a
-government-issued photo ID of the person asking, **plus two organisational
+government-issued photo ID of the person asking, **plus two organizational
 documents** — letters of incorporation, a tax ID or tax exemption certificate,
-a business licence, or a utility bill under 90 days old. The address on those
+a business license, or a utility bill under 90 days old. The address on those
 documents has to match the address on the account. Changing the contact
 details also triggers a **60-day ICANN lock** during which the domain cannot
 be transferred away, and that cannot be waived.
@@ -262,7 +262,7 @@ provided somebody can lay hands on the paperwork.
 These are more likely than the ownership problem, and they are cheaper to fix.
 
 **The renewal card.** If hosting and the domain renew against the President's
-personal credit card, that card is cancelled when their estate is settled. The
+personal credit card, that card is canceled when their estate is settled. The
 renewal fails, the site goes down, and the domain can lapse — and a lapsed
 domain is the one loss that may be permanent. **Pay from an Association bank
 account or card, not a personal one**, and put the renewal dates in the board
@@ -309,7 +309,7 @@ anything changes:
 | HostGator | The old WordPress site | | | | | |
 | Domain registration | mountainviewhistorical.org | | | | | |
 | Cloudflare | The new website | | | | | |
-| GitHub organisation | The website's files | | | | n/a | n/a |
+| GitHub organization | The website's files | | | | n/a | n/a |
 
 Recovery codes: held by ______. Incorporation and tax documents: held by
 ______.
@@ -319,11 +319,11 @@ ______.
 ## The wider point
 
 Every one of these accounts is currently one person deep, and that includes
-the ones set up for the new site. The GitHub organisation and the Cloudflare
+the ones set up for the new site. The GitHub organization and the Cloudflare
 account are registered to `mvha@thenorrises.com` — an address on a private
 domain, not one the Association owns or controls. That is the same fault this
 document is about, pointed at the website rather than at the President, and it
 should be fixed the same way.
 
-An organisation founded in 1954 should not be able to lose its history because
+An organization founded in 1954 should not be able to lose its history because
 one volunteer changed jobs, moved away, or died.

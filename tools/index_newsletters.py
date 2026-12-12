@@ -319,7 +319,7 @@ def collect_spans(reader):
         except Exception:
             continue
 
-        # Join neighbouring pieces set at the same size into one line.
+        # Join neighboring pieces set at the same size into one line.
         for size, text in parts:
             if spans and spans[-1][0] == size:
                 spans[-1] = (size, spans[-1][1] + text)
@@ -362,7 +362,7 @@ def headings_by_size(spans):
 def headings_by_style(raw_pages):
     """
     Fallback for PDFs whose type sizes are unreadable: look at how lines are
-    written instead. Headlines are short, capitalised and unpunctuated.
+    written instead. Headlines are short, capitalized and unpunctuated.
     """
     found, seen = [], set()
 

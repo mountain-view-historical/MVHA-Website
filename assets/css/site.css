@@ -2,12 +2,12 @@
    Mountain View Historical Association
    site.css — single stylesheet for the whole site
    --------------------------------------------------------------------------
-   Editing colours or fonts? Everything lives in the :root block below.
+   Editing colors or fonts? Everything lives in the :root block below.
    Change a value once and it updates across every page.
    ========================================================================== */
 
 :root {
-  /* ---- Colour ---- */
+  /* ---- Color ---- */
   --paper:        #faf8f4;   /* page background — warm archival paper */
   --paper-2:      #f2ede4;   /* alternating section background */
   --card:         #ffffff;
@@ -1116,7 +1116,7 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 /* ==========================================================================
    Home page photographs
    --------------------------------------------------------------------------
-   A full-width band across the top of the page: one photograph centred and
+   A full-width band across the top of the page: one photograph centered and
    captioned, the ones either side of it running off both edges of the screen,
    stepping along one at a time.
 
@@ -1153,7 +1153,7 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 /* Every picture is shown at its own brightness, the ones at the edges
    included. It is the caption, not a dimming, that marks the middle one. */
 
-/* Only the centred picture is captioned. */
+/* Only the centered picture is captioned. */
 .slider-caption {
   position: absolute; left: 0; right: 0; bottom: 0;
   z-index: 2;
