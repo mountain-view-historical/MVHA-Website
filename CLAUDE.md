@@ -1,6 +1,6 @@
 # MVHA Website — context for Claude
 
-Read this first. It is the state of the project as of **2 September 2026**,
+Read this first. It is the state of the project as of **September 2, 2026**,
 written so a new session on a different computer can pick up without Craig
 having to re-explain anything.
 
@@ -11,7 +11,7 @@ having to re-explain anything.
 A static rebuild of **mountainviewhistorical.org**, replacing WordPress, for
 the Mountain View Historical Association — a volunteer-run 501(c)(3). Craig
 Norris built it. The board will eventually maintain it, which is why every
-decision favours "still works in five years with nobody technical around"
+decision favors "still works in five years with nobody technical around"
 over "clever".
 
 There is no database, no server, no CMS software to patch. The site is plain
@@ -26,7 +26,7 @@ files. Content lives in `data/*.json` and `tools/content/`.
 | Repository | github.com/mountain-view-historical/mvha-website — **public**, deliberately (SETUP-CMS.md step 5: nothing in it is not already published on the web, and the OAuth secret lives in the Worker's variables, not the repo). Earlier versions of this file said "private"; that was wrong. |
 | Sign-in gatekeeper | https://sveltia-cms-auth.mvha.workers.dev |
 | Cloudflare | separate MVHA account, subdomain `mvha.workers.dev` |
-| GitHub | organisation `mountain-view-historical`. `MVHA-admin` is the account that created it and still owns the sign-in gatekeeper repo. |
+| GitHub | organization `mountain-view-historical`. `MVHA-admin` is the account that created it and still owns the sign-in gatekeeper repo. |
 | Old GoDaddy test copy | dougnorris.com/mvhistory (manual zip upload, still in use) |
 
 The real domain has **not** moved. This is a proof of concept to show the
@@ -69,7 +69,7 @@ panel commits to GitHub, which triggers a rebuild — live in a minute or two.
   self-contained inside `build.js` — deliberately no npm dependency, so
   `Rebuild Website.command` works with nothing installed. News & Stories
   (`tools/content/posts/`, `news/`, `data/posts.json`) was removed on
-  18 November 2026 at Craig's request: it had two posts and duplicated
+  November 18, 2026 at Craig's request: it had two posts and duplicated
   Events, Articles and the newsletter. `news/*` redirects to Books & Articles.
 - **Articles are build-time too (November 2026).** Longer, lasting pieces
   live in `tools/content/articles/*.md`, edited in `/admin` → Articles, and
@@ -95,11 +95,11 @@ panel commits to GitHub, which triggers a rebuild — live in a minute or two.
   overview, the articles, the three books) and Newsletters.
   There is deliberately no "History" tab — the whole site is about the history
   of Mountain View, so the word carried no information and read as though it
-  meant the history of the Association. Changed 2 September 2026 after board
+  meant the history of the Association. Changed September 2, 2026 after board
   feedback; `archives.html` and `books-articles.html` are the two landing
   pages this added.
 - **Photographs come from the Internet Archive.** `data/photos-ia.json` lists
-  1,298 pictures digitised through California Revealed and held in two IA
+  1,298 pictures digitized through California Revealed and held in two IA
   collections — `mountainviewlibrary` (the City library's) and
   `mountain-view-historical-association` (ours, 77 items). The site stores no
   copies: it shows IA's thumbnail and links to the item. The file is generated
@@ -111,7 +111,7 @@ panel commits to GitHub, which triggers a rebuild — live in a minute or two.
 - **Newsletters live in two files.** `data/newsletters.json` (~18 KB) is the
   list a board member edits at `/admin`; `data/newsletter-text.json` (~950 KB)
   holds only the text extracted from the PDFs and is written solely by
-  `tools/index_newsletters.py`. They were split on 3 September 2026 so that
+  `tools/index_newsletters.py`. They were split on September 3, 2026 so that
   adding an issue through the CMS could not wipe the search index — Sveltia
   rewrites the whole file from the declared fields, and 943 KB of undeclared
   text was too much to risk. `joinNewsletterText()` in `site.js` rejoins them
@@ -185,10 +185,10 @@ the live site. Still to do, roughly in order:
    server, so it cannot be switched off until this is run. The Photographs
    page is no longer part of that problem: it points at the Internet Archive.
 5. **Before the real domain moves** — the website repository now sits in the
-   GitHub organisation `mountain-view-historical` (2 September 2026), which is
+   GitHub organization `mountain-view-historical` (September 2, 2026), which is
    what lets it have more than one owner. Two things still outstanding:
    `sveltia-cms-auth` is still under the personal `MVHA-admin` account and
-   should be transferred to the organisation too, and both the organisation
+   should be transferred to the organization too, and both the organization
    and the Cloudflare account are still registered to `mvha@thenorrises.com`
    rather than an MVHA-owned address.
 
@@ -206,6 +206,11 @@ the live site. Still to do, roughly in order:
 Plain English, written for a non-technical volunteer successor. Short
 sentences. Explain *why*, not just which button. Match the tone of the four
 files above.
+
+**American English throughout** — on the site, in the documentation, in code
+comments and in anything prepared for Craig: organization, color, center,
+program, catalog, and dates as "May 3, 1959". Real names keep their own
+spelling (Shoreline Amphitheatre, Amphitheatre Parkway, City Centre).
 
 Craig pushes back on advice he finds unconvincing, and the pushback is
 usually well-founded — give the reasoning and the alternative, then let him

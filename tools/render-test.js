@@ -148,7 +148,7 @@ async function render(page, query, patch) {
   check('upcoming block renders', upcoming.length > 100);
   check('past events render', doc.querySelectorAll('[data-events-past] .event').length > 5);
   check('annual events render', doc.querySelectorAll('[data-events-annual] .card').length === 3);
-  check('programme archive renders', doc.querySelectorAll('[data-events-archive] li').length > 15);
+  check('program archive renders', doc.querySelectorAll('[data-events-archive] li').length > 15);
   // Looked for anywhere on the page rather than under "upcoming", because
   // whether the one event that has a flyer is still in the future depends on
   // the day this is run.
@@ -246,7 +246,7 @@ async function render(page, query, patch) {
   doc = await render('search.html', '?q=castro');
   const results = doc.querySelectorAll('[data-search-results] li');
   check(`finds results for "castro" (${results.length})`, results.length > 10);
-  check('results are categorised', [...results].some(r => /Photograph|Timeline|Page/.test(r.querySelector('.kind').textContent)));
+  check('results are categorized', [...results].some(r => /Photograph|Timeline|Page/.test(r.querySelector('.kind').textContent)));
   check('search terms are highlighted', doc.querySelector('[data-search-results]').innerHTML.includes('<mark>'));
 
   doc = await render('search.html', '?q=hangar%20one');
@@ -485,18 +485,18 @@ async function render(page, query, patch) {
   check(`renders every picture (${originals.length})`, originals.length === wanted.length);
   check('and three copies in all, so there is a picture either side from the start',
     slides.length === wanted.length * 3);
-  check('the centred picture is in the middle copy, not the first',
+  check('the centered picture is in the middle copy, not the first',
     [...slides].indexOf(doc.querySelector('.slider-slide.is-on')) === wanted.length);
   check('the first picture is the one already in the page',
     slides[wanted.length].querySelector('img').getAttribute('src') === wanted[0].src);
   check('every picture on the current site is here',
     [...originals].map(s => s.querySelector('img').getAttribute('src')).join('|') ===
       wanted.map(w => w.src).join('|'));
-  check('exactly one picture is the centred one',
+  check('exactly one picture is the centered one',
     doc.querySelectorAll('.hero-gallery .slider-slide.is-on').length === 1);
   check('the copies are hidden from screen readers',
     [...doc.querySelectorAll('[data-clone]')].every(s => s.getAttribute('aria-hidden') === 'true'));
-  check('no more than the centred picture can be reached by keyboard',
+  check('no more than the centered picture can be reached by keyboard',
     [...slides].filter(s => s.querySelector('a') && s.querySelector('a').tabIndex === 0).length <= 1);
   check('every real picture has alt text',
     [...originals].every(s => s.querySelector('img').getAttribute('alt')));

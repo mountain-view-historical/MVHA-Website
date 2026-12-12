@@ -3,7 +3,7 @@
 # Export the photographs that exist nowhere else
 # --------------------------------------------------------------------------
 # Downloads every picture the website still loads from the old WordPress
-# server, writes a catalogue of what we know about each one, and puts the lot
+# server, writes a catalog of what we know about each one, and puts the lot
 # in mvha-photographs.zip in the project folder.
 #
 # The thirteen hundred photographs at the Internet Archive are not included —

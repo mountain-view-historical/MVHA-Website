@@ -70,7 +70,7 @@ Sign in at **dashboard.stripe.com** with the Association's Stripe account.
 Two things are worth setting once, because every payment page inherits them:
 
 1. **Settings → Business → Branding.** Upload the MVHA logo and set the button
-   colour to the site's green, `#2f5d50`. Stripe's page will then look like it
+   color to the site's green, `#2f5d50`. Stripe's page will then look like it
    belongs to us.
 2. **Settings → Business → Public details.** Fill in the Association's name,
    `info@mountainviewhistorical.org` and the website address. This is what
@@ -147,7 +147,7 @@ way is to make the first one properly and then duplicate it.
      | Type | Label | Options |
      | --- | --- | --- |
      | Dropdown | Is this a new membership or a renewal? | New membership, Renewal |
-     | Dropdown | Which newsletter would you like? | Digital edition, by email · Print edition, by post · Both · None, thank you |
+     | Dropdown | Which newsletter would you like? | Digital edition, by email · Print edition, by mail · Both · None, thank you |
      | Text *(optional)* | Anyone else in your household this covers | — |
 
    Three is Stripe's limit, which is why the question about volunteering is

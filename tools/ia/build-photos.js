@@ -2,7 +2,7 @@
 /* ==========================================================================
    Internet Archive photographs -> data/photos-ia.json
    --------------------------------------------------------------------------
-   The Mountain View History Center's photographs were digitised through
+   The Mountain View History Center's photographs were digitized through
    California Revealed and are held permanently on the Internet Archive, in
    two collections:
 
@@ -14,7 +14,7 @@
    picture files were added to this folder and why nothing here has to be
    kept in step with the Archive.
 
-   This script turns the catalogue export in ia-photos-source.csv into the
+   This script turns the catalog export in ia-photos-source.csv into the
    file the Photographs page reads. Run it only when that CSV changes:
 
        node tools/ia/build-photos.js
@@ -70,7 +70,7 @@ function parseCsv(text) {
 
 /* ---- Which shelf does a picture belong on? ------------------------------
    The Internet Archive records carry almost no subject headings -- the
-   library catalogued these by title and call number, not by topic. So the
+   library cataloged these by title and call number, not by topic. So the
    topic is worked out from the title, using the list below, in order: the
    first pattern that matches wins. It will not be right every time, but a
    visitor also has the search box, which looks at the whole title and
@@ -121,9 +121,9 @@ function topicFor(row) {
 }
 
 /* ---- Dates --------------------------------------------------------------
-   The catalogue stores an exact date for everything, but for most items only
+   The catalog stores an exact date for everything, but for most items only
    the year is really known and the rest is padded with 1 January. Showing
-   "1 January 1906" for a photograph that is simply "1906" would be a small
+   "January 1, 1906" for a photograph that is simply "1906" would be a small
    untruth repeated a thousand times, so a padded date is shown as the year
    alone. */
 
@@ -170,7 +170,7 @@ rows.forEach(function (row) {
   const topic = topicFor(row);
 
   /* Oral histories are recordings, not photographs. They would show up in the
-     gallery as a row of identical grey placeholders, so they are counted here
+     gallery as a row of identical gray placeholders, so they are counted here
      and the page points at them on the Internet Archive instead. */
   if (topic === 'Oral histories') { oralHistories++; return; }
 

@@ -281,8 +281,8 @@
 
     /* Two sources, one gallery.
        photos.json holds the photographs the Association added itself through
-       the editing panel. photos-ia.json is the catalogue of everything the
-       History Center and the City library digitised through California
+       the editing panel. photos-ia.json is the catalog of everything the
+       History Center and the City library digitized through California
        Revealed, which lives permanently on the Internet Archive -- we keep no
        copy of those and show the Archive's own thumbnail. If either file is
        missing the page still works with the other. */
@@ -1415,7 +1415,7 @@
         '|r\\.?[-\\s]?\\d{1,3}\\s?[a-z]?' +
         '|rear|upstairs|upper|lower' +
         ')$', 'i');
-      // A parenthesised tail: "(Sunnyvale)", "(Los Altos)", "(Lane)", "(Pa)".
+      // A parenthesized tail: "(Sunnyvale)", "(Los Altos)", "(Lane)", "(Pa)".
       // It has to come off BEFORE the unit, or "Cortez Drive apt 1 (Sunnyvale)"
       // keeps its apartment number and files as its own street -- which is how
       // one Sunnyvale street turned into five.
@@ -1782,7 +1782,7 @@
       loadData('articles')
     ]);
 
-    /* The Internet Archive catalogue is fetched separately and folded in with
+    /* The Internet Archive catalog is fetched separately and folded in with
        the Association's own photographs below, so that a search for a family
        name or a street reaches all thirteen hundred of them. */
     const archiveData = await loadData('photos-ia');
@@ -1874,7 +1874,7 @@
       });
     }
 
-    /** Pull a readable snippet out of a long document, centred on the match. */
+    /** Pull a readable snippet out of a long document, centered on the match. */
     function contextSnippet(fullText, terms) {
       if (!fullText) return '';
       var lower = fullText.toLowerCase();
@@ -2096,7 +2096,7 @@
      10. Home page photographs
      --------------------------------------------------------------------
      The band of photographs across the top of the home page. One is
-     centred and captioned; the ones either side of it show at the edges
+     centered and captioned; the ones either side of it show at the edges
      of the screen, and the whole row steps along one picture at a time.
 
      The pictures, their captions and their order all live in
@@ -2178,7 +2178,7 @@
         const on = i === at;
         li.classList.toggle('is-on', on);
         const link = $('a', li);
-        // Only the centred picture, and never a copy, is worth landing on.
+        // Only the centered picture, and never a copy, is worth landing on.
         if (link) link.tabIndex = (on && !li.hasAttribute('data-clone')) ? 0 : -1;
       });
     }

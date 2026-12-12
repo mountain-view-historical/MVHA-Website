@@ -80,7 +80,7 @@ In 1868 at the age of 44 Edward Hawthorne patented the “Nonpareil” Fire Esca
 
 The drawing is a bit difficult to understand — a person using the device lowers themselves in a bag to the ground, sort of like rappelling down a cliff! The apparatus is mounted over the window on the inside of the house.
 
-Hawthorne emigrated from Dublin, Ireland, landing in San Francisco on May 18, 1850 at the age of 26 — most likely drawn by the Gold Rush. We don’t know what he did or where he lived. In 1874 Hawthorne was evidently living in San Francisco. That year he joined as a charter member of the “Territorial Pioneers of California.” This organization was a group whose membership was limited to those who came to California prior to September 9, 1850, the day that California became a state. On the membership roster he listed his occupation as “real estate”. This raises the question — how was he able to invest in real estate? Had he made any income from his invention?
+Hawthorne emigrated from Dublin, Ireland, landing in San Francisco on May 18, 1850, at the age of 26 — most likely drawn by the Gold Rush. We don’t know what he did or where he lived. In 1874 Hawthorne was evidently living in San Francisco. That year he joined as a charter member of the “Territorial Pioneers of California.” This organization was a group whose membership was limited to those who came to California prior to September 9, 1850, the day that California became a state. On the membership roster he listed his occupation as “real estate”. This raises the question — how was he able to invest in real estate? Had he made any income from his invention?
 
 The patent was registered when he lived in Mountain View. In 1868, Mountain View was located on the San Francisco–San Jose Road (or El Camino) near Grant Road. The population was about 300–400 people. After the railroad was established in 1864, the town slowly became centered around the train stop on Castro Street. A hotel and livery stable were built. In 1870 the Weilheimer brothers built the general store at 124 Castro Street.
 
@@ -297,7 +297,7 @@ The type of patent determines how long the patent right lasts. Utility and plant
 
 Unlike other types of intellectual property, where rights attach upon creation and/or use, patent rights only occur after an inventor has filed a patent and the patent has been granted by the United States Patent and Trademark Office. For a patent to be issued, the invention must meet four requirements: (1) it must be able to be used (the invention must work and cannot be just a theory), (2) the inventor must provide a clear description of how to make and use the invention, (3) the invention must be new or novel (something that has not been done before), and (4) the invention must not be obvious.
 
-Patent rights have their origin in the United States Constitution, and George Washington was the first patent examiner. The first patent in the United States was granted to Samuel Hopkins on July 31, 1790 for a process to make potash, an important ingredient in fertilizer.
+Patent rights have their origin in the United States Constitution, and George Washington was the first patent examiner. The first patent in the United States was granted to Samuel Hopkins on July 31, 1790, for a process to make potash, an important ingredient in fertilizer.
 
 ## Sharing the story
 
