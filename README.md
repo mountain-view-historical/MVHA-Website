@@ -523,7 +523,7 @@ page with a 301 redirect, so existing links and search rankings carry over.
 These were external on the old site too and continue to work unchanged:
 
 - **Event registration** — Eventbrite
-- **Newsletters** — no longer external. Every issue from February 1995 on is
+- **Newsletters** — no longer external. Every issue from August 1984 on is
   listed in `data/newsletters.json` with its PDF in `assets/newsletters/`.
   Joomag still carries the 2014-onward issues as flip-through editions, but
   the site no longer links to it: the old link broke, and everything Joomag

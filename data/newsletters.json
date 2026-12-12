@@ -1567,6 +1567,57 @@
         "Membership Report",
         "Life Members"
       ]
+    },
+    {
+      "id": "summer-1985",
+      "title": "Summer 1985",
+      "date": "1985-08-01",
+      "url": "/assets/newsletters/MVHA-Newsletter-1985-08.pdf",
+      "highlights": [
+        "Roman and Medieval Times in the South of France: Ben de Bolt",
+        "Report of the May 5th meeting: Anna Knapp Fitz",
+        "More about Elise Higgins"
+      ]
+    },
+    {
+      "id": "spring-1985",
+      "title": "Spring 1985",
+      "date": "1985-04-01",
+      "url": "/assets/newsletters/MVHA-Newsletter-1985-04.pdf",
+      "highlights": [
+        "Painting Our Past: Anna Knapp Fitz",
+        "History Has a Future: the Witness Tree",
+        "February Highlights: Yvonne Jacobson",
+        "As the Tape Turns",
+        "By-laws Amended",
+        "In Memory Of"
+      ]
+    },
+    {
+      "id": "fall-1984",
+      "title": "Fall 1984",
+      "date": "1984-11-01",
+      "url": "/assets/newsletters/MVHA-Newsletter-1984-11.pdf",
+      "highlights": [
+        "November meeting: Barbara Kinchen shows the Gene Vennum slides",
+        "Longtime Member Passes Away: Eileen (Nell) Berryessa",
+        "Those Were the Days!",
+        "Burdick Honored"
+      ]
+    },
+    {
+      "id": "summer-1984",
+      "title": "Summer 1984",
+      "date": "1984-08-01",
+      "url": "/assets/newsletters/MVHA-Newsletter-1984-08.pdf",
+      "highlights": [
+        "Castro Street Remembered: the August meeting",
+        "Bess Sifert Passes",
+        "Allan B. Cutter",
+        "Glenn Wilson Honored",
+        "Did You Know????",
+        "Member Moving to Idaho"
+      ]
     }
   ]
 }
