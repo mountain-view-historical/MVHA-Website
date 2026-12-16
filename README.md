@@ -66,9 +66,10 @@ event is written once and never has to be moved.
 ```json
 {
   "id": "walking-tour-2026-11",
+  "kind": "tour",
   "title": "Walking Tour of Historic Downtown Mountain View",
   "date": "2026-11-22",
-  "time": "2:00 – 4:00 PM",
+  "time": "2:00–4:00 p.m.",
   "venue": "Centennial Plaza",
   "address": "600 West Evelyn Avenue, Mountain View, CA 94041",
   "description": "One paragraph.\n\nAnd another.",

@@ -156,9 +156,9 @@ collections:
             default: "Events. Add upcoming events to 'upcoming' and move them to 'past' once they have happened. 'date' must be YYYY-MM-DD. 'endDate' is optional. 'registerUrl' is optional — leave it as an empty string to hide the Register button. The page sorts by date automatically and will move an event out of 'upcoming' on screen once the date passes, so you don't have to do it the same day."
 
           - name: registrationUrl
-            label: Eventbrite page
+            label: Walking tour registration page
             widget: string
-            hint: Used by the "Register on Eventbrite" buttons.
+            hint: Where the "Register for a walking tour" button goes. Eventbrite now; paste a new address here if it moves.
 
           - name: events
             label: Events
@@ -175,8 +175,9 @@ collections:
             fields:
               - { name: id, label: Short name (no spaces), widget: string, pattern: ['^[a-z0-9-]+$', 'Lower-case letters, numbers and hyphens only'] }
               - { name: title, label: Title, widget: string }
+              - { name: kind, label: Kind of event, widget: select, default: quarterly, options: [{ label: Quarterly event, value: quarterly }, { label: Walking tour, value: tour }], hint: Decides which part of the Events page it appears in. }
               - { name: date, label: Date, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
-              - { name: time, label: Time, widget: string, required: false, hint: 'For example: 2:00 – 4:00 PM' }
+              - { name: time, label: Time, widget: string, required: false, hint: 'For example: 2:00–4:00 p.m.' }
               - { name: venue, label: Venue, widget: string, required: false }
               - { name: address, label: Address, widget: string, required: false }
               - name: description

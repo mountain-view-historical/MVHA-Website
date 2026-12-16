@@ -557,12 +557,12 @@
      ==================================================================== */
 
   (async function initEvents() {
-    const upcomingMount = $('[data-events-upcoming]');
-    const pastMount = $('[data-events-past]');
+    const upcomingMounts = $$('[data-events-upcoming]');
+    const pastMounts = $$('[data-events-past]');
     const annualMount = $('[data-events-annual]');
     const archiveMount = $('[data-events-archive]');
     const homeMount = $('[data-events-home]');
-    if (!upcomingMount && !pastMount && !annualMount && !archiveMount && !homeMount) return;
+    if (!upcomingMounts.length && !pastMounts.length && !annualMount && !archiveMount && !homeMount) return;
 
     const data = await loadData('events');
     if (!data) return;
@@ -669,21 +669,40 @@
       '</article>';
     }
 
-    const emptyUpcoming = '<div class="empty-state">' +
-      '<p><strong>No events are scheduled right now.</strong></p>' +
-      '</div>';
-
-    if (upcomingMount) {
-      upcomingMount.innerHTML = upcoming.length ? upcoming.map(function (e) { return eventCard(e); }).join('') : emptyUpcoming;
+    function emptyUpcoming(what) {
+      return '<div class="empty-state">' +
+        '<p><strong>No ' + what + ' are scheduled right now.</strong></p>' +
+        '</div>';
     }
+
+    /* Quarterly events and walking tours are listed separately, because people
+       register for them in different places. Each entry says which it is; one
+       that does not is judged by its title. */
+    function kindOf(e) {
+      return e.kind || (/walking tour/i.test(e.title) ? 'tour' : 'quarterly');
+    }
+    function ofKind(list, kind) {
+      return kind ? list.filter(function (e) { return kindOf(e) === kind; }) : list;
+    }
+    const KIND_NAMES = { quarterly: 'quarterly events', tour: 'walking tours' };
+
+    upcomingMounts.forEach(function (mount) {
+      const kind = mount.dataset.eventsUpcoming;
+      const list = ofKind(upcoming, kind);
+      mount.innerHTML = list.length
+        ? list.map(function (e) { return eventCard(e); }).join('')
+        : emptyUpcoming(KIND_NAMES[kind] || 'events');
+    });
+    const tourLink = $('[data-tour-register]');
+    if (tourLink && /^https:\/\//.test(data.registrationUrl || '')) tourLink.href = data.registrationUrl;
     if (homeMount) {
       homeMount.innerHTML = upcoming.length
         ? upcoming.slice(0, 2).map(function (e) { return eventCard(e, { compact: true }); }).join('')
-        : emptyUpcoming;
+        : emptyUpcoming('events');
     }
-    if (pastMount) {
-      pastMount.innerHTML = past.slice(0, 12).map(function (e) { return eventCard(e, { compact: true }); }).join('');
-    }
+    pastMounts.forEach(function (mount) {
+      mount.innerHTML = ofKind(past, mount.dataset.eventsPast).slice(0, 12).map(function (e) { return eventCard(e, { compact: true }); }).join('');
+    });
     if (annualMount) {
       annualMount.innerHTML = (data.annual || []).map(function (a) {
         return '<div class="card"><div class="card-body">' +
@@ -2047,7 +2066,7 @@
             scored.length + ' match' + (scored.length === 1 ? '' : 'es') + ' elsewhere—tick more boxes above.';
         } else {
           summary.textContent = 'No results for “' + query.trim() + '”. Try a broader word, ' +
-            'or search the Historical Directories for a person or address.';
+            'or search the City Directories for a person or address.';
         }
       }
 
