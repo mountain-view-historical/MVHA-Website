@@ -6,7 +6,7 @@
     "Castro family",
     "Transport",
     "Maps & documents",
-    "Association history",
+    "MVHA history",
     "People & portraits"
   ],
   "photos": [
@@ -34,7 +34,7 @@
       "date": "circa 1905 and today",
       "decade": 1900,
       "topic": "Castro Street & downtown",
-      "caption": "A c. 1905 commercial building at 201 Castro Street compared with the same corner in the present day.",
+      "caption": "A circa 1905 commercial building at 201 Castro Street compared with the same corner in the present day.",
       "src": "assets/images/e-c.-1905-building-at-201-Castro-then-and-now..png"
     },
     {
@@ -80,7 +80,7 @@
       "date": "2009",
       "decade": 2000,
       "topic": "Streets & buildings",
-      "caption": "The restored Adobe Building at 157 Moffett Boulevard, home to most of the Association's quarterly meetings.",
+      "caption": "The restored Adobe Building at 157 Moffett Boulevard, home to most of the MVHA's quarterly history events.",
       "src": "assets/images/1200px-2009-0723-CA-MtnViewAdobe.jpg"
     },
     {
@@ -107,7 +107,7 @@
       "date": "built 1931",
       "decade": 1930,
       "topic": "Streets & buildings",
-      "caption": "One of the world's largest freestanding structures, covering eight acres, built to house the airship USS Macon.",
+      "caption": "One of the world's largest freestanding structures, covering eight acres, built to house the airship USS *Macon*.",
       "src": "assets/images/Hanger-one-hanger-1-e1594691504749-1024x821.jpg"
     },
     {
@@ -125,7 +125,7 @@
       "date": "Castro Street campus, 1924–1981",
       "decade": 1920,
       "topic": "Streets & buildings",
-      "caption": "The Castro Street campus of Mountain View Union High School, home of the Eagles. Demolished in 1987; the site is now Eagle Park, Park Place and City Centre.",
+      "caption": "The Castro Street campus of Mountain View Union High School, home of the Eagles. Demolished in 1987; the site is now Eagle Park, Park Place, and City Centre.",
       "src": "assets/images/Mountain-VIew-High-School.png"
     },
     {
@@ -143,7 +143,7 @@
       "date": "1954",
       "decade": 1950,
       "topic": "People & portraits",
-      "caption": "Mountain View in the year the Historical Association was founded, as orchards began giving way to subdivisions.",
+      "caption": "Mountain View in the year the MVHA was founded, as orchards began giving way to subdivisions.",
       "src": "assets/images/Mountain-View-1954.png"
     },
     {
@@ -197,7 +197,7 @@
       "date": "1876",
       "decade": 1870,
       "topic": "Maps & documents",
-      "caption": "An 1876 map of the 'Villa Lands of Mountain View', showing parcels sold off from the Castro family's Rancho Pastoria de las Borregas.",
+      "caption": "An 1876 map of the “Villa Lands of Mountain View,” showing parcels sold off from the Castro family's Rancho Pastoria de las Borregas.",
       "src": "assets/images/Villa-Lands-of-Mountain-View.jpg"
     },
     {
@@ -206,7 +206,7 @@
       "date": "circa 1911",
       "decade": 1910,
       "topic": "Castro family",
-      "caption": "Susan Castro, Crisanto IV Castro, Mercedes Castro and, at back, Frank 'Pancho' Castro in front of Villa Francisca, built in 1911 and named in honor of their mother, Francisca.",
+      "caption": "Susan Castro, Crisanto IV Castro, Mercedes Castro, and, at back, Frank “Pancho” Castro in front of Villa Francisca, built in 1911 and named in honor of their mother, Francisca.",
       "src": "assets/images/6.jpg"
     },
     {
@@ -223,7 +223,7 @@
       "title": "Dedication of the Castro Adobe historic marker",
       "date": "May 3, 1959",
       "decade": 1950,
-      "topic": "Association history",
+      "topic": "MVHA history",
       "caption": "Reverend Father James Doyle and Mercedes Castro at the dedication of a placard marking the site of the first Estrada/Castro adobe, at Central Expressway and Rengstorff Avenue.",
       "src": "assets/images/1959-MVHA_Castro_Adobe_Placard-Fr-Doyle_Mercedes-Castro-713x1024.jpg"
     },
@@ -269,12 +269,12 @@
       "date": "opened 1948",
       "decade": 1940,
       "topic": "Streets & buildings",
-      "caption": "Now named Mariano Castro Elementary School. Renamed in 1959 after residents pointed out that 'Escuela Avenue School' translated to 'School Avenue School'.",
+      "caption": "Now named Mariano Castro Elementary School. Renamed in 1959 after residents pointed out that “Escuela Avenue School” translated to “School Avenue School.”",
       "src": "assets/images/17.jpg"
     },
     {
       "id": "rengstorff-park-bbq",
-      "title": "Rengstorff Park BBQ area",
+      "title": "Rengstorff Park barbecue area",
       "date": "present day",
       "decade": 2010,
       "topic": "Castro family",
@@ -287,7 +287,7 @@
       "date": "present day",
       "decade": 2010,
       "topic": "Castro family",
-      "caption": "A sign near the BBQ area describing the park's connection to the Castro family, including a small map of their rancho.",
+      "caption": "A sign near the barbecue area describing the park's connection to the Castro family, including a small map of their rancho.",
       "src": "assets/images/IMG_2057.jpeg"
     },
     {
@@ -295,17 +295,17 @@
       "title": "An early MVHA meeting",
       "date": "circa 1960",
       "decade": 1960,
-      "topic": "Association history",
+      "topic": "MVHA history",
       "caption": "An early meeting of the Mountain View Pioneer and Historical Association at the Adobe Building.",
       "src": "assets/images/1960s-MVHA-Meeting_Adobe_Building.jpg"
     },
     {
       "id": "mvha-bob-gurr-2016",
-      "title": "Bob Gurr speaks at the MVHA summer BBQ",
+      "title": "Bob Gurr speaks at the MVHA summer barbecue",
       "date": "2016",
       "decade": 2010,
-      "topic": "Association history",
-      "caption": "Original Disneyland Imagineer Bob Gurr speaks at the MVHA's 2016 summer BBQ at the Adobe Building, on his work with Mountain View's Arrow Development.",
+      "topic": "MVHA history",
+      "caption": "Original Disneyland Imagineer Bob Gurr speaks at the MVHA's 2016 summer barbecue at the Adobe Building, on his work with Mountain View's Arrow Development.",
       "src": "assets/images/Mountain-View-Historical-Association-Gathering.jpg"
     },
     {
@@ -313,7 +313,7 @@
       "title": "MVHA board meeting at the History Center",
       "date": "2015",
       "decade": 2010,
-      "topic": "Association history",
+      "topic": "MVHA history",
       "caption": "Board members at the Mountain View History Center on the second floor of the Mountain View Public Library.",
       "src": "assets/images/Mountain-View-Historic-Association-Board-members.jpg"
     },
@@ -322,8 +322,8 @@
       "title": "MVHA at the Santa Clara County Fair",
       "date": "2013",
       "decade": 2010,
-      "topic": "Association history",
-      "caption": "An Association volunteer staffing the MVHA exhibit at the Santa Clara County Fair.",
+      "topic": "MVHA history",
+      "caption": "An MVHA volunteer staffing an exhibit at the Santa Clara County Fair.",
       "src": "assets/images/Exibit-volunteer.jpg"
     },
     {
@@ -331,8 +331,8 @@
       "title": "MVHA in the community",
       "date": "2016",
       "decade": 2010,
-      "topic": "Association history",
-      "caption": "Association volunteers sharing Mountain View history at a local community event.",
+      "topic": "MVHA history",
+      "caption": "MVHA volunteers sharing Mountain View history at a local community event.",
       "src": "assets/images/12990858_992019684217247_1409738173237841568_n.jpg"
     },
     {
@@ -340,7 +340,7 @@
       "title": "The Eagle has landed",
       "date": "December 2023",
       "decade": 2020,
-      "topic": "Association history",
+      "topic": "MVHA history",
       "caption": "A bronze sculpture of an eagle mounted to the top of the new monument at Eagle Park, honoring the 1975 Mountain View High School CCS championship football team.",
       "src": "assets/images/PXL_20231217_152512143-compressed-771x1024.jpg"
     },
@@ -349,7 +349,7 @@
       "title": "Eagle monument dedication",
       "date": "December 16, 2023",
       "decade": 2020,
-      "topic": "Association history",
+      "topic": "MVHA history",
       "caption": "MVHA President Pamela Baird welcomes the crowd gathered in Eagle Park for the dedication of the Mountain View High School monument.",
       "src": "assets/images/PXL_20231216_193332065-compressed-1024x563.jpg"
     },
@@ -358,7 +358,7 @@
       "title": "Interpretive sign at Eagle Park",
       "date": "December 2023",
       "decade": 2020,
-      "topic": "Association history",
+      "topic": "MVHA history",
       "caption": "The sign at the base of the eagle sculpture explains the history of Mountain View High School and how its 1975 football championship brought the city's diverse population together.",
       "src": "assets/images/PXL_20231217_152521801-compressed-1024x771.jpg"
     },
@@ -388,7 +388,7 @@
       "date": "October 2024",
       "decade": 2020,
       "topic": "People & portraits",
-      "caption": "A sparkling '104' sign sits on the counter underneath a wall of family photos in Lloyd Lettis's Mountain View home.",
+      "caption": "A sparkling “104” sign sits on the counter underneath a wall of family photos in Lloyd Lettis's Mountain View home.",
       "src": "assets/images/MVHA-Oldest-Resident-1024x684.jpg",
       "credit": "Photo by Anna Hoch-Kenney"
     }

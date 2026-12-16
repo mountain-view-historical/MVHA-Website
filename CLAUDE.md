@@ -212,6 +212,13 @@ comments and in anything prepared for Craig: organization, color, center,
 program, catalog, and dates as "May 3, 1959". Real names keep their own
 spelling (Shoreline Amphitheatre, Amphitheatre Parkway, City Centre).
 
+**Chicago Manual of Style** for anything on the site: serial comma, em dashes
+with no spaces, numbers spelled out through one hundred in running text,
+"2:00–4:00 p.m.", titles of books and newspapers in italics. Direct quotations
+keep their own style. The site speaks as "we"; where a name is needed it is
+"the MVHA", not "the Association". In the timeline, events, photo captions and
+board bios, put a title between asterisks, *like this*, to set it in italics.
+
 Craig pushes back on advice he finds unconvincing, and the pushback is
 usually well-founded — give the reasoning and the alternative, then let him
 choose. When a vendor's dashboard is involved, check current documentation

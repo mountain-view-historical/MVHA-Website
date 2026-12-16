@@ -168,7 +168,7 @@ function footer() {
 
       <div>
         <h3>Mountain View Historical Association</h3>
-        <p>Founded in 1954, the MVHA is a non-profit, volunteer-run organization dedicated to preserving and sharing the rich history of Mountain View, California.</p>
+        <p>Founded in 1954, the MVHA is a nonprofit, volunteer-run organization dedicated to preserving and sharing the rich history of Mountain View, California.</p>
         <p>MVHA is a registered 501(c)(3). EIN 94-6115407.</p>
         <div class="footer-social">
 ${socialHtml()}
@@ -1086,7 +1086,7 @@ ${b.items.map(i => `          <tr>${cols.map(([k]) => `<td class="fa-${k}">${cel
       </div>
       <div class="callout fa-visit">
         <h3>Seeing it in person</h3>
-        <p>This collection is kept at the Mountain View Public Library and is not on open shelves. Ask the librarian at the <a href="history-center.html">History Center</a> to bring it out, and give them the location and box number below &mdash; it saves them a search.</p>
+        <p>This collection is kept at the Mountain View Public Library and is not on open shelves. Ask the librarian at the <a href="history-center.html">History Center</a> to bring it out, and give them the location and box number below&mdash;it saves them a search.</p>
     ${dl(held)}
       </div>
     </div>
