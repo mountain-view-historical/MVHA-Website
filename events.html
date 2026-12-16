@@ -90,25 +90,35 @@
   <div class="wrap">
     <p class="breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span>Events</p>
     <h1>Events &amp; Walking Tours</h1>
-    <p>Our quarterly history events are open to the general public and usually fall on the first Sunday of February, May, August, and November. Guided walking tours of historic downtown Mountain View run through the year.</p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="https://www.eventbrite.com/o/mountain-view-historical-association-10030194297" target="_blank" rel="noopener">Register on Eventbrite</a>
-      <a class="btn btn--ghost" href="membership.html">Members hear first&mdash;join</a>
+    <p>Quarterly history events and guided walking tours of historic downtown Mountain View, all open to the general public.</p>
+  </div>
+</section>
+
+<section class="section" id="quarterly">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Quarterly Events</h2>
+      <p>Our quarterly history events usually fall on the first Sunday of February, May, August, and November. Most are now held at the Mountain View Public Library, which handles its own registration. When registration opens for an event, the link appears with it below.</p>
     </div>
+    <div data-events-upcoming="quarterly"></div>
+  </div>
+</section>
+
+<section class="section section--tint" id="walking-tours">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Walking Tours</h2>
+      <p>Our volunteers lead you along Castro Street through more than 150 years of history. The route is about a mile and takes around two hours. The suggested donation is $10 for members and $15 for everyone else. Places are limited, so registration is required.</p>
+      <div class="btn-row">
+        <!-- The address comes from the editing panel: Events, "Walking tour registration page". -->
+        <a class="btn btn--primary" data-tour-register href="https://www.eventbrite.com/o/mountain-view-historical-association-10030194297" target="_blank" rel="noopener">Register for a walking tour</a>
+      </div>
+    </div>
+    <div data-events-upcoming="tour"></div>
   </div>
 </section>
 
 <section class="section">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Coming up</p>
-      <h2>Upcoming events</h2>
-    </div>
-    <div data-events-upcoming></div>
-  </div>
-</section>
-
-<section class="section section--tint">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Every year</p>
@@ -119,17 +129,17 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section section--tint">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Recently</p>
-      <h2>Recent events</h2>
+      <h2>Recent quarterly events</h2>
     </div>
-    <div data-events-past></div>
+    <div data-events-past="quarterly"></div>
   </div>
 </section>
 
-<section class="section section--tint">
+<section class="section">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Further back</p>
@@ -217,6 +227,6 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=b4e92fd7"></script>
+<script src="assets/js/site.js?v=7247df77"></script>
 </body>
 </html>

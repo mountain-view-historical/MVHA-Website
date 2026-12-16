@@ -144,9 +144,11 @@ async function render(page, query, patch) {
 
   console.log('\nEvents');
   doc = await render('events.html');
-  const upcoming = doc.querySelector('[data-events-upcoming]').innerHTML;
-  check('upcoming block renders', /class="event|No events are scheduled/.test(upcoming));
-  check('past events render', doc.querySelectorAll('[data-events-past] .event').length > 5);
+  const upcoming = doc.querySelector('[data-events-upcoming="quarterly"]').innerHTML;
+  check('upcoming block renders', /class="event|No quarterly events are scheduled/.test(upcoming));
+  check('walking tours have a block of their own', /class="event|No walking tours are scheduled/.test(doc.querySelector('[data-events-upcoming="tour"]').innerHTML));
+  check('and none is listed among the quarterly events', !/Walking Tour/.test(doc.querySelector('[data-events-past="quarterly"]').textContent));
+  check('past events render', doc.querySelectorAll('[data-events-past] .event').length > 3);
   check('annual events render', doc.querySelectorAll('[data-events-annual] .card').length === 3);
   check('program archive renders', doc.querySelectorAll('[data-events-archive] li').length > 15);
   // Looked for anywhere on the page rather than under "upcoming", because
@@ -159,7 +161,7 @@ async function render(page, query, patch) {
     [...doc.querySelectorAll('.event .event-body h3 a')].every(a => /events\.html\?event=/.test(a.getAttribute('href'))),
     doc.querySelector('.event .event-body h3 a') ? doc.querySelector('.event .event-body h3 a').getAttribute('href') : 'no link');
   check('past events can be opened too',
-    doc.querySelectorAll('[data-events-past] [data-event-open]').length > 5);
+    doc.querySelectorAll('[data-events-past] [data-event-open]').length > 3);
   check('the detail panel starts closed',
     !doc.querySelector('#event-detail').classList.contains('is-open'));
   check('the list shows an opening, not the whole description',
@@ -413,7 +415,7 @@ async function render(page, query, patch) {
     sourceTotal <= 60 || /Showing the best 60 of/.test(doc.querySelector('.more-results').textContent),
     doc.querySelector('.more-results') ? doc.querySelector('.more-results').textContent : 'no cap notice');
   check('points at the directories for people and addresses',
-    /Historical Directories/.test(doc.querySelector('.callout').textContent));
+    /City Directories/.test(doc.querySelector('.callout').textContent));
 
   // Switching a source off should remove exactly that source's results.
   doc = await render('search.html', '?q=castro');
