@@ -84,7 +84,8 @@ const NAV = [
     { label: 'Volunteer', href: 'volunteer.html' },
     { label: 'Donate', href: 'donate.html' }
   ]},
-  { label: 'Contact', href: 'contact.html' }
+  { label: 'Contact', href: 'contact.html' },
+  { label: 'Search', href: 'search.html' }
 ];
 
 const SOCIAL = [
@@ -139,12 +140,9 @@ function header() {
       <ul>
 ${navHtml()}
       </ul>
-      <form class="nav-search" data-search-form role="search">
-        <label class="visually-hidden" for="q-header">Search the site</label>
-        <input type="search" id="q-header" placeholder="Search&hellip;">
-        <button type="submit">Go</button>
-      </form>
     </nav>
+
+    <a class="btn btn--primary masthead-donate" href="donate.html">Donate</a>
   </div>
 </header>`;
 }
