@@ -149,7 +149,14 @@ list in the script, or the menu will show two shelves that look identical.
 
 Recorded oral history interviews sit in the same Archive collections. They are
 counted but left out of the gallery — a row of identical placeholders helps
-nobody — and the page links to them instead.
+nobody — and the page links to the Oral Histories page instead.
+
+### Oral histories
+
+Edit `data/oral-histories.json`, then rebuild. Each interview has the
+recording's identifier on the Internet Archive, the name to show, a `sort` (last
+name first, which sets the order) and the date. We keep no copies: the
+recordings belong to the City library and are played on the Internet Archive.
 
 ### Timeline
 
