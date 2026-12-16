@@ -57,6 +57,17 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
+  /** The same, with *words between asterisks* set in italics, for titles of
+      books and names of ships in text that comes from /data. */
+  function rich(str) {
+    return esc(str).replace(/\*([^*\s][^*]*)\*/g, '<em>$1</em>');
+  }
+
+  /** Those asterisks taken out again, for search and for plain-text uses. */
+  function plain(str) {
+    return String(str == null ? '' : str).replace(/\*([^*\s][^*]*)\*/g, '$1');
+  }
+
   /** Load a JSON file from /data. Returns null (and warns) on failure. */
   const dataCache = {};
   /* Puts the extracted text back beside each issue. Used by the Newsletters
@@ -259,7 +270,7 @@
       mount.innerHTML = items.map(function (e) {
         return '<li class="tl-item">' +
           '<div class="tl-year">' + esc(e.year) + '</div>' +
-          '<div class="tl-body"><h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div>' +
+          '<div class="tl-body"><h3>' + esc(e.title) + '</h3><p>' + rich(e.text) + '</p></div>' +
         '</li>';
       }).join('');
 
@@ -326,7 +337,7 @@
       p.year = yearOf(p);
       /* The text the search box looks through, worked out once rather than
          on every keystroke -- there are thirteen hundred photographs. */
-      p.hay = [p.title, p.caption, p.date, p.topic, p.creator]
+      p.hay = [p.title, plain(p.caption), p.date, p.topic, p.creator]
         .filter(Boolean).join(' ').toLowerCase();
     });
     photos.sort(function (a, b) {
@@ -396,7 +407,7 @@
         '<span class="photo-meta">' +
           '<span class="date">' + esc(p.date || 'Date unknown') + '</span>' +
           '<h3>' + esc(p.title) + '</h3>' +
-          (p.caption ? '<p>' + esc(p.caption) + '</p>' : '') +
+          (p.caption ? '<p>' + rich(p.caption) + '</p>' : '') +
         '</span>' +
       '</button>';
     }
@@ -480,7 +491,7 @@
       boxImg.src = p.full || p.src;
       boxImg.alt = p.title;
       boxTitle.textContent = p.title;
-      boxText.textContent = [p.date, p.caption].filter(Boolean).join(' — ');
+      boxText.innerHTML = [esc(p.date), rich(p.caption)].filter(Boolean).join(' — ');
       if (boxCredit) {
         boxCredit.textContent = [p.creator, p.credit, p.collection, p.rights].filter(Boolean).join(' · ');
       }
@@ -591,7 +602,7 @@
       return String(text || '').split(/\n\s*\n/)
         .map(function (para) { return para.trim(); })
         .filter(Boolean)
-        .map(function (para) { return '<p>' + esc(para).replace(/\n/g, '<br>') + '</p>'; })
+        .map(function (para) { return '<p>' + rich(para).replace(/\n/g, '<br>') + '</p>'; })
         .join('');
     }
 
@@ -612,7 +623,7 @@
 
     function icsButton(e, label) {
       return '<a class="btn btn--ghost" href="#" data-ics=\'' + esc(JSON.stringify({
-        title: e.title, date: e.date, venue: e.venue, address: e.address, description: e.description || ''
+        title: e.title, date: e.date, venue: e.venue, address: e.address, description: plain(e.description)
       })) + '\'>' + label + '</a>';
     }
 
@@ -650,7 +661,7 @@
           '<h3><a href="' + href + '" data-event-open="' + esc(id) + '">' + esc(e.title) + '</a></h3>' +
           '<p class="where">' + esc([e.time, e.venue, e.address].filter(Boolean).join(' \u00b7 ')) + '</p>' +
           (e.description
-            ? '<p class="desc">' + esc(openingOf(e.description, 180)) +
+            ? '<p class="desc">' + esc(openingOf(plain(e.description), 180)) +
               ' <a href="' + href + '" data-event-open="' + esc(id) + '">More about this event &rarr;</a></p>'
             : '') +
         '</div>' +
@@ -660,9 +671,6 @@
 
     const emptyUpcoming = '<div class="empty-state">' +
       '<p><strong>No events are scheduled right now.</strong></p>' +
-      '<p>We hold quarterly membership meetings, usually on the first Sunday of February, May, August and November. ' +
-      'Members hear about each one first — <a href="' + BASE + 'membership.html">join the Association</a> or ' +
-      '<a href="' + esc(data.registrationUrl || '#') + '" target="_blank" rel="noopener">follow us on Eventbrite</a>.</p>' +
       '</div>';
 
     if (upcomingMount) {
@@ -743,7 +751,7 @@
           ? paragraphs(e.description)
           : (past
               ? '<p>We have not kept a description of this one. Several past talks were recorded and are in the ' +
-                '<a href="' + BASE + 'videos.html">video gallery</a>, and most were written up afterwards in ' +
+                '<a href="' + BASE + 'videos.html">video gallery</a>, and most were written up afterward in ' +
                 '<a href="' + BASE + 'newsletters.html">The Mountain ReView</a>.</p>'
               : '<p>Full details to follow.</p>');
 
@@ -861,7 +869,7 @@
       return '<div class="person">' + photo +
         '<h3>' + esc(m.name) + '</h3>' +
         '<p class="role">' + esc(m.role) + '</p>' +
-        '<details><summary>Read bio</summary><p>' + esc(m.bio) + '</p></details>' +
+        '<details><summary>Read bio</summary><p>' + rich(m.bio) + '</p></details>' +
       '</div>';
     }).join('');
   })();
@@ -901,7 +909,7 @@
       const span = issues.length ? Math.min.apply(null, years) + '–' + Math.max.apply(null, years) : '';
       note.textContent = searchable === issues.length
         ? `All ${issues.length} issues (${span}) can be searched inside.`
-        : `${issues.length} issues listed, ${span}. ${searchable} can be searched inside so far — `
+        : `${issues.length} issues listed, ${span}. ${searchable} can be searched inside so far—`
           + `the rest open as PDFs and will become searchable once they have been indexed.`;
     }
 
@@ -1243,9 +1251,9 @@
 
       if (!narrowed) {
         status.textContent = DATA.length.toLocaleString() +
-          ' entries — search above, or set a filter, to begin.';
+          ' entries—search above, or set a filter, to begin.';
         results.innerHTML = '<div class="empty-state"><p>Search ' +
-          DATA.length.toLocaleString() + ' directory entries by name, occupation or address.</p></div>';
+          DATA.length.toLocaleString() + ' directory entries by name, occupation, or address.</p></div>';
         return;
       }
 
@@ -1270,7 +1278,7 @@
           '</tbody></table></div>' +
           (total > MAX_ROWS
             ? '<p class="more">Showing the first ' + MAX_ROWS + ' of ' + total.toLocaleString() +
-              ' — narrow your search to see the rest.</p>' : '');
+              '—narrow your search to see the rest.</p>' : '');
         return;
       }
 
@@ -1305,7 +1313,7 @@
 
       results.innerHTML = html + (all.length > MAX_GROUPS
         ? '<p class="more">Showing the first ' + MAX_GROUPS + ' of ' + all.length.toLocaleString() +
-          ' names — narrow your search to see the rest.</p>' : '');
+          ' names—narrow your search to see the rest.</p>' : '');
     }
 
     // ---- Wiring ----
@@ -1535,7 +1543,7 @@
               'nothing to walk down. Try 1914, or 1926 onwards.'
             : anyBothSides
               ? 'Nothing on the ' + side + '-numbered side. There are listings on the ' +
-                'other side — try Both sides.'
+                'other side—try Both sides.'
               : 'No street matches that in ' + year + '.';
           xResults.innerHTML = '';
           return;
@@ -1587,7 +1595,7 @@
 
         xResults.innerHTML = html + (shown < hits.length
           ? '<p class="more">Showing the first ' + shown.toLocaleString() + ' of ' +
-            hits.length.toLocaleString() + ' — name a street to narrow it down.</p>' : '');
+            hits.length.toLocaleString() + '—name a street to narrow it down.</p>' : '');
       }
 
       let xTimer = null;
@@ -1845,8 +1853,8 @@
       (list || []).forEach(function (p) {
         index.push({
           kind: 'Photograph', title: p.title, url: BASE + 'archive.html?photo=' + encodeURIComponent(p.id),
-          snippet: [p.date, p.caption].filter(Boolean).join(' — '),
-          haystack: (p.title + ' ' + (p.caption || '') + ' ' + (p.date || '') + ' ' + p.topic).toLowerCase()
+          snippet: [p.date, plain(p.caption)].filter(Boolean).join(' — '),
+          haystack: (p.title + ' ' + plain(p.caption) + ' ' + (p.date || '') + ' ' + p.topic).toLowerCase()
         });
       });
     }
@@ -1868,7 +1876,7 @@
       (timelineData.entries || []).forEach(function (t) {
         index.push({
           kind: 'Timeline', title: t.year + ' — ' + t.title, url: BASE + 'timeline.html',
-          snippet: t.text, haystack: (t.year + ' ' + t.title + ' ' + t.text).toLowerCase()
+          snippet: plain(t.text), haystack: (t.year + ' ' + t.title + ' ' + plain(t.text)).toLowerCase()
         });
       });
     }
@@ -2036,7 +2044,7 @@
             (hidden ? ' · ' + hidden + ' more in sources you have switched off' : '');
         } else if (scored.length) {
           summary.textContent = 'No results in the sources you have selected. ' +
-            scored.length + ' match' + (scored.length === 1 ? '' : 'es') + ' elsewhere — tick more boxes above.';
+            scored.length + ' match' + (scored.length === 1 ? '' : 'es') + ' elsewhere—tick more boxes above.';
         } else {
           summary.textContent = 'No results for “' + query.trim() + '”. Try a broader word, ' +
             'or search the Historical Directories for a person or address.';
@@ -2056,7 +2064,7 @@
         '</li>';
       }).join('') + (hits.length > LIMIT
         ? '<li class="more-results">Showing the best ' + LIMIT + ' of ' + hits.length +
-          ' matches — add another word to narrow it down.</li>'
+          ' matches—add another word to narrow it down.</li>'
         : '');
     }
 
@@ -2372,7 +2380,7 @@
           '<label for="d-fund">What is your gift for?</label>' +
           '<select id="d-fund">' +
             funds.map(function (f, i) {
-              return '<option value="' + i + '">' + esc(f.label || 'The Association') + '</option>';
+              return '<option value="' + i + '">' + esc(f.label || 'The MVHA') + '</option>';
             }).join('') +
           '</select>';
         fundBox.hidden = false;

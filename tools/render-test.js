@@ -145,7 +145,7 @@ async function render(page, query, patch) {
   console.log('\nEvents');
   doc = await render('events.html');
   const upcoming = doc.querySelector('[data-events-upcoming]').innerHTML;
-  check('upcoming block renders', upcoming.length > 100);
+  check('upcoming block renders', /class="event|No events are scheduled/.test(upcoming));
   check('past events render', doc.querySelectorAll('[data-events-past] .event').length > 5);
   check('annual events render', doc.querySelectorAll('[data-events-annual] .card').length === 3);
   check('program archive renders', doc.querySelectorAll('[data-events-archive] li').length > 15);
@@ -518,7 +518,7 @@ async function render(page, query, patch) {
     doc.querySelectorAll('h1').length === 1 && !/kept in the open/.test(doc.querySelector('main').textContent));
   check('the two hero buttons are gone', doc.querySelectorAll('.hero-inner .btn').length === 0);
   check('the introduction is still there',
-    /non-profit, volunteer-run association/.test(doc.querySelector('.hero-inner').textContent));
+    /nonprofit, volunteer-run organization/.test(doc.querySelector('.hero-inner').textContent));
 
   console.log('\nPayment buttons');
 
