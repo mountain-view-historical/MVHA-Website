@@ -121,18 +121,6 @@ function socialHtml(cls) {
 function header() {
   return `<a class="skip-link" href="#main">Skip to content</a>
 
-<div class="topbar">
-  <div class="wrap">
-    <nav class="topbar-social" aria-label="Social media">
-${socialHtml()}
-    </nav>
-    <div class="topbar-actions">
-      <a href="mailto:info@mountainviewhistorical.org">info@mountainviewhistorical.org</a>
-      <a href="donate.html"><strong>Donate</strong></a>
-    </div>
-  </div>
-</div>
-
 <header class="masthead">
   <div class="wrap">
     <a class="brand" href="index.html">

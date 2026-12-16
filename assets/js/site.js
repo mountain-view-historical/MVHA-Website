@@ -869,7 +869,7 @@
       return '<div class="person">' + photo +
         '<h3>' + esc(m.name) + '</h3>' +
         '<p class="role">' + esc(m.role) + '</p>' +
-        '<details><summary>Read bio</summary><p>' + rich(m.bio) + '</p></details>' +
+        (m.bio ? '<details><summary>Read bio</summary><p>' + rich(m.bio) + '</p></details>' : '') +
       '</div>';
     }).join('');
   })();

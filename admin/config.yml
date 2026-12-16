@@ -418,5 +418,5 @@ collections:
             fields:
               - { name: name, label: Name, widget: string }
               - { name: role, label: Role, widget: string }
-              - { name: bio, label: Biography, widget: text }
+              - { name: bio, label: Biography, widget: text, required: false, hint: 'Leave empty until you have one; the page then shows just the name and role.' }
               - { name: photo, label: Photograph, widget: image, required: false, hint: Leave empty to show a plain placeholder. }
