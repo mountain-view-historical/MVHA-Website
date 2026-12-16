@@ -160,6 +160,18 @@ function trim(text, n) {
 
 const rows = parseCsv(fs.readFileSync(SOURCE, 'utf8'));
 
+/* ---- Corrections --------------------------------------------------------
+   Labels that are wrong in the library's catalog, put right on our site. Kept
+   here rather than in the CSV so that a fresh export does not undo them. The
+   Internet Archive still shows the original until the library changes it;
+   once it has, the line can come out. */
+const CORRECTIONS = {
+  cmv_000616: { // cataloged as "Inigo Lopez"; corrected December 16, 2026
+    title: 'Inigo',
+    caption: 'Inigo, an Ohlone man who was granted Rancho Posolmi in 1844.'
+  }
+};
+
 const photos = [];
 let oralHistories = 0;
 const counts = {};
@@ -193,6 +205,7 @@ rows.forEach(function (row) {
     collection: row.holder,
     pd: /public domain/i.test(row.rights)
   };
+  Object.assign(record, CORRECTIONS[id]);
   if (many) record.many = true;
   if (row.creator && row.creator !== 'Unknown') record.creator = row.creator;
   photos.push(record);

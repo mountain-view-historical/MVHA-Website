@@ -70,12 +70,12 @@ panel commits to GitHub, which triggers a rebuild — live in a minute or two.
   `Rebuild Website.command` works with nothing installed. News & Stories
   (`tools/content/posts/`, `news/`, `data/posts.json`) was removed on
   November 18, 2026 at Craig's request: it had two posts and duplicated
-  Events, Articles and the newsletter. `news/*` redirects to Books & Articles.
+  Events, Articles and the newsletter. `news/*` redirects to Articles.
 - **Articles are build-time too (November 2026).** Longer, lasting pieces
   live in `tools/content/articles/*.md`, edited in `/admin` → Articles, and
   are built to `articles/<slug>.html` plus `data/articles.json` (full text,
   for site search), the cards on `books-articles.html` (`<!-- ARTICLE-CARDS
-  -->`) and, for articles with a `menu_title`, the Books & Articles menu.
+  -->`) and, for articles with a `menu_title`, the Articles menu.
   The four hand-built articles (castro-legacy, landmarks, oldest-resident,
   eagle-monument) were converted then; their old root addresses redirect.
   Front matter supports lists (`related:` — related materials shown as
@@ -91,8 +91,8 @@ panel commits to GitHub, which triggers a rebuild — live in a minute or two.
   come from `data/*.json`, read in the browser. Only page wording and
   articles require a build.
 - **The menu has four top-level sections for content**: Photographs, Archives
-  (directories, timeline, videos, links), Books & Articles (the history
-  overview, the articles, the three books) and Newsletters.
+  (directories, timeline, videos, links), Articles (the history
+  overview, the articles, and a separate Books page) and Newsletters.
   There is deliberately no "History" tab — the whole site is about the history
   of Mountain View, so the word carried no information and read as though it
   meant the history of the Association. Changed September 2, 2026 after board

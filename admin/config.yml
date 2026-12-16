@@ -41,7 +41,7 @@ collections:
   # ------------------------------------------------------------------
   # Articles — longer pieces that stay useful for years: research, local
   # history, profiles. One Markdown file each, built into articles/<name>.html
-  # and listed on the Books & Articles page. See tools/build.js.
+  # and listed on the Articles page. See tools/build.js.
   # ------------------------------------------------------------------
   - name: articles
     label: Articles
@@ -83,7 +83,7 @@ collections:
       - name: summary
         label: Summary
         widget: text
-        hint: One or two sentences. This is what shows on the Books & Articles page and in Google results.
+        hint: One or two sentences. This is what shows on the Articles page and in Google results.
       - name: image
         label: Picture for the listing and for link previews
         widget: image
@@ -93,7 +93,7 @@ collections:
         label: Menu title
         widget: string
         required: false
-        hint: Fill this in to list the article in the Books & Articles menu, under this name. Leave it empty to keep the menu short — the article is still on the Books & Articles page and in search.
+        hint: Fill this in to list the article in the Articles menu, under this name. Leave it empty to keep the menu short — the article is still on the Articles page and in search.
       - name: draft
         label: Keep as a draft
         widget: boolean
