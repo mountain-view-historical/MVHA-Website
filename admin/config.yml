@@ -251,7 +251,7 @@ collections:
               - { name: credit, label: Credit, widget: string, required: false, hint: 'Optional — for example: Photo by Jane Smith' }
 
   # ------------------------------------------------------------------
-  # Newsletters — the list of issues of The Mountain ReView.
+  # Newsletters — the list of issues of Mountain ReView.
   #
   # Uploading a PDF here puts the issue on the website straight away. It does
   # NOT make the inside of the PDF searchable: that text is pulled out by
@@ -266,7 +266,7 @@ collections:
     public_folder: /assets/newsletters
     files:
       - name: newsletters
-        label: The Mountain ReView
+        label: Mountain ReView
         file: data/newsletters.json
         description: >-
           Every issue of the newsletter. Add a new one at the top. The PDF and the

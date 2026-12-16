@@ -752,7 +752,7 @@
           : (past
               ? '<p>We have not kept a description of this one. Several past talks were recorded and are in the ' +
                 '<a href="' + BASE + 'videos.html">video gallery</a>, and most were written up afterward in ' +
-                '<a href="' + BASE + 'newsletters.html">The Mountain ReView</a>.</p>'
+                '<a href="' + BASE + 'newsletters.html">Mountain ReView</a>.</p>'
               : '<p>Full details to follow.</p>');
 
         const acts = [];
@@ -1885,7 +1885,7 @@
         var body = (n.text || '') + ' ' + (n.highlights || []).join(' ');
         index.push({
           kind: 'Newsletter',
-          title: 'The Mountain ReView — ' + n.title,
+          title: 'Mountain ReView — ' + n.title,
           url: n.url,
           external: true,
           fullText: n.text || '',
