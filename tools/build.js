@@ -66,6 +66,7 @@ const NAV = [
   { label: 'Archives', href: 'archives.html', children: [
     { label: 'City Directories', href: 'directories.html' },
     { label: 'Collection Finding Aids', href: 'collections.html' },
+    { label: 'Oral Histories', href: 'oral-histories.html' },
     { label: 'City Timeline', href: 'timeline.html' },
     { label: 'Video Gallery', href: 'videos.html' },
     { label: 'Useful Links', href: 'links.html' }
@@ -1103,6 +1104,26 @@ ${boxes}
 `;
 }
 
+/* ---- Oral histories ----
+   The list on oral-histories.html comes from data/oral-histories.json. It is
+   written into the page here so that it works without JavaScript; site.js only
+   adds the search box. The recordings themselves are on the Internet Archive. */
+function oralHistoryListHtml() {
+  const data = readJson('data/oral-histories.json');
+  const rows = ((data && data.interviews) || []).map(o => `      <tr id="${escapeHtml(o.id)}" data-oh-row>
+        <td class="fa-col-title"><a href="https://archive.org/details/${escapeHtml(o.id)}" target="_blank" rel="noopener">${escapeHtml(o.name)}</a>${o.note ? `<span class="fa-col-note">${escapeHtml(o.note)}</span>` : ''}</td>
+        <td class="fa-col-extent">${escapeHtml(o.date || 'Date not recorded')}</td>
+      </tr>`).join('\n');
+  return `<div class="dir-table fa-list" data-oh-list>
+    <table>
+      <thead><tr><th>Interview with</th><th>Recorded</th></tr></thead>
+      <tbody>
+${rows}
+      </tbody>
+    </table>
+  </div>`;
+}
+
 /* ---- Build ---- */
 
 const collections = readCollections();
@@ -1125,6 +1146,7 @@ for (const file of files) {
   meta.slug = path.basename(file, '.html');
   const body = raw.slice(match[0].length)
     .replace('<!-- COLLECTION-LIST -->', () => collectionListHtml(collections))
+    .replace('<!-- ORAL-HISTORY-LIST -->', () => oralHistoryListHtml())
     .replace('<!-- ARTICLE-CARDS -->', () => articleCardsHtml(articles))
     .replace('<!-- LATEST-NEWSLETTER-COVER -->', () => latestNewsletterCoverHtml());
   fs.writeFileSync(path.join(ROOT, meta.slug + '.html'), layout(meta, body));
@@ -1282,7 +1304,8 @@ const OLD_URLS = [
   ['oldest-living-resident', 'articles/oldest-resident'], ['get-involved', 'join'],
   ['donate', 'donate'], ['memberships', 'membership'], ['volunteer', 'volunteer'],
   ['newsletters', 'newsletters'], ['archived-newsletters', 'newsletters'],
-  ['contact-us', 'contact']
+  ['contact-us', 'contact'],
+  ['bittersweet-memories-of-old-mtn-view', 'oral-histories']
 ];
 
 fs.writeFileSync(path.join(ROOT, '.htaccess'),

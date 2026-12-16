@@ -46,6 +46,8 @@
 /archived-newsletters/                     /newsletters.html          301
 /contact-us                                /contact.html              301
 /contact-us/                               /contact.html              301
+/bittersweet-memories-of-old-mtn-view      /oral-histories.html       301
+/bittersweet-memories-of-old-mtn-view/     /oral-histories.html       301
 
 # The four articles that sat at the top of the site until November 2026, when
 # the Articles section was added. Both spellings, because Cloudflare itself
