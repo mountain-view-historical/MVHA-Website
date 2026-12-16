@@ -71,11 +71,12 @@ const NAV = [
     { label: 'Video Gallery', href: 'videos.html' },
     { label: 'Useful Links', href: 'links.html' }
   ]},
-  { label: 'Books &amp; Articles', href: 'books-articles.html', children: [
+  { label: 'Articles', href: 'books-articles.html', children: [
     { label: 'History of Mountain View', href: 'history.html' },
     // Every article with a "menu title" is listed here, newest first.
     // Set in the admin panel; see Articles below.
-    { articles: true }
+    { articles: true },
+    { label: 'Books', href: 'books.html' }
   ]},
   { label: 'Events', href: 'events.html' },
   { label: 'Newsletters', href: 'newsletters.html' },
@@ -167,7 +168,8 @@ ${socialHtml()}
           <li><a href="archive.html">Photos</a></li>
           <li><a href="directories.html">City Directories</a></li>
           <li><a href="archives.html">Archives</a></li>
-          <li><a href="books-articles.html">Books &amp; Articles</a></li>
+          <li><a href="books-articles.html">Articles</a></li>
+          <li><a href="books.html">Books</a></li>
           <li><a href="history.html">History of Mountain View</a></li>
           <li><a href="timeline.html">City Timeline</a></li>
         </ul>
@@ -728,7 +730,7 @@ function plainText(html) {
      articles/<slug>.html   one real page per article
      data/articles.json     what site search reads
      the cards on books-articles.html (where it says <!-- ARTICLE-CARDS -->)
-     the Books & Articles menu (articles that have a menu title)
+     the Articles menu (articles that have a menu title)
 
    A related item that points at an Internet Archive item, at a photograph on
    our own Photos page, or at a picture, shows a thumbnail. A PDF, a video and
@@ -901,7 +903,7 @@ ${a.noteTitle ? `        <h3>${escapeHtml(a.noteTitle)}</h3>\n` : ''}${markdown(
   return `
 <section class="pagehead">
   <div class="wrap">
-    <p class="breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span><a href="books-articles.html">Books &amp; Articles</a><span>&rsaquo;</span>${escapeHtml(a.title)}</p>
+    <p class="breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span><a href="books-articles.html">Articles</a><span>&rsaquo;</span>${escapeHtml(a.title)}</p>
     <h1>${escapeHtml(a.title)}</h1>
 ${a.subtitle ? `    <p>${inline(a.subtitle)}</p>\n` : ''}  </div>
 </section>
@@ -930,7 +932,7 @@ ${byline ? `          <p class="eyebrow">${byline}</p>\n` : ''}          <h3>${e
   }).join('\n');
 }
 
-/* The cover of the newest newsletter that has one, for the Books & Articles
+/* The cover of the newest newsletter that has one, for the Articles
    page. Adding an issue in the admin panel rebuilds the site, so this keeps
    itself up to date. */
 function latestNewsletterCoverHtml() {

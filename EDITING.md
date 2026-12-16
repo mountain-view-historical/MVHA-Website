@@ -55,7 +55,7 @@ Seven sections down the left-hand side:
 
 | Section | What it controls |
 | --- | --- |
-| **Articles** | Longer pieces on the Books & Articles page — research, local history, profiles |
+| **Articles** | Longer pieces on the Articles page — research, local history, profiles |
 | **Events** | Every event, and the annual community calendar |
 | **Photographs** | The photo archive |
 | **Newsletters** | Every issue of *The Mountain ReView* |
@@ -78,7 +78,7 @@ could still want in ten years.
 
 1. **Articles → New Article.**
 2. Fill in the title and a one-or-two sentence summary. As with news, the
-   summary is what people see on the Books & Articles page and in Google.
+   summary is what people see on the Articles page and in Google.
 3. Write the article in the big box. Use the heading button for section
    headings.
 4. **Pictures.** Put each picture on a line of its own. Whatever you type in
@@ -99,7 +99,7 @@ The optional boxes, in brief:
 - **Line under the title, Written by, Other credits** — shown at the top.
 - **Date published** — articles are listed newest first.
 - **Menu title** — fill this in only if the article should also appear in
-  the Books & Articles menu. Most should not; the menu would get too long.
+  the Articles menu. Most should not; the menu would get too long.
 - **Box at the end** — a shaded box after the article, for something like
   "How you can help".
 

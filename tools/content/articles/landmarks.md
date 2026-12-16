@@ -63,7 +63,7 @@ In the 1990s the MVHA led efforts to save the Adobe Building from demolition. It
 
 ![Moffett Field](assets/images/Moffet-Air-Field-1024x682.png)
 
-Located just outside Mountain View’s city limits but within its county-designated sphere of influence, Moffett Field is one of the most historic sites in Santa Clara County. In 1844 the land was granted by the Mexican government as Rancho Posolmi to Lope Yñigo, a native Ohlone man—one of the few instances of Mexican-era ranchos granted to a California native.
+Located just outside Mountain View’s city limits but within its county-designated sphere of influence, Moffett Field is one of the most historic sites in Santa Clara County. In 1844 the land was granted by the Mexican government as Rancho Posolmi to Inigo, a native Ohlone man—one of the few instances of Mexican-era ranchos granted to a California native.
 
 Nearly a century later, local residents throughout the Bay Area banded together to buy 1,000 acres of the former rancho so they could sell it to the Navy for one dollar, establishing a naval air base that would serve as the Navy’s West Coast center for its lighter-than-air program. In 1939, NACA—now NASA Ames Research Center—was established on Moffett Field. Today the complex is home to an impressive assemblage of landmarks and districts on the National Register of Historic Places.
 

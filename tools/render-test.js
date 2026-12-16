@@ -136,7 +136,7 @@ async function render(page, query, patch) {
     String(doc.querySelectorAll('[data-gallery] .photo').length));
   check('opens the lightbox', doc.querySelector('#lightbox').classList.contains('is-open'));
 
-  console.log('\nBooks & Articles');
+  console.log('\nArticles');
   doc = await render('books-articles.html');
   check('lists the articles, with pictures',
     doc.querySelectorAll('.article-cards .card-media img').length >= 4,

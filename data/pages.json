@@ -75,9 +75,15 @@
     },
     {
       "url": "books-articles.html",
-      "title": "Books & Articles",
-      "summary": "Articles on the history of Mountain View written by the MVHA, and the three books we recommend for reading further.",
-      "body": "books articles reading history Mountain View Castro family legacy historical landmarks who is the oldest resident MVHS Eagles monument news stories Milestones Mary Jo Ignoffo Images of America Nicholas Perry Then and Now Mountain View Public Library History Center newsletter Mountain ReView"
+      "title": "Articles",
+      "summary": "Articles on the history of Mountain View written by the MVHA.",
+      "body": "articles reading history Mountain View Castro family legacy historical landmarks who is the oldest resident MVHS Eagles monument newsletter Mountain ReView"
+    },
+    {
+      "url": "books.html",
+      "title": "Books",
+      "summary": "Three books we recommend on the history of Mountain View.",
+      "body": "books recommended reading history Mountain View Milestones Mary Jo Ignoffo Images of America Arcadia Nicholas Perry Then and Now Mountain View Public Library History Center for sale"
     },
     {
       "url": "history.html",

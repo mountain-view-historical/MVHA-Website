@@ -179,7 +179,7 @@ line, so an article can drop in a map or a YouTube embed where it needs one.
 There used to be a News & Stories section built the same way. It was removed
 in November 2026 — upcoming events go on the Events page, longer pieces are
 articles, and Association news is in the newsletter. Old `news/` addresses
-redirect to the Books & Articles page.
+redirect to the Articles page.
 
 ### Articles
 
@@ -194,7 +194,7 @@ subtitle: The line under the title at the top of the page.
 author: Who wrote it
 credits: Photographs by ...
 date: 2024-10-15
-summary: One or two sentences for the Books & Articles page and for Google.
+summary: One or two sentences for the Articles page and for Google.
 image: assets/images/castro-adobe.jpg
 menu_title: Castro Family Legacy
 note_title: What comes next
@@ -211,8 +211,8 @@ Only `title` and `summary` are really needed. Everything else is optional:
 - **`date`** decides the order — newest first, undated ones after them by
   title. The four articles moved over in November 2026 have no date because
   nobody recorded when they were first published.
-- **`menu_title`** puts the article in the Books & Articles menu under that
-  name. Leave it empty and the article is still on the Books & Articles page
+- **`menu_title`** puts the article in the Articles menu under that
+  name. Leave it empty and the article is still on the Articles page
   and in search; this just stops the menu growing without limit.
 - **`related`** becomes a "Related materials" panel of cards under the
   article. An Internet Archive item shows its thumbnail; a PDF, a newsletter,
