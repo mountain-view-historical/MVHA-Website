@@ -2,14 +2,14 @@
 title: The Innovators — Patent Holders of Early Mountain View
 subtitle: Long before Shockley, Fairchild and Intel, Mountain View residents were patenting fire escapes, diving suits, walnut hullers and barbecue spits.
 author: Pamela Baird
-credits: 'With “What is a patent?” by Sundai Lott, attorney at law. First published as a series in The Mountain ReView, Winter 2025 – Winter 2026.'
+credits: 'With “What is a patent?” by Sundai Lott, attorney at law. First published as a series in Mountain ReView, Winter 2025 – Winter 2026.'
 date: 2026-11-18
 summary: Nine early Mountain View residents who patented their inventions between 1868 and 1952 — from Henry Rengstorff's excavator and Jean Deray's diving suit to William Formway's Walnut Wizard.
 image: assets/images/articles/inventors/deray-1919-clipping.jpg
 menu_title: The Innovators
 note_title: Where this came from
 note_text: |-
-  These profiles first appeared one or two at a time in *The Mountain ReView*, the Association's quarterly newsletter, from Winter 2025 to Winter 2026. They have been gathered here, in order of the first patent each inventor received, with the newsletters' pictures. Every issue is free to read in our [newsletter archive](newsletters.html).
+  These profiles first appeared one or two at a time in *Mountain ReView*, the Association's quarterly newsletter, from Winter 2025 to Winter 2026. They have been gathered here, in order of the first patent each inventor received, with the newsletters' pictures. Every issue is free to read in our [newsletter archive](newsletters.html).
 
   Do you know more about any of these inventors, or of another early Mountain View patent? Write to [info@mountainviewhistorical.org](mailto:info@mountainviewhistorical.org).
 related:
@@ -43,19 +43,19 @@ related:
   - label: Oven-door bracket and latch — Victor A. Benson, 1952
     url: https://patents.google.com/patent/US2611360A/en
     note: Patent No. 2,611,360, his last patent.
-  - label: The Mountain ReView, Winter 2025
+  - label: Mountain ReView, Winter 2025
     url: /assets/newsletters/Mountain-ReView-Winter-2025-Newsletter.pdf
     note: The series begins, with “What is a patent?”
-  - label: The Mountain ReView, Spring 2025
+  - label: Mountain ReView, Spring 2025
     url: /assets/newsletters/MtnReview_Spring-2025_4-11-25.pdf
     note: Edward Hawthorne and Henry Rengstorff, and a report of the February 2025 talk.
-  - label: The Mountain ReView, Summer 2025
+  - label: Mountain ReView, Summer 2025
     url: /assets/newsletters/Mountain-ReView-Summer-2025-Newsletter.pdf
     note: Andrew Williamson and Jean F. Deray.
-  - label: The Mountain ReView, Fall 2025
+  - label: Mountain ReView, Fall 2025
     url: /assets/newsletters/Mountain-ReView-Fall-October-2025-Newsletter.pdf
     note: George Pattberg, and Isaac Stemm and John Glaze.
-  - label: The Mountain ReView, Winter 2026
+  - label: Mountain ReView, Winter 2026
     url: /assets/newsletters/MtnReview_Winter_2026.pdf
     note: William Formway and Victor Benson.
   - label: Historical Landmarks

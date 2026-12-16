@@ -53,7 +53,7 @@ The Great Depression–era Adobe Building was Mountain View’s first community 
 
 During World War II it served as a servicemen’s club and hospitality house for veterans. In the 1940s and 1950s it hosted weekly dances for local youth and was known as the “Eagle Shack,” after the mascot of Mountain View High School on Castro Street. Over the decades it has hosted countless club meetings, classes, weddings, dances, and parties.
 
-In the 1990s the MVHA led efforts to save the Adobe Building from demolition. It was seismically retrofitted and restored in 2001 and is now on the National Register of Historic Places. The MVHA hosts most of its quarterly history events here.
+In the 1990s the MVHA led efforts to save the Adobe Building from demolition. It was seismically retrofitted and restored in 2001 and is now on the National Register of Historic Places.
 
 [The Save the Adobe campaign](our-history.html)
 

@@ -941,7 +941,7 @@ function latestNewsletterCoverHtml() {
     .filter(i => i.cover)
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))[0];
   if (!issue) return '<img src="assets/images/MVHA-Logo-300x300.jpg" alt="">';
-  return `<img src="${escapeHtml(localHref(issue.cover))}" alt="Cover of The Mountain ReView, ${escapeHtml(issue.title || '')}" loading="lazy">`;
+  return `<img src="${escapeHtml(localHref(issue.cover))}" alt="Cover of Mountain ReView, ${escapeHtml(issue.title || '')}" loading="lazy">`;
 }
 
 /* ==========================================================================
