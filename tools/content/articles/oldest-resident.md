@@ -1,6 +1,6 @@
 ---
 title: Who’s the Oldest?
-subtitle: In search of Mountain View’s oldest living resident, the Historical Association bestowed the honor on a WWII veteran who credits a long life to survival genes, mixed with a bit of luck.
+subtitle: In search of Mountain View’s oldest living resident in 2024, the Historical Association bestowed the honor on a WWII veteran who credits a long life to survival genes, mixed with a bit of luck.
 author: Emily Margaretten
 credits: Photographs by Anna Hoch-Kenney
 summary: The Mountain View Historical Association's search for the city's oldest living resident — and the story of Lloyd Lettis, a WWII veteran who turned 104 in 2024.

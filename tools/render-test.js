@@ -145,7 +145,7 @@ async function render(page, query, patch) {
   console.log('\nEvents');
   doc = await render('events.html');
   const upcoming = doc.querySelector('[data-events-upcoming="quarterly"]').innerHTML;
-  check('upcoming block renders', /class="event|No quarterly events are scheduled/.test(upcoming));
+  check('upcoming block renders', /class="event|No quarterly history events are scheduled/.test(upcoming));
   check('walking tours have a block of their own', /class="event|No walking tours are scheduled/.test(doc.querySelector('[data-events-upcoming="tour"]').innerHTML));
   check('and none is listed among the quarterly events', !/Walking Tour/.test(doc.querySelector('[data-events-past="quarterly"]').textContent));
   check('past events render', doc.querySelectorAll('[data-events-past] .event').length > 3);
