@@ -1097,19 +1097,56 @@ ${boxes}
    written into the page here so that it works without JavaScript; site.js only
    adds the search box. The recordings themselves are on the Internet Archive. */
 function oralHistoryListHtml() {
-  const data = readJson('data/oral-histories.json');
-  const rows = ((data && data.interviews) || []).map(o => `      <tr id="${escapeHtml(o.id)}" data-oh-row>
-        <td class="fa-col-title"><a href="https://archive.org/details/${escapeHtml(o.id)}" target="_blank" rel="noopener">${escapeHtml(o.name)}</a>${o.note ? `<span class="fa-col-note">${escapeHtml(o.note)}</span>` : ''}</td>
-        <td class="fa-col-extent">${escapeHtml(o.date || 'Date not recorded')}</td>
-      </tr>`).join('\n');
-  return `<div class="dir-table fa-list" data-oh-list>
-    <table>
-      <thead><tr><th>Interview with</th><th>Recorded</th></tr></thead>
-      <tbody>
-${rows}
-      </tbody>
-    </table>
-  </div>`;
+  const data = readJson('data/oral-histories.json') || {};
+  const interviews = data.interviews || [];
+  const groups = (data.communities || [])
+    .map(c => ({ ...c, items: interviews.filter(o => o.community === c.id) }))
+    .filter(c => c.items.length);
+
+  // An interview with a mistyped community would otherwise vanish silently.
+  const known = new Set(groups.map(c => c.id));
+  interviews.filter(o => !known.has(o.community)).forEach(o =>
+    console.error(`  !  oral history ${o.id} (${o.name}) has no matching community, so it is not listed`));
+
+  const jump = `<p class="fa-jump">Go to: ${groups.map(c =>
+    `<a href="#${escapeHtml(c.id)}">${escapeHtml(c.name)} (${c.items.length})</a>`).join(' ')}</p>`;
+
+  return jump + groups.map(c => `
+    <div data-oh-group>
+      <h3 class="fa-box" id="${escapeHtml(c.id)}">${escapeHtml(c.name)} <span>${c.items.length} recordings</span></h3>
+      <p>${c.intro || ''}</p>
+      <div class="dir-table fa-list" data-oh-list>
+        <table>
+          <thead><tr><th>Interview with</th><th>Recorded</th></tr></thead>
+          <tbody>
+${c.items.map(o => `            <tr id="${escapeHtml(o.id)}" data-oh-row>
+              <td class="fa-col-title"><a href="https://archive.org/details/${escapeHtml(o.id)}" target="_blank" rel="noopener">${escapeHtml(o.name)}</a>${o.note ? `<span class="fa-col-note">${escapeHtml(o.note)}</span>` : ''}</td>
+              <td class="fa-col-extent">${escapeHtml(o.date || 'Date not recorded')}</td>
+            </tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+    </div>${relatedTalksHtml(c, (data.talks || []).filter(t => t.community === c.id))}`).join('\n');
+}
+
+/* Lectures are not interviews, so they get a list of their own. */
+function relatedTalksHtml(c, talks) {
+  if (!talks.length) return '';
+  return `
+    <div data-oh-group>
+      <h3 class="fa-box" id="${escapeHtml(c.id)}-talks">${escapeHtml(c.name)}: related talks <span>${talks.length} recordings</span></h3>
+      <div class="dir-table fa-list" data-oh-list>
+        <table>
+          <thead><tr><th>Talk</th><th>Recorded</th></tr></thead>
+          <tbody>
+${talks.map(t => `            <tr id="${escapeHtml(t.id)}" data-oh-row>
+              <td class="fa-col-title"><a href="https://archive.org/details/${escapeHtml(t.id)}" target="_blank" rel="noopener">${escapeHtml(t.title)}</a><span class="fa-col-note">${escapeHtml(t.speaker)}</span></td>
+              <td class="fa-col-extent">${escapeHtml(t.date || 'Date not recorded')}</td>
+            </tr>`).join('\n')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
 }
 
 /* ---- Build ---- */

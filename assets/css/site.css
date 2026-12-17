@@ -888,7 +888,7 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 .fa-prepared { font-size: .85rem; color: var(--ink-faint); margin: 2.5rem 0 1rem; }
 
 /* Oral histories: rows the search box has hidden, and the one a link points to. */
-[data-oh-list][hidden], [data-oh-list] tr[hidden] { display: none !important; }
+[data-oh-group][hidden], [data-oh-list] tr[hidden] { display: none !important; }
 [data-oh-list] tr { scroll-margin-top: 1rem; }
 [data-oh-list] tr:target { background: var(--clay-light); }
 

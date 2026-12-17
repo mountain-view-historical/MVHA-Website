@@ -156,7 +156,10 @@ nobody — and the page links to the Oral Histories page instead.
 
 Edit `data/oral-histories.json`, then rebuild. Each interview has the
 recording's identifier on the Internet Archive, the name to show, a `sort` (last
-name first, which sets the order) and the date. We keep no copies: the
+name first, which sets the order), the date and a `community`, which must match
+one of the communities listed at the top of the file. That decides which heading
+the interview appears under. For the 1977–78 interviews it follows the three
+volumes of the book *Bittersweet*. We keep no copies: the
 recordings belong to the City library and are played on the Internet Archive.
 
 ### Timeline
