@@ -396,8 +396,7 @@
       }).join(''));
     }
     if (notice && ia && ia.oralHistories) {
-      notice.innerHTML = 'The same collections hold ' + ia.oralHistories +
-        ' recorded oral history interviews, which are not photographs and so are not listed here. ' +
+      notice.innerHTML = 'The same collections hold recorded oral history interviews, which are not photographs and so are not listed here. ' +
         '<a href="' + BASE + 'oral-histories.html">See the list and listen to them</a>.';
     }
 
@@ -1645,24 +1644,34 @@
     const input = $('[data-oh-q]');
     if (!input) return;
     const status = $('[data-oh-status]');
-    const list = $('[data-oh-list]');
-    const rows = $$('[data-oh-row]').map(function (row) {
-      return { row: row, hay: row.textContent.replace(/\s+/g, ' ').toLowerCase() };
+    const groups = $$('[data-oh-group]').map(function (group) {
+      /* The heading counts too, so that "Japanese" finds that whole group. */
+      const heading = $('h3', group).firstChild.textContent;
+      return {
+        group: group,
+        rows: $$('[data-oh-row]', group).map(function (row) {
+          return { row: row, hay: (heading + ' ' + row.textContent).replace(/\s+/g, ' ').toLowerCase() };
+        })
+      };
     });
 
     function run() {
       const terms = searchTerms(input.value);
       let found = 0;
-      rows.forEach(function (r) {
-        const hit = matchesTerms(r.hay, terms);
-        r.row.hidden = !hit;
-        if (hit) found++;
+      groups.forEach(function (g) {
+        let here = 0;
+        g.rows.forEach(function (r) {
+          const hit = matchesTerms(r.hay, terms);
+          r.row.hidden = !hit;
+          if (hit) here++;
+        });
+        g.group.hidden = !here;
+        found += here;
       });
-      list.hidden = !found;
       status.hidden = !terms.length;
       status.textContent = !terms.length ? ''
-        : found ? found + (found === 1 ? ' interview' : ' interviews')
-        : 'No interviews match that name. Try just the family name, or another spelling.';
+        : found ? found + (found === 1 ? ' recording' : ' recordings')
+        : 'No recordings match that name. Try just the family name, or another spelling.';
     }
 
     input.addEventListener('input', run);
@@ -1918,12 +1927,23 @@
     /* The recorded interviews, one result per recording. */
     const oralData = await loadData('oral-histories');
     if (oralData) {
+      const communities = {};
+      (oralData.communities || []).forEach(function (c) { communities[c.id] = c.name; });
       (oralData.interviews || []).forEach(function (o) {
+        const community = communities[o.community] || '';
         index.push({
           kind: 'Oral history', title: 'Interview with ' + o.name,
           url: BASE + 'oral-histories.html#' + o.id,
-          snippet: ['Recorded interview', o.date, o.note].filter(Boolean).join(' — '),
-          haystack: ('oral history recorded interview with ' + o.name + ' ' + (o.date || '') + ' ' + (o.note || '')).toLowerCase()
+          snippet: ['Recorded interview', community, o.date, o.note].filter(Boolean).join(' — '),
+          haystack: ('oral history recorded interview with ' + o.name + ' ' + (o.date || '') + ' ' + (o.note || '') + ' ' + community).toLowerCase()
+        });
+      });
+      (oralData.talks || []).forEach(function (t) {
+        index.push({
+          kind: 'Oral history', title: t.title,
+          url: BASE + 'oral-histories.html#' + t.id,
+          snippet: ['Recorded talk', t.speaker, t.date].filter(Boolean).join(' — '),
+          haystack: ('recorded talk ' + t.title + ' ' + t.speaker + ' ' + (t.date || '') + ' ' + (communities[t.community] || '')).toLowerCase()
         });
       });
     }
