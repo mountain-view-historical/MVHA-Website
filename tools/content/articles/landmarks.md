@@ -35,7 +35,7 @@ Or [join a guided walking tour](events.html).
 
 *Built 1867 · National Register 1978*
 
-![The Rengstorff House at Shoreline Park](assets/images/Rengstorff-house-1024x834.png)
+![The Rengstorff House at Shoreline Park](assets/images/rengstorff-house-city.jpg "Photograph courtesy of the City of Mountain View.")
 
 The Rengstorff House is the oldest structure still standing in Mountain View. It was built in 1867 by Henry Rengstorff, a German immigrant who came to California during the Gold Rush but made his fortune farming in the Santa Clara Valley and operating a shipping port on Mountain View’s bay front known as Rengstorff Landing.
 

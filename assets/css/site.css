@@ -658,8 +658,8 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 .tier .amount { font-family: var(--font-display); font-size: 2.4rem; font-weight: 600; color: var(--green); line-height: 1; margin: .25rem 0 .1rem; }
 .tier .per { font-size: .84rem; color: var(--ink-faint); margin-bottom: 1.1rem; }
 .tier ul { list-style: none; padding: 0; margin: 0 0 1.5rem; font-size: .93rem; }
-.tier li { padding: .4rem 0; color: var(--ink-soft); display: flex; gap: .55rem; }
-.tier li::before { content: "\2713"; color: var(--clay); font-weight: 700; }
+.tier li { padding: .4rem 0 .4rem 1.35rem; color: var(--ink-soft); position: relative; }
+.tier li::before { content: "\2713"; color: var(--clay); font-weight: 700; position: absolute; left: 0; }
 .tier .btn { margin-top: auto; }
 /* A tier can offer more than one way to pay — a single year, or a
    membership that renews itself. Only the first is pushed to the
