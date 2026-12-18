@@ -528,14 +528,14 @@ async function render(page, query, patch) {
      is empty. Nothing on the page may point nowhere. */
   doc = await render('donate.html');
   check('no dead buttons on the donate page',
-    doc.querySelectorAll('#give [data-pay]').length === 0);
-  check('the donate page says how to give by check instead',
-    /being set up/.test(doc.querySelector('#give').textContent));
+    doc.querySelectorAll('main [data-pay]').length === 0);
+  check('the donate page says how to give by mail instead',
+    /being set up/.test(doc.querySelector('main').textContent));
   check('no tip note while there is nothing to pay with',
-    !doc.querySelector('#give .pay-note'));
+    !doc.querySelector('main .pay-note'));
   doc = await render('membership.html');
   check('no dead buttons on the membership page',
-    doc.querySelectorAll('.tier [data-pay]').length === 0);
+    doc.querySelectorAll('main [data-pay]').length === 0);
   check('the membership page says how to join by mail instead',
     /being set up/.test(doc.querySelector('#join-online').textContent));
 
@@ -546,19 +546,21 @@ async function render(page, query, patch) {
   };
 
   doc = await render('donate.html', '', zeffy);
-  check('the donate button goes to the Zeffy donation form',
-    doc.querySelector('#give [data-pay="donate"]').getAttribute('href') === 'https://www.zeffy.com/en-US/donation-form/give');
-  check('the pay-by-check notice steps aside',
-    !doc.querySelector('#give [data-pay-unless]'));
+  const gives = [...doc.querySelectorAll('main [data-pay="donate"]')];
+  check('one donate button, and it goes to the Zeffy donation form',
+    gives.length === 1 && gives[0].getAttribute('href') === 'https://www.zeffy.com/en-US/donation-form/give');
+  check('the "being set up" notice steps aside',
+    !doc.querySelector('main [data-pay-unless]'));
   check('the optional tip is explained',
-    /optional tip/.test(doc.querySelector('#give .pay-note').textContent));
+    /optional tip/.test(doc.querySelector('main .pay-note').textContent));
+  check('no second donation section further down', !doc.querySelector('#give'));
 
   doc = await render('membership.html', '', zeffy);
-  const joins = [...doc.querySelectorAll('.tier [data-pay]')];
-  check('a Household button and a Lifetime button', joins.length === 2);
-  check('both go to the Zeffy membership form',
-    joins.every(a => a.getAttribute('href') === 'https://www.zeffy.com/en-US/ticketing/join'));
-  check('the "how to join" fallbacks step aside', !doc.querySelector('.tier [data-pay-unless]'));
+  const joins = [...doc.querySelectorAll('main [data-pay="membership"]')];
+  check('one join button, under the membership boxes', joins.length === 1 && !doc.querySelector('.tier [data-pay]'));
+  check('it goes to the Zeffy membership form',
+    joins[0] && joins[0].getAttribute('href') === 'https://www.zeffy.com/en-US/ticketing/join');
+  check('the "how to join" fallback steps aside', !doc.querySelector('.btn-row [data-pay-unless]'));
   check('no card details are asked for on our own pages',
     !/type="(card|cc)|card number|credit card/i.test(doc.querySelector('main').innerHTML));
   check('no mention of Stripe is left',

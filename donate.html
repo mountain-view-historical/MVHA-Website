@@ -103,7 +103,9 @@
         <p class="eyebrow">Option one</p>
         <h3>Give online</h3>
         <p>The quickest way to support our work. Pay by card, Apple Pay, Google Pay, or bank transfer through Zeffy, the free payment service we use, and your receipt arrives by email straight away.</p>
-        <a class="btn btn--primary" href="#give">Make a donation</a>
+        <a class="btn btn--primary" data-pay="donate">Make a donation</a>
+        <p data-pay-unless="donate" hidden><strong>Online giving is being set up.</strong> In the meantime, please give by mail, or email <a href="mailto:info@mountainviewhistorical.org">info@mountainviewhistorical.org</a> and we will help.</p>
+        <noscript><p><strong>Giving online needs JavaScript switched on.</strong> If you would rather not, please give by mail.</p></noscript>
       </div></div>
 
       <div class="card"><div class="card-body">
@@ -124,33 +126,8 @@
 
     <div class="callout" style="margin-top:3rem">
       <p><strong>We are a 501(c)(3) nonprofit organization, EIN 94-6115407.</strong> Donations are tax-deductible to the extent allowed by law.</p>
+      <p class="pay-note" data-pay-when="donate" hidden>Payments are handled by Zeffy, which charges us no fees. At checkout Zeffy will suggest an optional tip to support its service; it goes to Zeffy, not to us, and you&rsquo;re welcome to change it to $0.</p>
     </div>
-  </div>
-</section>
-
-<section class="section section--tint" id="give">
-  <div class="wrap wrap-narrow">
-    <div class="section-head">
-      <p class="eyebrow">Online donation</p>
-      <h2>Make a gift</h2>
-      <p data-pay-when="donate" hidden>The button below opens our donation form on Zeffy&rsquo;s secure page, where you choose your amount and can tell us what your gift is for. Your card details are typed there&mdash;never on this website, and never by email&mdash;and a receipt is emailed to you as soon as the payment goes through.</p>
-    </div>
-
-    <div class="btn-row" data-pay-when="donate" hidden>
-      <a class="btn btn--primary" data-pay="donate">Donate online</a>
-    </div>
-
-    <p class="pay-note" data-pay-when="donate" hidden>Payments are handled by Zeffy, which charges us no fees. At checkout Zeffy will suggest an optional tip to support its service; it goes to Zeffy, not to us, and you&rsquo;re welcome to change it to $0.</p>
-
-    <div class="callout" data-pay-unless="donate" hidden>
-      <p><strong>Online giving is being set up.</strong> In the meantime please send a check payable to <strong>Mountain View Historical Association</strong> to P.O. Box 252, Mountain View, CA 94042, or email <a href="mailto:info@mountainviewhistorical.org">info@mountainviewhistorical.org</a> and we will help.</p>
-    </div>
-
-    <noscript>
-      <div class="callout">
-        <p><strong>To give online you will need JavaScript switched on</strong>, because the donation buttons are put in place by a small script. If you would rather not, please send a check payable to <strong>Mountain View Historical Association</strong> to P.O. Box 252, Mountain View, CA 94042, or email <a href="mailto:info@mountainviewhistorical.org">info@mountainviewhistorical.org</a> and we will help.</p>
-      </div>
-    </noscript>
   </div>
 </section>
 </main>
