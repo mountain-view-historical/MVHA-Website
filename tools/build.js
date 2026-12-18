@@ -93,10 +93,10 @@ const NAV = [
 ];
 
 const SOCIAL = [
-  ['Facebook', 'https://www.facebook.com/MVHistory/'],
+  ['Facebook', 'https://www.facebook.com/MVHistory'],
+  ['Instagram', 'https://www.instagram.com/mountain_view_historical_'],
   ['X', 'https://x.com/MtnViewHistory/'],
-  ['YouTube', 'https://www.youtube.com/channel/UCAFiwAd-1vbl7DSoFTzEbZQ'],
-  ['LinkedIn', 'https://www.linkedin.com/company/mountain-view-pioneer-&amp;-historical-assn/']
+  ['YouTube', 'https://www.youtube.com/channel/UCAFiwAd-1vbl7DSoFTzEbZQ']
 ];
 
 /* ---- Layout pieces ---- */
