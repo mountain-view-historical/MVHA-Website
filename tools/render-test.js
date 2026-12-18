@@ -554,6 +554,8 @@ async function render(page, query, patch) {
   check('the optional tip is explained',
     /optional tip/.test(doc.querySelector('main .pay-note').textContent));
   check('no second donation section further down', !doc.querySelector('#give'));
+  check('the donate button opens Zeffy in a new tab',
+    gives[0] && gives[0].getAttribute('target') === '_blank' && /noopener/.test(gives[0].getAttribute('rel')));
 
   doc = await render('membership.html', '', zeffy);
   const joins = [...doc.querySelectorAll('main [data-pay="membership"]')];
@@ -561,6 +563,8 @@ async function render(page, query, patch) {
   check('it goes to the Zeffy membership form',
     joins[0] && joins[0].getAttribute('href') === 'https://www.zeffy.com/en-US/ticketing/join');
   check('the "how to join" fallback steps aside', !doc.querySelector('.btn-row [data-pay-unless]'));
+  check('the join button opens Zeffy in a new tab',
+    joins[0] && joins[0].getAttribute('target') === '_blank');
   check('no card details are asked for on our own pages',
     !/type="(card|cc)|card number|credit card/i.test(doc.querySelector('main').innerHTML));
   check('no mention of Stripe is left',
