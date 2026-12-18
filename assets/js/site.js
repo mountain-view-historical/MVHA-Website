@@ -2391,6 +2391,9 @@
       const url = links[el.getAttribute('data-pay')];
       if (!isReal(url)) { el.remove(); return; }
       el.setAttribute('href', url.trim());
+      // Zeffy opens in a new tab, so our page is still there afterward.
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener');
     });
 
     // Blocks that only appear once a button is ready...
