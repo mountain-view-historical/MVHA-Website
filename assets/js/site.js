@@ -683,7 +683,7 @@
     function ofKind(list, kind) {
       return kind ? list.filter(function (e) { return kindOf(e) === kind; }) : list;
     }
-    const KIND_NAMES = { quarterly: 'quarterly events', tour: 'walking tours' };
+    const KIND_NAMES = { quarterly: 'quarterly history events', tour: 'walking tours' };
 
     upcomingMounts.forEach(function (mount) {
       const kind = mount.dataset.eventsUpcoming;

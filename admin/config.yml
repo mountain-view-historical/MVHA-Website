@@ -199,7 +199,7 @@ collections:
               - { name: when, label: When, widget: string, hint: 'For example: September, or Spring, summer & fall' }
 
           - name: archive
-            label: Past quarterly programs
+            label: Past events, 2024 and earlier
             label_singular: Year
             widget: list
             required: false
