@@ -33,9 +33,8 @@
           <li>Discounts on fee-based events</li>
           <li>Free entry to quarterly history events</li>
         </ul>
-        <a class="btn btn--primary" data-pay="membership-household">Join for a year</a>
-        <a class="btn btn--ghost" data-pay="membership-auto">Join and renew automatically</a>
-        <a class="btn btn--primary" data-pay-unless="membership-household membership-auto" href="#join-online" hidden>How to join</a>
+        <a class="btn btn--primary" data-pay="membership">Join or renew</a>
+        <a class="btn btn--primary" data-pay-unless="membership" href="#join-online" hidden>How to join</a>
       </div>
 
       <div class="tier">
@@ -47,8 +46,8 @@
           <li>No renewals to remember</li>
           <li>Directly supports the archive long term</li>
         </ul>
-        <a class="btn btn--ghost" data-pay="membership-lifetime">Join for life</a>
-        <a class="btn btn--ghost" data-pay-unless="membership-lifetime" href="#join-online" hidden>How to join</a>
+        <a class="btn btn--ghost" data-pay="membership">Join for life</a>
+        <a class="btn btn--ghost" data-pay-unless="membership" href="#join-online" hidden>How to join</a>
       </div>
 
       <div class="tier">
@@ -66,29 +65,31 @@
     <div class="section-head">
       <p class="eyebrow">New membership &amp; renewal</p>
       <h2>Joining online</h2>
-      <p data-pay-when="membership-household membership-auto membership-lifetime" hidden>Choosing a membership above takes you to Stripe, the company that handles our card payments. Your card details are typed on Stripe&rsquo;s own secure page&mdash;never on this website, and never by email&mdash;and a receipt is emailed to you the moment the payment goes through.</p>
+      <p data-pay-when="membership" hidden>Both membership buttons above open our membership form on Zeffy, the free payment service we use, where you choose Household or Lifetime. Your card details are typed on Zeffy&rsquo;s own secure page&mdash;never on this website, and never by email&mdash;and a receipt is emailed to you the moment the payment goes through.</p>
     </div>
 
-    <div class="callout callout--warn" data-pay-unless="membership-household membership-auto membership-lifetime" hidden>
+    <div class="callout callout--warn" data-pay-unless="membership" hidden>
       <p><strong>Joining online is being set up.</strong> In the meantime please send your name and address with a check payable to the <strong>Mountain View Historical Association</strong> to P.O. Box 252, Mountain View, CA 94042, or email <a href="mailto:membership@mountainviewhistorical.org">membership@mountainviewhistorical.org</a> and we will help.</p>
     </div>
 
     <div class="callout">
-      <h3>What Stripe asks you</h3>
+      <h3>What the form asks you</h3>
       <ul>
-        <li>Your name, email address, and postal address</li>
+        <li>Your name, email address, and mailing address</li>
         <li>Whether this is a new membership or a renewal</li>
         <li>Which newsletter you would like&mdash;digital, print, both, or none</li>
         <li>Anyone else in your household the membership should cover</li>
+        <li>Whether you would be interested in volunteering or serving on the board</li>
+        <li>A phone number, if you would like to give one</li>
       </ul>
       <p>That is everything the Membership Committee needs. It arrives with the payment, so nothing has to be sent on separately.</p>
     </div>
 
-    <p>Two ways to pay for a household membership, whichever suits you better:</p>
-    <ul>
-      <li><strong>Join for a year</strong>&mdash;a single $30 payment. We will write to you when it is time to renew.</li>
-      <li><strong>Join and renew automatically</strong>&mdash;$30 now and $30 each year afterward, until you tell us to stop. You can cancel at any time by emailing <a href="mailto:membership@mountainviewhistorical.org">membership@mountainviewhistorical.org</a>.</li>
-    </ul>
+    <p>Every membership runs to December 31. If you join on or after October 1, your membership lasts through December 31 of the following year.</p>
+
+    <p>When you choose a household membership, the form also lets you renew automatically&mdash;$30 now and $30 each year afterward, until you ask us to stop. Leave it unticked if you would rather pay each year yourself; you will get an email reminder before your membership ends. To stop automatic renewal at any time, email <a href="mailto:membership@mountainviewhistorical.org">membership@mountainviewhistorical.org</a>.</p>
+
+    <p class="pay-note" data-pay-when="membership" hidden>Payments are handled by Zeffy, which charges us no fees. At checkout Zeffy will suggest an optional tip to support its service; it goes to Zeffy, not to us, and you&rsquo;re welcome to change it to $0.</p>
 
     <p>If you would like to help as well as join, have a look at the <a href="volunteer.html">volunteer opportunities</a> and tell us which appeal&mdash;there is always something that needs doing, and no experience is required.</p>
 

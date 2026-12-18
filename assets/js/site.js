@@ -2352,16 +2352,17 @@
   })();
 
   /* ====================================================================
-     11. Payment buttons (Stripe)
+     11. Payment buttons (Zeffy)
      --------------------------------------------------------------------
      The Donate and Membership pages have buttons that hand the visitor
-     over to Stripe, which is where card details are typed -- never on
-     this website. The web address of each Stripe page lives in
-     data/payments.json; see PAYMENTS.md for how to create them.
+     over to Zeffy, the free payment service we use. Card details are
+     typed on Zeffy's own page -- never on this website. The web address
+     of each Zeffy form lives in data/payments.json; see PAYMENTS.md.
 
-     Each fund the Association collects for has its own Stripe page, so
-     "what is your gift for?" is asked here and the answer decides which
-     page the amount buttons lead to.
+     There is one form for donations and one for memberships. The
+     membership form offers both Household and Lifetime, and Zeffy asks
+     about automatic renewal itself, so every membership button leads to
+     the same form.
 
      Anything marked data-pay="..." here is filled in from that file. If
      the matching address has not been set up yet, the button is removed
@@ -2373,87 +2374,23 @@
      ==================================================================== */
 
   (async function initPayments() {
-    if (!$('[data-pay], [data-pay-amounts], [data-pay-fund], [data-pay-when], [data-pay-unless]')) return;
+    if (!$('[data-pay], [data-pay-when], [data-pay-unless]')) return;
 
     const data = await loadData('payments') || {};
-    const d = data.donate || {};
-    const m = data.membership || {};
 
     function isReal(url) {
       return typeof url === 'string' && /^https:\/\//i.test(url.trim());
     }
 
-    /* Each fund the Association is collecting for has a Stripe page of its
-       own, so the donor answers "what is this for?" here rather than
-       again on Stripe. Funds with no link yet are simply not offered. */
-    const funds = (d.funds || []).filter(function (f) { return f && isReal(f.link); });
-
     const links = {
-      'donate':               funds.length ? funds[0].link : '',
-      'donate-monthly':       d.monthlyLink,
-      'membership-household': m.householdLink,
-      'membership-auto':      m.householdAutoLink,
-      'membership-lifetime':  m.lifetimeLink
+      'donate':     (data.donate || {}).link,
+      'membership': (data.membership || {}).link
     };
-
-    /* An amount button points at the fund the donor has chosen, with the
-       amount already filled in. Stripe calls that prefilled_amount, and
-       counts in cents. The visitor can still change it on Stripe's own
-       page. */
-    function withAmount(url, dollars) {
-      const n = Math.round(Number(dollars) * 100);
-      if (!n || n < 0) return url;
-      return url + (url.indexOf('?') === -1 ? '?' : '&') + 'prefilled_amount=' + n;
-    }
-
-    // The "what is your gift for?" menu, built from the funds that have a
-    // link. With only one fund there is nothing to ask, so nothing appears.
-    const fundBox = $('[data-pay-fund]');
-    let fundLink = funds.length ? funds[0].link.trim() : '';
-
-    if (fundBox) {
-      if (funds.length < 2) {
-        fundBox.remove();
-      } else {
-        fundBox.innerHTML =
-          '<label for="d-fund">What is your gift for?</label>' +
-          '<select id="d-fund">' +
-            funds.map(function (f, i) {
-              return '<option value="' + i + '">' + esc(f.label || 'The MVHA') + '</option>';
-            }).join('') +
-          '</select>';
-        fundBox.hidden = false;
-        $('#d-fund', fundBox).addEventListener('change', function () {
-          fundLink = funds[Number(this.value)].link.trim();
-          drawAmounts();
-        });
-      }
-    }
-
-    // Preset amount buttons, built from the list in payments.json.
-    const amountRow = $('[data-pay-amounts]');
-
-    function drawAmounts() {
-      if (!amountRow) return;
-      const amounts = (d.amounts || []).filter(function (n) { return Number(n) > 0; });
-      amountRow.innerHTML = amounts.map(function (n) {
-        return '<a class="btn btn--ghost amount-btn" href="' +
-          esc(withAmount(fundLink, n)) + '">$' + esc(n) + '</a>';
-      }).join('') +
-      '<a class="btn btn--primary amount-btn amount-btn--other" href="' +
-        esc(fundLink) + '">Another amount</a>';
-    }
-
-    if (amountRow) {
-      if (!fundLink || !(d.amounts || []).length) amountRow.remove();
-      else drawAmounts();
-    }
 
     $$('[data-pay]').forEach(function (el) {
       const url = links[el.getAttribute('data-pay')];
       if (!isReal(url)) { el.remove(); return; }
-      const amount = el.getAttribute('data-pay-amount');
-      el.setAttribute('href', amount ? withAmount(url.trim(), amount) : url.trim());
+      el.setAttribute('href', url.trim());
     });
 
     // Blocks that only appear once a button is ready...

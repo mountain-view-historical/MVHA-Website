@@ -1199,19 +1199,13 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 }
 
 /* ==========================================================================
-   Donation amount buttons
+   Payment note
    --------------------------------------------------------------------------
-   A row of suggested amounts on the Donate page. Each one opens Stripe with
-   that amount already filled in; the last opens Stripe with the box empty.
+   The small print under the Donate and Membership buttons that explains
+   Zeffy's optional tip.
    ========================================================================== */
 
-.give-fund { max-width: 420px; margin-top: 1.75rem; }
-.amount-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 .5rem; }
-.amount-btn { min-width: 92px; justify-content: center; font-variant-numeric: tabular-nums; }
-.amount-btn--other { min-width: 150px; }
-
 .pay-note {
-  display: flex; align-items: center; gap: .5rem;
   font-size: .86rem; color: var(--ink-faint);
   margin-top: 1.25rem;
 }
@@ -1219,7 +1213,7 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 /* A block hidden with the HTML "hidden" attribute must stay hidden even when
    a rule above gives it display:flex or display:grid. The payment buttons
    rely on this: blocks wait, hidden, until the script knows whether the
-   Stripe links have been set up. */
+   Zeffy links have been set up. */
 [hidden] { display: none !important; }
 
 /* ---- Articles (articles/*.html, built from tools/content/articles) ---- */

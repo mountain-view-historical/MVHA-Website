@@ -14,10 +14,10 @@ nothing to the site visitors download, and is not switched on until you
 follow [SETUP-CMS.md](SETUP-CMS.md). Once it is on, hand editors
 [EDITING.md](EDITING.md) and nothing else.
 
-Payments run through Stripe — [PAYMENTS.md](PAYMENTS.md). Neither the Stripe
-account nor the old site's HostGator hosting is owned by whoever maintains
-this site, so [ACCOUNTS.md](ACCOUNTS.md) explains how to get added to each
-one, at a level that carries no control over the money.
+Payments run through Zeffy — [PAYMENTS.md](PAYMENTS.md). The Zeffy account
+is owned by the Treasurer, with other officers signing in with their own
+logins. [ACCOUNTS.md](ACCOUNTS.md) explains the other accounts the site
+depends on.
 
 ---
 
@@ -545,12 +545,12 @@ These were external on the old site too and continue to work unchanged:
 
 ### Forms and payments
 
-**Payments are done.** Donations and membership dues are taken by Stripe: the
-buttons on the Donate and Membership pages open a page Stripe hosts, and no
+**Payments are done.** Donations and membership dues are taken by Zeffy: the
+buttons on the Donate and Membership pages open a form Zeffy hosts, and no
 card details are typed on this website or sent by email. The web addresses of
-those Stripe pages are the only thing kept here, in `data/payments.json`, and
-they are meant to be public. **PAYMENTS.md** explains how to create the links,
-what each one is for, and how to look after them afterwards.
+our two Zeffy forms are the only thing kept here, in `data/payments.json`, and
+they are meant to be public. **PAYMENTS.md** explains how the forms are set
+up and how to connect them.
 
 **The volunteer and contact forms** still open the visitor's email program
 with the details filled in. That needs no server and costs nothing, but it is
@@ -613,7 +613,7 @@ data/events.json                Events. Edit freely.
 data/photos.json                Our own photographs. Edit freely.
 data/slider.json                The pictures that slide across the home page.
                                 Edit freely, or in /admin.
-data/payments.json              The Stripe pages the Donate and Membership
+data/payments.json              The Zeffy forms the Donate and Membership
                                 buttons lead to. See PAYMENTS.md.
 data/photos-ia.json             Generated. The Internet Archive catalog —
                                 run tools/ia/build-photos.js, do not edit.
