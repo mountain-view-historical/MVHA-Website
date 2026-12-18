@@ -250,24 +250,24 @@ finished loading. `node tools/check.js` says so if they drift apart.
 
 **Payment links.**
 
-Donations and dues are taken by Stripe. The buttons on the Donate and
-Membership pages open a page Stripe hosts and looks after — nobody types a
+Donations and dues are taken by Zeffy. The buttons on the Donate and
+Membership pages open a form Zeffy hosts and looks after — nobody types a
 card number on our website, and nobody should ever send us one by email.
 
-This section holds nothing but the web addresses of those Stripe pages, which
-are public by design. There is no password or account detail here, and
+This section holds nothing but the web addresses of our two Zeffy forms,
+which are public by design. There is no password or account detail here, and
 nothing here can put anyone's card at risk.
 
+- **Donation form** is where the Donate button leads.
+- **Membership form** is where both membership buttons lead. The member
+  chooses Household or Lifetime on the form itself.
 - **A box left empty hides that button**, and the website shows the
-  "please send a check" wording instead. So the links can be added one at a
-  time without ever leaving a broken button on the site.
-- **Suggested amounts** are the buttons on the Donate page. Change them to
-  whatever the board prefers. Each one opens the same Stripe page with that
-  amount already filled in, and the donor can still change it there.
+  "please send a check" wording instead. So nothing on the site ever points
+  nowhere.
 
-Creating the Stripe pages themselves is a separate job, done once, on
-Stripe's own website. **PAYMENTS.md**, in the main folder, walks through it
-step by step.
+The forms themselves — prices, questions, wording — are changed on Zeffy's
+own website. **PAYMENTS.md**, in the main folder, explains how they are set
+up and how to copy their addresses.
 
 ---
 

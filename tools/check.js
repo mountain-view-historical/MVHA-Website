@@ -211,21 +211,17 @@ console.log('\nChecking payment links');
   const found = [];
   const check = (label, url) => {
     if (!url) return;
-    if (!/^https:\/\//i.test(url)) fail(`the ${label} payment link does not start with https:// — "${url}"`);
-    else if (/\/test_|dashboard\.stripe\.com/.test(url)) {
-      warn(`the ${label} payment link looks like a Stripe test link, which takes no money — "${url}"`);
-    } else found.push(label);
+    if (!/^https:\/\//i.test(url)) fail(`the ${label} form link does not start with https:// — "${url}"`);
+    else if (!/zeffy\.com\//i.test(url)) warn(`the ${label} form link is not a Zeffy address — "${url}"`);
+    else found.push(label);
   };
-  (pay.donate && pay.donate.funds || []).forEach(f => check(`donation (${f.label || 'unnamed fund'})`, f.link));
-  check('monthly donation', pay.donate && pay.donate.monthlyLink);
-  check('household membership', pay.membership && pay.membership.householdLink);
-  check('household membership, renewing', pay.membership && pay.membership.householdAutoLink);
-  check('lifetime membership', pay.membership && pay.membership.lifetimeLink);
+  check('donation', pay.donate && pay.donate.link);
+  check('membership', pay.membership && pay.membership.link);
 
   if (!found.length) {
     console.log('  ok    none set up yet — the Donate and Membership pages will show the pay-by-check wording (see PAYMENTS.md)');
   } else {
-    console.log(`  ok    ${found.length} payment link(s) in place: ${found.join(', ')}`);
+    console.log(`  ok    ${found.length} Zeffy form link(s) in place: ${found.join(', ')}`);
   }
 }
 

@@ -1,263 +1,183 @@
 # Taking payments — donations and membership dues
 
-The Donate and Membership pages hand visitors over to **Stripe** to pay.
+The Donate and Membership pages hand visitors over to **Zeffy** to pay.
 Nobody types a card number on our website, and no card number is ever sent to
 us by email.
 
-This document explains how that works, and how to create the Stripe pages the
-buttons lead to. It is written for somebody who has never used Stripe. Nothing
-here needs any technical knowledge, and nothing here involves editing the
-website's code.
+This document explains how that works, how our two Zeffy forms are set up,
+and how to connect them to the website. It is written for somebody who has
+never used Zeffy. Nothing here involves editing the website's code.
 
 ---
 
 ## How it works
 
-A **payment link** is a page that Stripe hosts and looks after. It has a web
-address like `https://buy.stripe.com/aEU5kEd2n7vF3E4288`, and it is where
-somebody actually pays. We make one for each thing a person can pay for, and
-our buttons point at them.
+Zeffy is a payment service built for nonprofits. We have two forms on it:
 
-That is the whole of the arrangement, and it is deliberately the simplest one
-available:
-
-- **Nothing secret lives on our website.** These addresses are meant to be
-  public. There is no password, key or account detail anywhere in our files,
-  so there is nothing to leak and nothing to keep up to date.
-- **Card details never touch us.** They are typed on Stripe's page, on
-  Stripe's computers. Everything about handling card numbers safely is
-  Stripe's responsibility, not the Association's.
-- **There is no code to maintain.** A future volunteer who has never seen this
-  website can change what we charge, or which questions we ask, from Stripe's
-  own website, without touching ours.
-- **Receipts are automatic.** Stripe emails one the moment a payment goes
-  through, so nobody has to send them by hand.
-
-The trade-off is that Stripe's page can ask at most **three questions of our
-own** on top of name, email and address. That is why the membership questions
-below are the three that matter and no more.
-
----
-
-## What has to be created
-
-Nine links altogether, of which five are the same link with a different name.
-**They can be made one at a time** — the website hides
-any button whose link has not been filled in yet, and puts the "please send a
-check" wording in its place, so nothing on the site is ever broken or
-half-finished while you work through them.
-
-| # | What it is for | Amount |
-| --- | --- | --- |
-| 1–5 | One donation link per fund — where it is needed most, the archive and History Center, markers and plaques, the Castro Street MVHS monument, publications and newsletter | Whatever the donor chooses |
-| 6 | Monthly donation *(optional)* | Whatever the donor chooses, every month |
-| 7 | Household membership, one year | $30 once |
-| 8 | Household membership, renewing automatically | $30 a year |
-| 9 | Lifetime membership | $300 once |
-
-A link per fund is why there are nine and not five. The alternative was one
-donation link with a dropdown on Stripe's page; the Association preferred to
-ask on its own page, which means the answer has to be carried by *which* link
-the donor is sent to. The gain is that the money arrives already recorded
-against the right fund, with no question for the donor to answer twice.
-
----
-
-## Before you start
-
-Sign in at **dashboard.stripe.com** with the Association's Stripe account.
-
-Two things are worth setting once, because every payment page inherits them:
-
-1. **Settings → Business → Branding.** Upload the MVHA logo and set the button
-   color to the site's green, `#2f5d50`. Stripe's page will then look like it
-   belongs to us.
-2. **Settings → Business → Public details.** Fill in the Association's name,
-   `info@mountainviewhistorical.org` and the website address. This is what
-   appears on receipts and on a donor's bank statement, so it should say
-   Mountain View Historical Association rather than anything abbreviated.
-
-Make sure the toggle at the top of the dashboard is **not** on *Test mode*
-when you create the real links. A test link looks identical but takes no
-money — its address contains `test_`, which is the giveaway.
-
----
-
-## 1–5. The donation links, one per fund
-
-**Payments → Payment links → Create payment link** (or **+ New**).
-
-Make the first one properly and then duplicate it four times, changing only
-the name. The Donate page shows one choice per fund, and sends the donor to
-the link belonging to whichever they picked.
-
-1. Choose **Donation** as the type, if Stripe offers it. If it does not,
-   choose **Product**, then under pricing choose **Customers choose what to
-   pay**.
-2. Name the product for the fund, beginning with the Association's name so
-   that receipts and bank statements make sense on their own:
-   **MVHA donation — where it is needed most**. Whatever you type here is what
-   the donor sees and what the receipt says, so it is worth getting right.
-3. Set a **suggested amount** of $100 and a **minimum** of $5.
-4. Under **Options**:
-   - Tick **Collect customer addresses** → *Billing addresses only*. We need
-     this for our records and for tax receipts.
-   - Tick **Collect customer names**.
-   - No custom fields are needed. What the gift is for is answered on our own
-     page, and is recorded by which link the donor used.
-5. Create the link and **copy its address**.
-
-Then duplicate it (the **⋯** menu on the link, then **Duplicate**) once per
-fund, renaming each:
-
-- MVHA donation — the archive and History Center
-- MVHA donation — historical markers and plaques
-- MVHA donation — Castro Street MVHS monument
-- MVHA donation — publications and newsletter
-
-Adding or retiring a fund later is a matter of creating one more link and
-adding a line in `/admin` → Payment links → *What a gift can be for*. A fund
-listed there with no link yet is simply not offered on the page, so a
-half-finished one can never be clicked.
-
-### 6. The monthly donation link (optional)
-
-Same as the first, with two differences: the price is **recurring, monthly**,
-and the product is named **MVHA monthly gift**. It is not tied to a fund.
-Skip this one if the board would rather not offer it — the website simply
-leaves that button out.
-
----
-
-## 7–9. The membership links
-
-Each membership is its own link. They differ only in the price, so the fastest
-way is to make the first one properly and then duplicate it.
-
-**Household, one year**
-
-1. **Create payment link → Product**, named **MVHA household membership, one
-   year**.
-2. Price: **$30**, **one-off**.
-3. Under **Options**:
-   - Tick **Collect customer addresses** → *Billing addresses only*.
-   - Tick **Collect customer names**.
-   - Add these three custom fields, in this order:
-
-     | Type | Label | Options |
-     | --- | --- | --- |
-     | Dropdown | Is this a new membership or a renewal? | New membership, Renewal |
-     | Dropdown | Which newsletter would you like? | Digital edition, by email · Print edition, by mail · Both · None, thank you |
-     | Text *(optional)* | Anyone else in your household this covers | — |
-
-   Three is Stripe's limit, which is why the question about volunteering is
-   not among them. The Membership page points people at the volunteer page
-   instead.
-
-**Household, renewing automatically** — duplicate the one above (the **⋯**
-menu on the link, then **Duplicate**), rename it **MVHA household membership,
-renewing yearly**, and change the price to **$30, recurring, yearly**.
-
-**Lifetime** — duplicate it again, rename it **MVHA lifetime membership**, set
-the price to **$300, one-off**, and remove the "new membership or renewal"
-question. Nobody renews a lifetime membership.
-
----
-
-## Putting the addresses on the website
-
-Sign in to the editing panel at **/admin**, open **Payment links**, and paste
-each address into the matching box:
-
-| Box | Which link |
+| Form | What it takes |
 | --- | --- |
-| Donations → What a gift can be for → *each fund's* Stripe link | 1–5 |
-| Donations → Monthly giving page | 6 |
-| Membership → Household, one year | 7 |
-| Membership → Household, renewing automatically | 8 |
-| Membership → Lifetime | 9 |
+| **Membership** | Household ($30 a year) and Lifetime ($300 once) |
+| **Donation** | A one-off gift of any amount |
 
-Press **Publish**. The website updates itself a minute or two later.
+Each form has its own web address on zeffy.com. The buttons on our Donate and
+Membership pages simply point at those addresses. That is the whole
+arrangement:
 
-The **suggested amounts** in the same section are the buttons that appear on
-the Donate page — $50, $100, $250 and $500 to begin with. Change them to
-whatever the board prefers; each one opens the same Stripe page with that
-amount already filled in, and the donor can still change it there.
+- **Nothing secret lives on our website.** The form addresses are meant to be
+  public. There is no password or key anywhere in our files.
+- **Card details never touch us.** They are typed on Zeffy's page. People can
+  also pay with Apple Pay, Google Pay, or a bank transfer.
+- **There is no code to maintain.** Prices, questions, and wording are all
+  changed on Zeffy's own website, without touching ours.
+- **Receipts are automatic.** Zeffy emails a tax receipt as soon as a payment
+  goes through.
 
-### Try it before you tell anybody
+### What it costs
 
-Open the Donate page, press an amount, and check that Stripe's page appears,
-shows the right amount, and has the Association's name on it. Do the same for
-each membership button. It is worth making one real $5 donation to yourself
-and refunding it from the dashboard — that proves the money arrives in the
-right bank account, which is the one thing none of the above can prove on its
-own.
-
----
-
-## Living with it afterwards
-
-**Where the money goes.** Stripe holds payments and pays them into the
-Association's bank account automatically, usually a couple of days later.
-**Balance → Payouts** shows what is on its way.
-
-**What it costs.** Stripe charges a percentage plus a few cents per payment.
-Non-profits can ask Stripe for a discounted rate — worth doing, and it is a
-form on their website, not a negotiation.
-
-**Seeing who paid and what they said.** **Payments** lists every payment;
-clicking one shows the name, address and the answers to our questions. The
-**Export** button gives a spreadsheet, which is the easiest way to hand the
-Membership Committee a list.
-
-**Automatic renewals.** These appear under **Billing → Subscriptions**, not
-under Payments. To stop somebody's renewal, find them there and cancel it. If
-a member emails asking to stop, that is where to go.
-
-**Refunds.** Open the payment and press **Refund**. No code, no phone call.
-
-**Changing the price.** Dues change every few years. Create a new payment link
-at the new price and paste its address into `/admin` over the old one. Leave
-the old link alone rather than deleting it — deleting it would break the
-history of who paid what.
+Zeffy charges us nothing, not even card fees. It pays for itself by asking
+each person at checkout for an optional tip to Zeffy. The tip is filled in
+for them, and they can lower it or change it to $0. The tip goes to Zeffy,
+never to us. Both of our pages carry a short note saying so, because members
+should not be surprised by it.
 
 ---
 
-## If something looks wrong
+## Who can sign in
 
-**A button has disappeared from the website.** Its box in `/admin` is empty,
-or the address in it does not begin with `https://`. That is the website being
-careful rather than showing a button that goes nowhere.
+The Treasurer owns the Zeffy account. Several other officers have full access,
+each with **their own login and their own phone** for the security code.
+Nobody shares a password.
 
-**The page says "Online giving is being set up".** Same cause: no link has
-been filled in yet for that page.
+When the Treasurer changes, ownership moves to the new Treasurer **before**
+the old one steps down. In Zeffy that is Settings → Manage users → the three
+dots next to the new Treasurer's name → **Make admin**. Only the current owner
+can do this.
 
-**Stripe says the link is inactive.** Someone deactivated it, or it had a
-limit on the number of payments. Reactivate it from the **⋯** menu, or make a
-new one and paste in the new address.
+This matters. Our old Stripe account had a single owner who could no longer
+sign in, and nobody else could change anything on it. Every arrangement in
+this section exists so that never happens again.
 
-**A payment arrived with no membership details.** The custom fields were left
-off that link. Add them in Stripe — existing links can be edited — and the
-answers will be there next time.
+Other people can be given just the parts they need. For example, someone who
+runs events can have events only, without seeing bank details.
 
 ---
 
-## For whoever maintains the website
+## Who looks after what
 
-The addresses live in `data/payments.json`. Buttons carry a `data-pay`
-attribute naming which link they want, and `initPayments` in
-`assets/js/site.js` fills in the addresses, removes any button whose link is
-missing, and shows the pay-by-check wording in its place. An amount button is
-the chosen fund's link with `?prefilled_amount=` and the amount in cents,
-which is Stripe's own way of pre-filling the box; changing the fund menu
-re-points every amount button.
+| Matter | Who |
+| --- | --- |
+| Membership communications and renewals | Membership Chair |
+| Questions about payments, refunds, and receipts | Treasurer |
+| The Zeffy account itself and who can sign in | Treasurer |
 
-Worth knowing before proposing anything cleverer: a payment link accepts only
-four things in its address — `prefilled_email`, `prefilled_amount`,
-`prefilled_promo_code` and `locale`. Answers given on our own page cannot be
-passed to Stripe any other way, which is exactly why a question asked here
-has to be carried by *which* link is used.
+---
 
-`node tools/render-test.js` covers both states — links set up and not yet set
-up — so a mistake here shows up as a failing test rather than as a dead button
-on the live site.
+## The membership form
+
+One form offers both levels.
+
+- **Household, $30.** Set to renew **yearly on a specific date: December 31.**
+  Everyone's membership ends on the same day, which makes the list easy to
+  keep.
+- **Lifetime, $300.** No expiration.
+
+**Joining late in the year.** Zeffy carries a new member over to the
+following year if they join within three months of the end date. So anyone
+who joins on or after **October 1** is a member through December 31 of the
+next year. This is a fixed Zeffy rule; it cannot be moved to another date.
+(The old rule was July 1. The board accepted October 1 in December 2026.)
+
+**Automatic renewal is offered** on Household. Zeffy ticks it for the member,
+and they can untick it. Anyone who renews automatically is charged $30 each
+December 31 until they cancel. Zeffy emails every member a reminder 30 days
+before their membership ends, whether or not they renew automatically.
+
+**The form does not ask for an extra donation**, and it does not point people
+to the Donate page. That was the board's choice.
+
+**What the form asks**, copied from the old website's form:
+
+- Whether this is a new membership or a renewal
+- Names of other household members
+- Newsletter preference: digital, print, both, or none
+- Interest in volunteering or serving on the board
+- Phone number (optional)
+
+Name, email, and mailing address are collected by Zeffy anyway.
+
+**Notifications.** The Membership Chair gets an email for every new
+membership. Anyone else can be added later, under the form's settings →
+Advanced settings → Manage collaborators.
+
+**Current members.** Members who joined before Zeffy are not in it, so Zeffy
+cannot remind them. For the first year, they are invited to renew on the
+Zeffy form. After that, Zeffy sends the reminders.
+
+---
+
+## The donation form
+
+- **Any amount**, chosen by the donor.
+- **One-off gifts only.** The board decided not to offer monthly giving.
+- An optional **"Reason for donation"** box, as on the old website.
+
+---
+
+## Connecting the forms to the website
+
+Do this once each form is finished and tested.
+
+1. In Zeffy, open **Campaigns**, find the form, and choose **Share**. Copy its
+   web address. It starts with `https://www.zeffy.com/`.
+2. Sign in to the editing panel at `/admin`.
+3. Open **Payment links**, then **Zeffy form links**.
+4. Paste the donation form's address into **Donation form**, and the
+   membership form's address into **Membership form**.
+5. Click **Publish**. The website updates in a minute or two.
+
+Each box can be filled in on its own. While a box is empty, that page shows
+"please send a check" wording instead of a button, so nothing on the site ever
+points nowhere.
+
+Both membership buttons, "Join or renew" and "Join for life", lead to the same
+form. The member chooses Household or Lifetime there.
+
+The addresses are kept in `data/payments.json`, if you would rather edit the
+file directly.
+
+---
+
+## Testing
+
+Before connecting a form to the website:
+
+1. Open the form's address on a phone and on a computer.
+2. Go through checkout with a real card for a small amount. A $1 donation is
+   enough.
+3. Check the receipt email, and check that the notification arrived.
+4. Note how the optional tip looks, so you can answer questions about it.
+5. Refund the test payment in Zeffy.
+
+---
+
+## Checks by mail
+
+Both pages also offer paying by check. Checks are payable to **Mountain View
+Historical Association**, which is the name on the bank account, and go to
+P.O. Box 252, Mountain View, CA 94042. (Our legal name is Mountain View
+Pioneer & Historical Association.)
+
+---
+
+## The old Stripe account
+
+The old website took payments through Stripe. That account's only owner is a
+former volunteer who can no longer sign in, so nobody can change anything on
+it.
+
+In December 2026, one member still had a yearly automatic renewal on it. The
+Membership Chair is contacting them to move to Zeffy. Their Stripe renewal has
+to be cancelled when they move, or they will be charged twice.
+
+Once no automatic payments remain, the Stripe account can be left alone. Our
+website no longer uses it.

@@ -524,75 +524,45 @@ async function render(page, query, patch) {
 
   console.log('\nPayment buttons');
 
-  /* Before anybody has created the Stripe links, data/payments.json is
-     empty. Nothing on the page may point nowhere. */
+  /* Before anybody has pasted in the Zeffy form links, data/payments.json
+     is empty. Nothing on the page may point nowhere. */
   doc = await render('donate.html');
   check('no dead buttons on the donate page',
-    doc.querySelectorAll('#give [data-pay], #give .amount-btn').length === 0);
-  check('no fund menu with nothing to choose from', !doc.querySelector('[data-pay-fund]'));
+    doc.querySelectorAll('#give [data-pay]').length === 0);
   check('the donate page says how to give by check instead',
     /being set up/.test(doc.querySelector('#give').textContent));
+  check('no tip note while there is nothing to pay with',
+    !doc.querySelector('#give .pay-note'));
   doc = await render('membership.html');
   check('no dead buttons on the membership page',
     doc.querySelectorAll('.tier [data-pay]').length === 0);
-  check('the membership page says how to join by post instead',
+  check('the membership page says how to join by mail instead',
     /being set up/.test(doc.querySelector('#join-online').textContent));
 
-  /* And once they have been created. */
-  const stripe = (rel, data) => rel !== 'data/payments.json' ? data : {
-    donate: {
-      funds: [
-        { label: 'Where it is needed most', link: 'https://buy.stripe.com/general' },
-        { label: 'Castro Street MVHS monument', link: 'https://buy.stripe.com/eagle' },
-        { label: 'Not ready yet', link: '' }
-      ],
-      amounts: [50, 100],
-      monthlyLink: 'https://buy.stripe.com/monthly'
-    },
-    membership: {
-      householdLink: 'https://buy.stripe.com/household',
-      householdAutoLink: 'https://buy.stripe.com/auto',
-      lifetimeLink: 'https://buy.stripe.com/lifetime'
-    }
+  /* And once they have been pasted in. */
+  const zeffy = (rel, data) => rel !== 'data/payments.json' ? data : {
+    donate: { link: 'https://www.zeffy.com/en-US/donation-form/give' },
+    membership: { link: 'https://www.zeffy.com/en-US/ticketing/join' }
   };
 
-  doc = await render('donate.html', '', stripe);
-  const fund = doc.querySelector('[data-pay-fund] select');
-  check('the donor is asked what the gift is for', !!fund);
-  check('a fund with no link yet is not offered',
-    fund && fund.querySelectorAll('option').length === 2,
-    fund && [...fund.querySelectorAll('option')].map(o => o.textContent).join(' / '));
-  const amounts = [...doc.querySelectorAll('#give .amount-btn')];
-  check(`an amount button each, plus one for any other amount (${amounts.length})`, amounts.length === 3);
-  check('the amount goes to the first fund, in cents',
-    amounts[0].getAttribute('href') === 'https://buy.stripe.com/general?prefilled_amount=5000',
-    amounts[0].getAttribute('href'));
-  check('the last button leaves the amount open',
-    amounts[2].getAttribute('href') === 'https://buy.stripe.com/general');
-
-  // Choosing another fund sends the same amounts somewhere else.
-  fund.value = '1';
-  fund.dispatchEvent(new (fund.ownerDocument.defaultView.Event)('change'));
-  const moved = [...doc.querySelectorAll('#give .amount-btn')];
-  check('choosing another fund re-points every button',
-    moved[0].getAttribute('href') === 'https://buy.stripe.com/eagle?prefilled_amount=5000' &&
-    moved[2].getAttribute('href') === 'https://buy.stripe.com/eagle',
-    moved[0].getAttribute('href'));
-
-  check('the monthly button appears once there is a link for it',
-    doc.querySelector('[data-pay="donate-monthly"]').getAttribute('href') === 'https://buy.stripe.com/monthly');
+  doc = await render('donate.html', '', zeffy);
+  check('the donate button goes to the Zeffy donation form',
+    doc.querySelector('#give [data-pay="donate"]').getAttribute('href') === 'https://www.zeffy.com/en-US/donation-form/give');
   check('the pay-by-check notice steps aside',
     !doc.querySelector('#give [data-pay-unless]'));
+  check('the optional tip is explained',
+    /optional tip/.test(doc.querySelector('#give .pay-note').textContent));
 
-  doc = await render('membership.html', '', stripe);
-  check('a year, an automatic renewal and a lifetime membership',
-    doc.querySelectorAll('.tier [data-pay]').length === 3);
-  check('each goes to its own Stripe page',
-    doc.querySelector('[data-pay="membership-household"]').getAttribute('href') === 'https://buy.stripe.com/household' &&
-    doc.querySelector('[data-pay="membership-auto"]').getAttribute('href') === 'https://buy.stripe.com/auto' &&
-    doc.querySelector('[data-pay="membership-lifetime"]').getAttribute('href') === 'https://buy.stripe.com/lifetime');
+  doc = await render('membership.html', '', zeffy);
+  const joins = [...doc.querySelectorAll('.tier [data-pay]')];
+  check('a Household button and a Lifetime button', joins.length === 2);
+  check('both go to the Zeffy membership form',
+    joins.every(a => a.getAttribute('href') === 'https://www.zeffy.com/en-US/ticketing/join'));
+  check('the "how to join" fallbacks step aside', !doc.querySelector('.tier [data-pay-unless]'));
   check('no card details are asked for on our own pages',
     !/type="(card|cc)|card number|credit card/i.test(doc.querySelector('main').innerHTML));
+  check('no mention of Stripe is left',
+    !/stripe/i.test(doc.querySelector('main').textContent));
 
   console.log('\nNavigation');
   doc = await render('events.html');

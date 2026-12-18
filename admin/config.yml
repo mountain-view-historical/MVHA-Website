@@ -337,7 +337,7 @@ collections:
               - { name: link, label: Where it links to, widget: string, required: false, hint: 'Optional — for example: archive.html?photo=mayfield-mall. Leave empty for a picture that is not a link.' }
 
   # ------------------------------------------------------------------
-  # Payment links — the Stripe pages the Donate and Membership buttons
+  # Payment links — the Zeffy forms the Donate and Membership buttons
   # hand visitors over to. Nothing secret belongs here: these addresses
   # are meant to be public. See PAYMENTS.md in the main folder.
   # ------------------------------------------------------------------
@@ -345,53 +345,28 @@ collections:
     label: Payment links
     files:
       - name: payments
-        label: Stripe payment links
+        label: Zeffy form links
         file: data/payments.json
         description: >-
-          The Stripe pages our Donate and Membership buttons lead to. Create the links
-          in the Stripe dashboard, then paste each web address here. A box left empty
-          simply hides that button on the website, so they can be added one at a time.
+          The Zeffy forms our Donate and Membership buttons lead to. Copy each form's
+          address from the Zeffy dashboard and paste it here. A box left empty simply
+          hides that button on the website, so they can be added one at a time.
           Step-by-step instructions are in PAYMENTS.md.
         fields:
           - name: _comment
             label: Note to editors
             widget: hidden
-            default: "Payment links. Each line below is the web address of a Stripe payment link — the page Stripe hosts where somebody actually types their card details. Create the links in the Stripe dashboard and paste the addresses here; see PAYMENTS.md in the main folder for step-by-step instructions. A line left empty simply hides that button on the website, so it is safe to add them one at a time. Nothing secret belongs in this file: these addresses are meant to be public."
-
+            default: "Zeffy form links. Each line below is the web address of one of our forms on Zeffy, the free payment service we use for donations and memberships. Copy the address from the Zeffy dashboard (Campaigns, then Share) and paste it here; see PAYMENTS.md in the main folder for step-by-step instructions. A line left empty hides that button on the website, so it is safe to add them one at a time. Nothing secret belongs in this file: these addresses are meant to be public."
           - name: donate
             label: Donations
             widget: object
             fields:
-              - name: funds
-                label: What a gift can be for
-                label_singular: Fund
-                widget: list
-                required: false
-                summary: '{{fields.label}}'
-                hint: >-
-                  Each of these is a choice on the Donate page, and each needs its own
-                  Stripe link so the money is recorded against the right fund. A fund
-                  with no link yet is simply not offered. Put the general one first —
-                  it is the choice the page starts on.
-                fields:
-                  - { name: label, label: What the gift is for, widget: string, hint: 'For example: Historical markers & plaques' }
-                  - { name: link, label: Its Stripe link, widget: string, required: false, default: '', hint: 'Starts with https://buy.stripe.com/' }
-              - name: amounts
-                label: Suggested amounts
-                label_singular: Amount
-                widget: list
-                required: false
-                field: { name: amount, label: Dollars, widget: number, value_type: int }
-                hint: One button per amount, in dollars, followed by an "Another amount" button. Three or four works well.
-              - { name: monthlyLink, label: Monthly giving page, widget: string, required: false, default: '', hint: 'Optional. A Stripe link for a gift that repeats every month. Leave empty and no monthly button appears.' }
-
+              - { name: link, label: Donation form, widget: string, required: false, default: '', hint: 'The address of our Zeffy donation form. Starts with https://www.zeffy.com/' }
           - name: membership
             label: Membership
             widget: object
             fields:
-              - { name: householdLink, label: Household, one year, widget: string, required: false, default: '', hint: 'A single $30 payment.' }
-              - { name: householdAutoLink, label: Household, renewing automatically, widget: string, required: false, default: '', hint: '$30 now and $30 every year afterwards, until the member cancels.' }
-              - { name: lifetimeLink, label: Lifetime, widget: string, required: false, default: '', hint: 'A single $300 payment.' }
+              - { name: link, label: Membership form, widget: string, required: false, default: '', hint: 'The address of our Zeffy membership form, which offers both Household and Lifetime. Starts with https://www.zeffy.com/' }
 
   # ------------------------------------------------------------------
   # Board of Directors
