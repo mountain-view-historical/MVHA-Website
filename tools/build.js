@@ -46,7 +46,10 @@ const SITE = {
   name: 'Mountain View Historical Association',
   url: 'https://www.mountainviewhistorical.org',
   logo: '/assets/images/MVHA-Logo-300x300.jpg',
-  defaultImage: '/assets/images/Mountain-View-Station.png'
+  defaultImage: '/assets/images/Mountain-View-Station.png',
+  /* Cloudflare Web Analytics site token (Cloudflare dashboard → Web Analytics).
+     Counts visits without cookies. Leave empty to switch analytics off. */
+  analyticsToken: '20b0df9ae2074df3b7f4c7c88cc28c29'
 };
 
 /* Social-media previews need a full web address, not "/assets/...". */
@@ -255,7 +258,7 @@ ${body.trim()}
 ${footer()}
 
 <script src="assets/js/site.js?v=${JS_V}"></script>
-</body>
+${SITE.analyticsToken ? `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${SITE.analyticsToken}"}'></script>\n` : ''}</body>
 </html>
 `, meta.prefix || '');
 }
