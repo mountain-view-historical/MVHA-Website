@@ -132,17 +132,43 @@
   const WORD_CHAR = /[\p{L}\p{N}]/u;
 
   /**
+   * A hyphen inside a word is optional when searching, so "nonprofit" finds
+   * "non-profit" and the other way round. It also finds words the newsletter
+   * scans split across two lines ("photo-graph"). Returns the text of a
+   * regular expression that matches the typed word either way.
+   */
+  const termSourceCache = {};
+  function termSource(term) {
+    term = String(term);
+    if (termSourceCache[term] === undefined) {
+      const letters = Array.from(term.replace(/-/g, '') || term);
+      termSourceCache[term] = letters
+        .map(function (c) { return c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); })
+        .join('-?');
+    }
+    return termSourceCache[term];
+  }
+
+  /* One reusable pattern per typed word: the word where it starts a word. */
+  const wordStartRegexCache = {};
+  function wordStartRegex(term) {
+    if (!wordStartRegexCache[term]) {
+      wordStartRegexCache[term] =
+        new RegExp('(^|[^\\p{L}\\p{N}])' + termSource(term), 'gu');
+    }
+    return wordStartRegexCache[term];
+  }
+
+  /**
    * Where `term` (lower case) starts a word in `hay` (lower case), or -1.
    * `from` lets the caller carry on past an earlier match.
    */
   function wordStartIndex(hay, term, from) {
     if (!term) return -1;
-    let at = hay.indexOf(term, from || 0);
-    while (at !== -1) {
-      if (at === 0 || !WORD_CHAR.test(hay.charAt(at - 1))) return at;
-      at = hay.indexOf(term, at + 1);
-    }
-    return -1;
+    const re = wordStartRegex(term);
+    re.lastIndex = Math.max(0, (from || 0) - 1);
+    const m = re.exec(hay);
+    return m ? m.index + m[1].length : -1;
   }
 
   /** Does `term` (lower case) start a word somewhere in `hay` (lower case)? */
@@ -168,8 +194,7 @@
    * does the same job as a look-behind without needing one.
    */
   function wordStartPattern(term) {
-    const safe = String(term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return new RegExp('(^|[^\\p{L}\\p{N}])(' + safe + ')', 'giu');
+    return new RegExp('(^|[^\\p{L}\\p{N}])(' + termSource(term) + ')', 'giu');
   }
 
   /** Split what was typed into the separate words to look for. */
@@ -933,15 +958,16 @@
 
     function snippetFor(issue, q) {
       if (!q || !issue.text) return '';
-      const at = issue.text.toLowerCase().indexOf(q);
-      if (at === -1) return '';
+      const found = new RegExp(termSource(q), 'i').exec(issue.text);
+      if (!found) return '';
+      const at = found.index;
       let start = Math.max(0, at - 90);
       let end = Math.min(issue.text.length, at + 170);
       if (start > 0) start = issue.text.indexOf(' ', start) + 1;
       if (end < issue.text.length) end = issue.text.lastIndexOf(' ', end);
       const raw = issue.text.slice(start, end).trim();
       const safe = esc(raw).replace(
-        new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'), '<mark>$1</mark>');
+        new RegExp('(' + termSource(q) + ')', 'gi'), '<mark>$1</mark>');
       return '<p class="hit">…' + safe + '…</p>';
     }
 
@@ -998,10 +1024,11 @@
 
     function render() {
       const q = (qInput && qInput.value.trim().toLowerCase()) || '';
+      const qPattern = q ? new RegExp(termSource(q)) : null;
       const shown = issues.filter(function (i) {
         if (!q) return true;
-        return (i.title + ' ' + (i.text || '') + ' ' + (i.highlights || []).join(' '))
-          .toLowerCase().indexOf(q) > -1;
+        return qPattern.test((i.title + ' ' + (i.text || '') + ' ' + (i.highlights || []).join(' '))
+          .toLowerCase());
       });
 
       if (!shown.length) {
