@@ -33,8 +33,18 @@ RedirectMatch 301 ^/newsletters/?$ /newsletters.html
 RedirectMatch 301 ^/archived-newsletters/?$ /newsletters.html
 RedirectMatch 301 ^/contact-us/?$ /contact.html
 RedirectMatch 301 ^/bittersweet-memories-of-old-mtn-view/?$ /oral-histories.html
+RedirectMatch 301 ^/privacy-policy/?$ /privacy.html
 RedirectMatch 301 ^/events/page/.*$ /events.html
 RedirectMatch 301 ^/eventbrite-event/.*$ /events.html
+RedirectMatch 301 ^/memberships/.+$ /membership.html
+RedirectMatch 301 ^/eventbrite_category/.*$ /events.html
+
+# Listing pages WordPress made automatically. Few links point at them.
+RedirectMatch 301 ^/category/(interviews|audio-files)/?$ /oral-histories.html
+RedirectMatch 301 ^/category/(archives|history-archives)/?$ /archives.html
+RedirectMatch 301 ^/category/.*$ /index.html
+RedirectMatch 301 ^/tag/officers/?$ /about.html
+RedirectMatch 301 ^/tag/.*$ /index.html
 
 # News & Stories was removed in November 2026.
 RedirectMatch 301 ^/news(\.html)?$ /books-articles.html

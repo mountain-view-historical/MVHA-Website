@@ -48,6 +48,26 @@
 /contact-us/                               /contact.html              301
 /bittersweet-memories-of-old-mtn-view      /oral-histories.html       301
 /bittersweet-memories-of-old-mtn-view/     /oral-histories.html       301
+/privacy-policy                            /privacy.html              301
+/privacy-policy/                           /privacy.html              301
+/memberships/*                             /membership.html           301
+/eventbrite_category/*                     /events.html               301
+
+# Listing pages WordPress made automatically (by category and tag). Few links
+# point at them, but sending visitors somewhere useful costs nothing. The
+# specific ones come first, because the first matching line wins.
+/category/interviews                       /oral-histories.html       301
+/category/interviews/                      /oral-histories.html       301
+/category/audio-files                      /oral-histories.html       301
+/category/audio-files/                     /oral-histories.html       301
+/category/archives                         /archives.html             301
+/category/archives/                        /archives.html             301
+/category/history-archives                 /archives.html             301
+/category/history-archives/                /archives.html             301
+/category/*                                /                          301
+/tag/officers                              /about.html                301
+/tag/officers/                             /about.html                301
+/tag/*                                     /                          301
 
 # The four articles that sat at the top of the site until November 2026, when
 # the Articles section was added. Both spellings, because Cloudflare itself
