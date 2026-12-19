@@ -136,7 +136,7 @@ function displayDate(iso) {
   const y = m[1], mo = m[2], d = m[3];
   if (mo === '01' && d === '01') return y;
   if (d === '01') return MONTHS[Number(mo) - 1] + ' ' + y;
-  return Number(d) + ' ' + MONTHS[Number(mo) - 1] + ' ' + y;
+  return MONTHS[Number(mo) - 1] + ' ' + Number(d) + ', ' + y; // American style, e.g. January 31, 1895
 }
 
 function decadeFor(iso) {
