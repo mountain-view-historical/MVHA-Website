@@ -132,6 +132,12 @@
       "title": "Contact",
       "summary": "Email, mailing address, and how to reach the right committee.",
       "body": "contact us email info@mountainviewhistorical.org membership@mountainviewhistorical.org mail P.O. Box 252 Mountain View CA 94042 donation information volunteer opportunities membership"
+    },
+    {
+      "url": "privacy.html",
+      "title": "Privacy",
+      "summary": "What this website records about visitors, and what it does not.",
+      "body": "privacy policy cookies statistics analytics visits searches Cloudflare Zeffy Eventbrite donations membership Internet Archive YouTube email personal information"
     }
   ]
 }

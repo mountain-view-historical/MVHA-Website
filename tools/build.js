@@ -202,7 +202,7 @@ ${socialHtml()}
     </div>
     <div class="footer-bottom">
       <p>&copy; <span data-year>2026</span> Mountain View Historical Association</p>
-      <p><a href="search.html">Search this site</a></p>
+      <p><a href="search.html">Search this site</a> &middot; <a href="privacy.html">Privacy</a></p>
     </div>
   </div>
 </footer>`;
@@ -1333,7 +1333,8 @@ const OLD_URLS = [
   ['donate', 'donate'], ['memberships', 'membership'], ['volunteer', 'volunteer'],
   ['newsletters', 'newsletters'], ['archived-newsletters', 'newsletters'],
   ['contact-us', 'contact'],
-  ['bittersweet-memories-of-old-mtn-view', 'oral-histories']
+  ['bittersweet-memories-of-old-mtn-view', 'oral-histories'],
+  ['privacy-policy', 'privacy']
 ];
 
 fs.writeFileSync(path.join(ROOT, '.htaccess'),
@@ -1370,6 +1371,15 @@ ${OLD_URLS.map(([from, to]) =>
   `RedirectMatch 301 ^/${from}/?$ /${to}.html`).join('\n')}
 RedirectMatch 301 ^/events/page/.*$ /events.html
 RedirectMatch 301 ^/eventbrite-event/.*$ /events.html
+RedirectMatch 301 ^/memberships/.+$ /membership.html
+RedirectMatch 301 ^/eventbrite_category/.*$ /events.html
+
+# Listing pages WordPress made automatically. Few links point at them.
+RedirectMatch 301 ^/category/(interviews|audio-files)/?$ /oral-histories.html
+RedirectMatch 301 ^/category/(archives|history-archives)/?$ /archives.html
+RedirectMatch 301 ^/category/.*$ /index.html
+RedirectMatch 301 ^/tag/officers/?$ /about.html
+RedirectMatch 301 ^/tag/.*$ /index.html
 
 # News & Stories was removed in November 2026.
 RedirectMatch 301 ^/news(\\.html)?$ /books-articles.html
