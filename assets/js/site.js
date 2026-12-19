@@ -149,14 +149,13 @@
     return termSourceCache[term];
   }
 
-  /* One reusable pattern per typed word: the word where it starts a word. */
-  const wordStartRegexCache = {};
-  function wordStartRegex(term) {
-    if (!wordStartRegexCache[term]) {
-      wordStartRegexCache[term] =
-        new RegExp('(^|[^\\p{L}\\p{N}])' + termSource(term), 'gu');
-    }
-    return wordStartRegexCache[term];
+  /* One reusable pattern per typed word, for finding it with hyphens in it.
+     Deliberately plain (no Unicode classes), because browsers run plain
+     patterns many times faster over the long newsletter text. */
+  const hyphenRegexCache = {};
+  function hyphenRegex(term) {
+    if (!hyphenRegexCache[term]) hyphenRegexCache[term] = new RegExp(termSource(term), 'g');
+    return hyphenRegexCache[term];
   }
 
   /**
@@ -165,10 +164,29 @@
    */
   function wordStartIndex(hay, term, from) {
     if (!term) return -1;
-    const re = wordStartRegex(term);
-    re.lastIndex = Math.max(0, (from || 0) - 1);
-    const m = re.exec(hay);
-    return m ? m.index + m[1].length : -1;
+    const bare = term.replace(/-/g, '') || term;
+
+    // The ordinary case, and by far the fastest: the word exactly as typed.
+    let best = -1;
+    let at = hay.indexOf(bare, from || 0);
+    while (at !== -1) {
+      if (at === 0 || !WORD_CHAR.test(hay.charAt(at - 1))) { best = at; break; }
+      at = hay.indexOf(bare, at + 1);
+    }
+
+    // The same word written with a hyphen ("non-profit" for "nonprofit").
+    // Only worth looking for in words of four letters or more, and only up
+    // to where the ordinary search already found one.
+    if (bare.length >= 4 && hay.indexOf('-', from || 0) !== -1) {
+      const re = hyphenRegex(bare);
+      re.lastIndex = from || 0;
+      let m;
+      while ((m = re.exec(hay)) && (best === -1 || m.index < best)) {
+        if (m.index === 0 || !WORD_CHAR.test(hay.charAt(m.index - 1))) { best = m.index; break; }
+        re.lastIndex = m.index + 1;
+      }
+    }
+    return best;
   }
 
   /** Does `term` (lower case) start a word somewhere in `hay` (lower case)? */
@@ -176,13 +194,15 @@
     return !term || wordStartIndex(hay, term) !== -1;
   }
 
-  /** How many words in `hay` start with `term`. Used to rank search results. */
-  function countWordStarts(hay, term) {
+  /** How many words in `hay` start with `term`, stopping at `max` if given.
+      Used to rank search results. */
+  function countWordStarts(hay, term, max) {
     if (!term) return 0;
     let n = 0;
     let at = wordStartIndex(hay, term);
     while (at !== -1) {
       n++;
+      if (max && n >= max) break;
       at = wordStartIndex(hay, term, at + term.length);
     }
     return n;
@@ -2124,7 +2144,7 @@
         let score = 0;
         terms.forEach(function (t) {
           if (startsAWord(item.title.toLowerCase(), t)) score += 5;
-          score += Math.min(countWordStarts(item.haystack, t), 4);
+          score += countWordStarts(item.haystack, t, 4);
         });
         // Require every word typed to start a word somewhere.
         const all = matchesTerms(item.haystack, terms);
