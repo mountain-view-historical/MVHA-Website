@@ -207,6 +207,42 @@
     return terms.every(function (t) { return startsAWord(hay, t); });
   }
 
+  /* --------------------------------------------------------------------
+     Counting what people search for.
+
+     Once someone stops typing for two seconds, the words they searched
+     for and how many results they got are sent to /api/search-log, which
+     keeps a running count for the search report (see ANALYTICS.md).
+     Nothing about who searched is sent. Each search is counted once per
+     visit to a page, however often the box is changed back to it.
+     -------------------------------------------------------------------- */
+
+  const searchLogTimers = {};
+  const searchLogSent = new Set();
+
+  function logSearch(where, query, results) {
+    const q = String(query == null ? '' : query).trim().toLowerCase().replace(/\s+/g, ' ');
+    clearTimeout(searchLogTimers[where]);
+    if (q.length < 2 || q.length > 80) return;
+    searchLogTimers[where] = setTimeout(function () {
+      const key = where + '|' + q;
+      if (searchLogSent.has(key)) return;
+      searchLogSent.add(key);
+      try {
+        const body = JSON.stringify({ where: where, q: q, results: results });
+        const to = BASE + 'api/search-log';
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(to, new Blob([body], { type: 'application/json' }));
+        } else {
+          fetch(to, { method: 'POST', body: body, keepalive: true,
+            headers: { 'Content-Type': 'application/json' } });
+        }
+      } catch (e) {
+        // Counting is a nicety; it must never get in a visitor's way.
+      }
+    }, 2000);
+  }
+
   /* ====================================================================
      1. Mobile navigation
      ==================================================================== */
@@ -472,6 +508,7 @@
       });
       shown = PAGE;
       draw();
+      logSearch('photos', qInput && qInput.value, visible.length);
     }
 
     if (qInput) qInput.addEventListener('input', apply);
@@ -1030,6 +1067,7 @@
         return qPattern.test((i.title + ' ' + (i.text || '') + ' ' + (i.highlights || []).join(' '))
           .toLowerCase());
       });
+      logSearch('newsletters', q, shown.length);
 
       if (!shown.length) {
         mount.innerHTML = '<div class="empty-state">' +
@@ -1699,6 +1737,7 @@
       status.textContent = !terms.length ? ''
         : found ? found + (found === 1 ? ' recording' : ' recordings')
         : 'No recordings match that name. Try just the family name, or another spelling.';
+      logSearch('oral-histories', input.value, found);
     }
 
     input.addEventListener('input', run);
@@ -1792,6 +1831,7 @@
       groups.sort(function (a, b) { return b.score - a.score || a.c.title.localeCompare(b.c.title); });
 
       const itemCount = groups.reduce(function (n, g) { return n + g.items.length; }, 0);
+      logSearch('finding-aids', query, itemCount || groups.length);
       status.hidden = false;
       all.hidden = true;
       if (!groups.length) {
@@ -2100,6 +2140,7 @@
       const hits = scored
         .filter(function (h) { return active.has(h.item.kind); })
         .sort(function (a, b) { return b.score - a.score; });
+      logSearch('site', query, scored.length);
 
       if (summary) {
         summary.hidden = false;
