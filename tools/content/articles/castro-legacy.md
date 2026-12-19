@@ -45,7 +45,7 @@ The end of the Mexican–American War, the transfer of California to the United 
 
 ![1876 map of the Villa Lands of Mountain View](assets/images/Villa-Lands-of-Mountain-View.jpg "An 1876 map of the “Villa Lands of Mountain View.”")
 
-In 1864, the San Francisco–San Jose railroad was routed through the Castros’ rancho land. The family was not compensated until six months after trains began running; they were paid $500 for seventeen acres of right-of-way. The railroad company also promised the Castros a flag stop near their home—the family simply had to wave a banner to get a passing train to stop. This was eventually formalized as Castro Station, easily confused with the next stop on the line, Mountain View Station at Castro Street. Castro Station was decommissioned in 2000, replaced by the new San Antonio Station half a mile to the north.
+In 1864, the San Francisco–San Jose railroad was routed through the Castros’ rancho land. The family was not compensated until six months after trains began running; they were paid $500 for 17 acres of right-of-way. The railroad company also promised the Castros a flag stop near their home—the family simply had to wave a banner to get a passing train to stop. This was eventually formalized as Castro Station, easily confused with the next stop on the line, Mountain View Station at Castro Street. Castro Station was decommissioned in 2000, replaced by the new San Antonio Station half a mile to the north.
 
 ![Castro Station depot, circa 1974, looking north toward Rengstorff Avenue](assets/images/Castro-Station-Depot-Not-MVHA-Photo.jpg "Castro Station, circa 1974, looking north toward Rengstorff Avenue. Image source: wx4.org")
 
@@ -67,7 +67,7 @@ On May 3, 1959, the Mountain View Pioneer and Historical Association and the Cit
 
 ## A park with the wrong name
 
-Renovating Villa Francisca for a new use was not enthusiastically supported by city officials. In 1961, a suspicious fire damaged the first floor of the villa’s west wing. Rather than repair the damage, the city quickly demolished the entire building. Meanwhile, the surrounding twenty-five acres were transformed into a park. The city contemplated naming the park in honor of the Castros, but was persuaded by Councilman Harry True to name it Mountain View Recreation Center Park.
+Renovating Villa Francisca for a new use was not enthusiastically supported by city officials. In 1961, a suspicious fire damaged the first floor of the villa’s west wing. Rather than repair the damage, the city quickly demolished the entire building. Meanwhile, the surrounding 25 acres were transformed into a park. The city contemplated naming the park in honor of the Castros, but was persuaded by Councilman Harry True to name it Mountain View Recreation Center Park.
 
 > I go along that the Castro family was a great family in Mountain View, but this is 1959 and this park belongs to all the people of Mountain View. I would like to see the city’s name on it.
 >

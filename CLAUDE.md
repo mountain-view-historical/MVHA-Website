@@ -213,7 +213,7 @@ program, catalog, and dates as "May 3, 1959". Real names keep their own
 spelling (Shoreline Amphitheatre, Amphitheatre Parkway, City Centre).
 
 **Chicago Manual of Style** for anything on the site: serial comma, em dashes
-with no spaces, numbers spelled out through one hundred in running text,
+with no spaces, numbers one through ten spelled out and numerals from 11 up (Craig's rule, December 19, 2026, replacing Chicago's "through one hundred"; reword rather than start a sentence with a numeral),
 "2:00–4:00 p.m.", titles of books and newspapers in italics. Direct quotations
 keep their own style. The site speaks as "we"; where a name is needed it is
 "the MVHA", not "the Association". The newsletter is

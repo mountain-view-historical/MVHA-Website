@@ -99,7 +99,7 @@ Rengstorff, one of the best known early residents of Mountain View, received his
 
 Like Edward Hawthorne, Rengstorff arrived in California in 1850 when he was 21 — drawn by the Gold Rush. He was born in Bremen, Germany. Arriving with just $4 in his pocket, he worked on the *Jack Robinson*, a bay steamer sailing between San Francisco and Alviso, and then as a farm laborer in Santa Clara Valley.
 
-By 1853 he had saved enough to purchase 290 acres in the Evergreen Valley area of San Jose. Over the next twenty years Rengstorff purchased more than 2,000 acres located on six farms that produced grain, hay, lumber, cattle and fruit.
+By 1853 he had saved enough to purchase 290 acres in the Evergreen Valley area of San Jose. Over the next 20 years Rengstorff purchased more than 2,000 acres located on six farms that produced grain, hay, lumber, cattle and fruit.
 
 Rengstorff married Christine Hassler, also a native of Germany, in 1857. The couple had seven children; the youngest died at the age of five, the others reached adulthood.
 
@@ -229,7 +229,7 @@ William Formway was a prolific creator of mostly agricultural products. He recei
 ![Portrait of William Formway](assets/images/articles/inventors/formway-portrait.jpg "William Formway.")
 ![Interior of the Junction Garage, with cars and workbenches](assets/images/articles/inventors/formway-junction-garage.jpg "The Junction Garage.")
 
-In 1896 he was born in Bakersfield. He moved with his family to what is now Los Altos when he was fourteen. The family lived on a farm on Almond Avenue.
+In 1896 he was born in Bakersfield. He moved with his family to what is now Los Altos when he was 14. The family lived on a farm on Almond Avenue.
 
 The first record that we could find about Formway is a December 1917 article in *The MV Register-Leader* newspaper. According to the article, as an employee of the Junction Garage in Mountain View, he slept in the attic. At 5:30 in the morning he was awakened by the sound of the front door being wrenched open. Formway yelled at the intruders to stop. He fired several pistol shots at the two fleeing men. He hit one of the men, who was then captured. The other man escaped and was never apprehended.
 

@@ -9,19 +9,19 @@ credits: First published in Mountain ReView, Winter 2024.
 draft: false
 ---
 
-The Mountain View High School Eagles soared again on December 16, 2023, when a new monument and historic plaque was dedicated to the accomplishment of the 1975 football team. Against the odds, the small team won the CCS football championship. Attended by team members and supporters, the unveiling ceremony drew over one hundred observers.
+The Mountain View High School Eagles soared again on December 16, 2023, when a new monument and historic plaque was dedicated to the accomplishment of the 1975 football team. Against the odds, the small team won the CCS football championship. Attended by team members and supporters, the unveiling ceremony drew over 100 observers.
 
 Alberto Olmos was the featured speaker. Pamela Baird served as emcee. Mark Perry gave a spirited retelling of life at Mountain View High School when it was located on Castro Street. Susan Metcalf planned the ceremony — including baking cookies in the shape of footballs.
 
 ![MVHA President Pamela Baird welcomes the crowd at Eagle Park for the monument dedication](assets/images/PXL_20231216_193332065-compressed-1024x563.jpg "MVHA President Pamela Baird welcomes the large crowd gathered in Eagle Park for the dedication.")
 
-## Nearly fifty years in the making
+## Nearly 50 years in the making
 
-In 2015 the football team held a forty-year reunion in downtown Mountain View. It was at that reunion that the idea of a monument was first discussed. The intention was to honor not only the 1975 CCS championship team, but the entire MVHS experience.
+In 2015 the football team held a 40-year reunion in downtown Mountain View. It was at that reunion that the idea of a monument was first discussed. The intention was to honor not only the 1975 CCS championship team, but the entire MVHS experience.
 
 Several team members approached the Mountain View Historical Association to ask for help organizing, publicizing and raising funds for the monument. Alberto Olmos worked with the Parks and Recreation Department and the PRC Commission to gain permission and approval to place a monument in Eagle Park. He researched artists and foundries to locate the eagle sculpture, which stands on a metal framework above the plaque explaining the team, the school and the accomplishment.
 
-Almost fifty years later, Mountain View High School alumni and the Mountain View Historical Association, with the help of the City of Mountain View, collaborated to place this monument close to High School Way. Two dedicated benches face the monument and what used to be the scoreboard on the north end of the football field.
+Almost 50 years later, Mountain View High School alumni and the Mountain View Historical Association, with the help of the City of Mountain View, collaborated to place this monument close to High School Way. Two dedicated benches face the monument and what used to be the scoreboard on the north end of the football field.
 
 ![Bronze sculpture of an eagle landing, mounted to the top of the monument at Eagle Park](assets/images/PXL_20231217_152512143-compressed-771x1024.jpg "The eagle has landed — a bronze sculpture mounted to the top of the new monument.")
 ![Interpretive sign under the eagle sculpture with black and white photos of the 1975 football team](assets/images/PXL_20231217_152521801-compressed-1024x771.jpg "The interpretive sign explains the history of Mountain View High School and how its 1975 championship brought the city’s diverse population together.")
