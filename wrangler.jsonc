@@ -2,9 +2,9 @@
   // ========================================================================
   // How Cloudflare publishes this site.
   // ------------------------------------------------------------------------
-  // The site is plain files, so this Worker has no code of its own — it does
-  // nothing but serve what "node tools/build.js" produced. That is why there
-  // is no "main" line below.
+  // The site is plain files. The Worker serves what "node tools/build.js"
+  // produced, plus one small piece of code (tools/worker.js) that counts
+  // what people search for and shows the search report. See ANALYTICS.md.
   //
   // Cloudflare rebuilds and republishes on every push to GitHub. Its build
   // settings are in the Cloudflare dashboard, not here:
@@ -18,11 +18,31 @@
   "name": "mvha-website",
   "compatibility_date": "2026-09-01",
 
+  // The search counter and the search report. Every other address is
+  // answered straight from the files.
+  "main": "tools/worker.js",
+
   "assets": {
     // The whole site folder. .assetsignore says what to leave out.
     "directory": "./",
 
+    // How tools/worker.js hands ordinary requests back to the files.
+    "binding": "ASSETS",
+
+    // The only two addresses the code answers itself.
+    "run_worker_first": ["/api/*", "/search-report"],
+
     // Show our own 404 page rather than Cloudflare's blank one.
     "not_found_handling": "404-page"
-  }
+  },
+
+  // Where the search counts are kept: Storage & databases → D1 in the
+  // Cloudflare dashboard. The ID is not secret.
+  "d1_databases": [
+    {
+      "binding": "SEARCH_LOG",
+      "database_name": "mvha-search-log",
+      "database_id": "695f99a2-f1a2-4747-869f-dbfe1c4e88a6"
+    }
+  ]
 }
