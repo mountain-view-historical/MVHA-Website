@@ -11,6 +11,8 @@ draft: false
 
 The Mountain View High School Eagles soared again on December 16, 2023, when a new monument and historic plaque was dedicated to the accomplishment of the 1975 football team. Against the odds, the small team won the CCS football championship. Attended by team members and supporters, the unveiling ceremony drew over 100 observers.
 
+![The 1975 Mountain View High School football team in uniform, posed in three rows on the field with helmets in front](assets/images/mvhs-football-1975-1600x742.jpg "The 1975 Mountain View High School Eagles—the team that won the CCS championship.")
+
 Alberto Olmos was the featured speaker. Pamela Baird served as emcee. Mark Perry gave a spirited retelling of life at Mountain View High School when it was located on Castro Street. Susan Metcalf planned the ceremony — including baking cookies in the shape of footballs.
 
 ![MVHA President Pamela Baird welcomes the crowd at Eagle Park for the monument dedication](assets/images/PXL_20231216_193332065-compressed-1024x563.jpg "MVHA President Pamela Baird welcomes the large crowd gathered in Eagle Park for the dedication.")
