@@ -4,7 +4,8 @@
   // ------------------------------------------------------------------------
   // The site is plain files. The Worker serves what "node tools/build.js"
   // produced, plus one small piece of code (tools/worker.js) that counts
-  // what people search for and shows the search report. See ANALYTICS.md.
+  // what people search for, counts newsletter issues opened, and shows the
+  // report. See ANALYTICS.md.
   //
   // Cloudflare rebuilds and republishes on every push to GitHub. Its build
   // settings are in the Cloudflare dashboard, not here:
@@ -18,8 +19,8 @@
   "name": "mvha-website",
   "compatibility_date": "2026-09-01",
 
-  // The search counter and the search report. Every other address is
-  // answered straight from the files.
+  // The search counter, the newsletter counter and the report. Every other
+  // address is answered straight from the files.
   "main": "tools/worker.js",
 
   "assets": {
@@ -29,8 +30,9 @@
     // How tools/worker.js hands ordinary requests back to the files.
     "binding": "ASSETS",
 
-    // The only two addresses the code answers itself.
-    "run_worker_first": ["/api/*", "/search-report"],
+    // The only addresses the code sees. Newsletter PDFs pass through it so
+    // each opening can be counted; everything else skips it entirely.
+    "run_worker_first": ["/api/*", "/search-report", "/assets/newsletters/*"],
 
     // Show our own 404 page rather than Cloudflare's blank one.
     "not_found_handling": "404-page"

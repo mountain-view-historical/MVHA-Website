@@ -1,7 +1,7 @@
-# Website statistics — visits and searches
+# Website statistics — visits, searches, and newsletters
 
-We keep two kinds of statistics about the website. Both are free, both run on
-our Cloudflare account, and neither one tracks who anybody is. There are no
+We keep three kinds of statistics about the website. All are free, all run on
+our Cloudflare account, and none of them tracks who anybody is. There are no
 cookies, so the site does not need a cookie banner.
 
 This document explains what each one tells us, where to look, and what to do
@@ -14,6 +14,18 @@ if something stops working. Nothing here involves editing the website's code.
 This counts how many people visit, which pages they read, where they came
 from (Google, Facebook, the library's website, our newsletter email), what
 country and city they are in, and whether they use a phone or a computer.
+
+**What it does not count:** unique visitors. Cloudflare leaves that number
+out on purpose, because counting individual people means following them
+with a cookie or their internet address. "Visits" is the closest honest
+figure: a visit starts each time someone arrives from another website or a
+link, and can include several pages. Once the real domain is on Cloudflare,
+the domain's own traffic page also shows a "unique visitors" number, but it
+counts internet addresses and includes search engines and other robots, so
+it runs well above the number of real people.
+
+It also cannot see newsletter downloads, because the counter runs inside web
+pages and a PDF is not a web page. Section 3 covers those.
 
 **Where to look:** sign in to the Cloudflare dashboard (the MVHA account),
 press ⌘K (Ctrl+K on Windows), type **Web Analytics**, and open it.
@@ -52,6 +64,9 @@ not something to publish.
 
 ### Who knows the password
 
+The same password opens the newsletter counts in section 3, which are on
+the same report page.
+
 The password is kept in the Cloudflare dashboard, not in any file:
 Compute → Workers → **mvha-website** → Settings → Variables and Secrets →
 **SEARCH_REPORT_PASSWORD**. Anyone who can sign in to our Cloudflare account
@@ -70,3 +85,30 @@ nothing. It never grows large.
 
 The code that keeps the counts is `tools/worker.js`. It is the only piece of
 server code the website has. Everything else is plain files.
+
+---
+
+## 3. Newsletters: how often each issue is opened
+
+Every time someone opens a newsletter PDF, we add one to a count for that
+issue for that month. Nothing about who opened it is kept.
+
+**Where to look:** the bottom of the same report page, **/search-report**,
+under "Newsletter issues opened." Pick a month at the top. Each issue is
+listed by the name the Newsletters page uses, most-opened first.
+
+**What counts as one opening.** The numbers are meant to be close to real
+readers, not exact:
+
+- Search engines such as Google fetch PDFs too. Anything that names itself
+  as a robot, or does not say it is a web browser, is left out.
+- A PDF viewer often downloads a file in several pieces. Only the first
+  piece counts, so one reading counts once.
+- Someone who opens the same issue twice counts twice. There is no way to
+  tell that it was the same person without tracking them, which we do not do.
+
+**Where the counts are kept:** in the same **mvha-search-log** database, in
+a second table called `newsletter_opens`: one line per issue per month.
+
+Counting began when this was added in December 2026. There are no earlier
+figures from the new site.

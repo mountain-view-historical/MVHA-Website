@@ -1,20 +1,26 @@
 /* ==========================================================================
    The website's one small piece of server code.
 
-   Everything else on the site is plain files. This handles only two
-   addresses, and passes every other request straight through to the files:
+   Everything else on the site is plain files. This handles only three
+   kinds of address, and passes every other request straight through to the
+   files:
 
      /api/search-log   The site's search boxes send the words someone
                        searched for here, with how many results they got.
                        We keep a running count per word, per month. Nothing
                        about who searched is sent or stored.
 
+     /assets/newsletters/*.pdf
+                       Each newsletter issue is handed over exactly as
+                       before, and we add one to a count for that issue
+                       that month. Nothing about who opened it is stored.
+
      /search-report    A page showing those counts, for the board and
                        volunteers. It asks for a password, which is kept in
                        the Cloudflare dashboard (Worker → Settings →
                        Variables and Secrets → SEARCH_REPORT_PASSWORD).
 
-   The counts live in a small Cloudflare D1 database called
+   All the counts live in a small Cloudflare D1 database called
    mvha-search-log. See ANALYTICS.md for the plain-English version.
    ========================================================================== */
 
@@ -28,11 +34,16 @@ const PLACES = {
 };
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/search-log') return logSearch(request, env);
     if (url.pathname === '/search-report') return report(request, env, url);
-    return env.ASSETS.fetch(request);
+    const response = await env.ASSETS.fetch(request);
+    if (isNewsletterPdf(url.pathname) && shouldCountOpening(request, response)) {
+      // Counted after the file is on its way, so the visitor never waits.
+      ctx.waitUntil(countOpening(env, decodeURIComponent(url.pathname)));
+    }
+    return response;
   }
 };
 
@@ -51,6 +62,70 @@ async function ensureTable(db) {
     ' PRIMARY KEY (month, place, term))'
   ).run();
   tableReady = true;
+}
+
+let openingsTableReady = false;
+async function ensureOpeningsTable(db) {
+  if (openingsTableReady) return;
+  await db.prepare(
+    'CREATE TABLE IF NOT EXISTS newsletter_opens (' +
+    ' month TEXT NOT NULL,' +          // e.g. 2026-12
+    ' file TEXT NOT NULL,' +           // e.g. /assets/newsletters/MVHA-Newsletter-1984-08.pdf
+    ' opens INTEGER NOT NULL,' +       // how many times it was opened
+    ' PRIMARY KEY (month, file))'
+  ).run();
+  openingsTableReady = true;
+}
+
+/* ---- Counting newsletter issues opened ---- */
+
+function isNewsletterPdf(path) {
+  return /^\/assets\/newsletters\/[^/]+\.pdf$/i.test(path);
+}
+
+/* Search engines and link previews fetch PDFs too. Their names usually say
+   so; anything that does not identify itself as a browser is left out. */
+const NOT_A_PERSON = /bot|crawl|spider|slurp|archiver|preview|facebookexternalhit|curl|wget|python|java\/|httpclient|okhttp|go-http|headless|lighthouse/i;
+
+function shouldCountOpening(request, response) {
+  if (request.method !== 'GET') return false;
+  if (response.status >= 400) return false;
+  const agent = request.headers.get('User-Agent') || '';
+  if (!/mozilla/i.test(agent) || NOT_A_PERSON.test(agent)) return false;
+  // PDF viewers often fetch a file in several pieces. Only the first piece
+  // (or a request for the whole file) counts as one opening.
+  const range = request.headers.get('Range');
+  if (range && !/^bytes=0-/i.test(range.trim())) return false;
+  return true;
+}
+
+async function countOpening(env, file) {
+  if (!env.SEARCH_LOG) return;
+  const month = new Date().toISOString().slice(0, 7);
+  try {
+    await ensureOpeningsTable(env.SEARCH_LOG);
+    await env.SEARCH_LOG.prepare(
+      'INSERT INTO newsletter_opens (month, file, opens) VALUES (?, ?, 1) ' +
+      'ON CONFLICT (month, file) DO UPDATE SET opens = opens + 1'
+    ).bind(month, file).run();
+  } catch (e) {
+    // A failed count must never break anything for the visitor.
+  }
+}
+
+/* The issue's name as the Newsletters page shows it, e.g. "Fall 2026". */
+async function newsletterTitles(env, requestUrl) {
+  const titles = {};
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL('/data/newsletters.json', requestUrl)));
+    const data = await res.json();
+    (data.issues || []).forEach(function (issue) {
+      if (issue.url) titles[issue.url] = issue.title || issue.url;
+    });
+  } catch (e) {
+    // Without the list, the report simply shows file names.
+  }
+  return titles;
 }
 
 /* ---- Recording a search ---- */
@@ -138,17 +213,32 @@ async function report(request, env, url) {
   if (!env.SEARCH_LOG) return page('Search report', '<h1>Search report</h1><p>The database is not connected.</p>');
 
   await ensureTable(env.SEARCH_LOG);
+  await ensureOpeningsTable(env.SEARCH_LOG);
   const months = (await env.SEARCH_LOG.prepare(
-    'SELECT DISTINCT month FROM searches ORDER BY month DESC').all()).results.map(function (r) { return r.month; });
+    'SELECT month FROM searches UNION SELECT month FROM newsletter_opens ORDER BY month DESC'
+  ).all()).results.map(function (r) { return r.month; });
 
   if (!months.length) {
-    return page('Search report', '<h1>Search report</h1><p>No searches have been counted yet.</p>');
+    return page('Search report', '<h1>Search report</h1><p>Nothing has been counted yet.</p>');
   }
 
   const month = months.indexOf(url.searchParams.get('month')) > -1 ? url.searchParams.get('month') : months[0];
   const rows = (await env.SEARCH_LOG.prepare(
     'SELECT place, term, searches, no_results FROM searches WHERE month = ? ORDER BY searches DESC, term'
   ).bind(month).all()).results;
+
+  const opened = (await env.SEARCH_LOG.prepare(
+    'SELECT file, opens FROM newsletter_opens WHERE month = ? ORDER BY opens DESC, file'
+  ).bind(month).all()).results;
+  const titles = opened.length ? await newsletterTitles(env, request.url) : {};
+  const totalOpened = opened.reduce(function (n, r) { return n + r.opens; }, 0);
+  const openedTable = !opened.length ? '<p>None.</p>' :
+    '<table><thead><tr><th>Issue</th><th class="n">Times opened</th></tr></thead><tbody>' +
+    opened.map(function (r) {
+      const name = titles[r.file] || r.file.split('/').pop();
+      return '<tr><td><a href="' + esc(r.file) + '">' + esc(name) + '</a></td><td class="n">' +
+        r.opens.toLocaleString('en-US') + '</td></tr>';
+    }).join('') + '</tbody></table>';
 
   const label = function (m) {
     const d = new Date(m + '-01T12:00:00Z');
@@ -179,5 +269,9 @@ async function report(request, env, url) {
     '<p>The clearest list of what visitors want and cannot find.</p>' +
     table(nothing, function (r) { return r.no_results; }, 'Times') +
     '<h2>All searches</h2>' +
-    table(rows, function (r) { return r.searches; }, 'Times'));
+    table(rows, function (r) { return r.searches; }, 'Times') +
+    '<h2>Newsletter issues opened</h2>' +
+    '<p>' + totalOpened.toLocaleString('en-US') + ' times in ' + esc(label(month)) +
+    '. Search engines and other automatic visitors are left out, so this is close to the number of times a person opened an issue.</p>' +
+    openedTable);
 }
