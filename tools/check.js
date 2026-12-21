@@ -175,6 +175,22 @@ const upcomingCount = (events.events || []).filter(e => e.date >= new Date().toI
 console.log(`  ok    ${(events.events || []).length} events, ${upcomingCount} still to come`);
 if (!upcomingCount) warn('nothing is coming up — the events page will show its empty message');
 
+/* ---- History notes ---- */
+
+console.log('\nChecking history notes');
+{
+  const { notes } = JSON.parse(fs.readFileSync(path.join(dataDir, 'history-notes.json'), 'utf8'));
+  const seen = new Set();
+  for (const n of notes) {
+    if (!n.id || !n.title || !n.text) fail(`a history note is missing its short name, title or text: ${n.id || n.title || '(untitled)'}`);
+    if (seen.has(n.id)) fail(`two history notes share the short name "${n.id}"`);
+    seen.add(n.id);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(n.date || '')) fail(`history note ${n.id} has the date "${n.date}" — it must be written YYYY-MM-DD`);
+    if (n.image && !/^https?:/.test(n.image) && !fs.existsSync(path.join(ROOT, n.image))) fail(`history note ${n.id}: missing picture ${n.image}`);
+  }
+  console.log(`  ok    ${notes.length} history notes`);
+}
+
 /* ---- Home page slider and payment links ---- */
 
 console.log('\nChecking the home page slider');

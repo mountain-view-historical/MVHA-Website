@@ -51,11 +51,12 @@ You stay signed in afterwards, so this is a one-off.
 
 ## What you will see
 
-Seven sections down the left-hand side:
+Eight sections down the left-hand side:
 
 | Section | What it controls |
 | --- | --- |
 | **Articles** | Longer pieces on the Articles page — research, local history, profiles |
+| **History notes** | Short pieces of local history, many first posted on Facebook |
 | **Events** | Every event, and the annual community calendar |
 | **Photographs** | The photo archive |
 | **Newsletters** | Every issue of *The Mountain ReView* |
@@ -110,6 +111,25 @@ paste the address into Related materials.
 **A box or a map in an article** is written in a form the editor cannot show
 as formatted text. If you see code you do not recognize, leave it alone, or
 switch the box to its plain-text (Markdown) view to edit around it.
+
+---
+
+## Adding a history note
+
+**History notes → History notes → Add Note.**
+
+These are short pieces of lasting local history, usually ones that first
+appeared on our Facebook page. Announcements belong in Events, and anything
+longer than a few paragraphs belongs in Articles.
+
+- **The note** — paste the words in, then take out the hashtags and any "today
+  is" opening, which will read oddly in March. Leave a blank line between
+  paragraphs.
+- **The picture** — if the photograph is already on the Photos page from the
+  Internet Archive, type its short name, such as `cmv_001005`. That is the last
+  part of its address on the Internet Archive. Otherwise upload one, but only
+  if we have the right to use it. A note can also go without a picture.
+- **Link to the Facebook post** — optional. It lets readers find the comments.
 
 ---
 

@@ -949,6 +949,109 @@
   })();
 
   /* ====================================================================
+     5b. History notes
+     --------------------------------------------------------------------
+     Short pieces, most of them first posted on Facebook. They are only a
+     few sentences long, so each is shown whole; there is nothing to open.
+     Every note can be linked to: history-notes.html#the-bubble.
+     ==================================================================== */
+
+  (async function initNotes() {
+    const mount = $('[data-notes]');
+    if (!mount) return;
+    const data = await loadData('history-notes');
+    if (!data) { mount.innerHTML = fallbackMessage(); return; }
+
+    const notes = (data.notes || []).slice().sort(function (a, b) {
+      return parseDate(b.date) - parseDate(a.date);
+    });
+    notes.forEach(function (n) {
+      n.hay = [n.title, plain(n.text), plain(n.caption), n.credit, n.author, n.topic]
+        .filter(Boolean).join(' ').toLowerCase();
+    });
+
+    const qInput = $('[data-notes-search]');
+    const topicSel = $('[data-notes-topic]');
+    const counter = $('[data-notes-count]');
+
+    if (topicSel) {
+      const topics = Array.from(new Set(notes.map(function (n) { return n.topic; }))).filter(Boolean).sort();
+      topicSel.insertAdjacentHTML('beforeend', topics.map(function (t) {
+        return '<option value="' + esc(t) + '">' + esc(t) + '</option>';
+      }).join(''));
+    }
+
+    function picture(n) {
+      /* A photograph already on the Photos page is shown from the Internet
+         Archive and links to its entry there, so we keep no second copy. */
+      const id = encodeURIComponent(n.archiveId || '');
+      const src = id
+        ? 'https://iiif.archive.org/image/iiif/3/' + id + '%2F' + id + '_access.jpg/full/640,/0/default.jpg'
+        : n.image;
+      if (!src) return '';
+      const img = '<img src="' + esc(src) + '"' +
+        (id ? ' data-fallback="https://archive.org/services/img/' + id + '"' : '') + ' alt="' + esc(plain(n.caption) || n.title) + '" loading="lazy">';
+      const under = [rich(n.caption), esc(n.credit)].filter(Boolean).join('. ');
+      return '<figure class="note-figure">' +
+        (n.archiveId
+          ? '<a href="' + BASE + 'archive.html?photo=' + encodeURIComponent(n.archiveId) + '">' + img + '</a>'
+          : img) +
+        (under ? '<figcaption>' + under + '</figcaption>' : '') +
+      '</figure>';
+    }
+
+    function noteCard(n) {
+      const pic = picture(n);
+      const paras = String(n.text || '').split(/\n\s*\n/)
+        .map(function (p) { return p.trim(); }).filter(Boolean)
+        .map(function (p) { return '<p>' + rich(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+      const facebook = /^https:\/\/(www\.)?facebook\.com\//.test(n.facebook || '')
+        ? '<a href="' + esc(n.facebook) + '" target="_blank" rel="noopener">See this post on Facebook</a>'
+        : '';
+      return '<article class="note' + (pic ? ' note--illustrated' : '') + '" id="' + esc(n.id) + '">' + pic +
+        '<div class="note-body">' +
+          '<p class="eyebrow">' + esc(n.topic) + '</p>' +
+          '<h3><a href="#' + esc(n.id) + '">' + esc(n.title) + '</a></h3>' + paras +
+          '<p class="note-meta">' +
+            [n.author ? 'By ' + esc(n.author) : '', esc(formatDateLong(n.date)), facebook].filter(Boolean).join(' \u00b7 ') +
+          '</p>' +
+        '</div>' +
+      '</article>';
+    }
+
+    function apply() {
+      const terms = searchTerms(qInput && qInput.value);
+      const topic = (topicSel && topicSel.value) || '';
+      const visible = notes.filter(function (n) {
+        return (!topic || n.topic === topic) && matchesTerms(n.hay, terms);
+      });
+      mount.innerHTML = visible.length
+        ? visible.map(noteCard).join('')
+        : '<div class="empty-state"><p>No notes match. Try a shorter word, or choose \u201cAll topics.\u201d</p></div>';
+      if (counter) counter.textContent = visible.length + ' note' + (visible.length === 1 ? '' : 's');
+      logSearch('history-notes', qInput && qInput.value, visible.length);
+    }
+
+    /* The Archive makes the medium-sized copy on request. If it cannot, its
+       small thumbnail is shown instead of a broken picture. */
+    mount.addEventListener('error', function (e) {
+      const small = e.target.dataset && e.target.dataset.fallback;
+      if (!small) return;
+      delete e.target.dataset.fallback;
+      e.target.src = small;
+    }, true);
+
+    if (qInput) qInput.addEventListener('input', apply);
+    if (topicSel) topicSel.addEventListener('change', apply);
+    apply();
+
+    // The notes arrive after the page does, so a link straight to one has to
+    // be followed here, once it exists.
+    const wanted = window.location.hash && document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (wanted && wanted.scrollIntoView) wanted.scrollIntoView({ block: 'start' });
+  })();
+
+  /* ====================================================================
      6. Board of Directors
      ==================================================================== */
 
@@ -1987,6 +2090,18 @@
         });
       });
     }
+    const notesData = await loadData('history-notes');
+    if (notesData) {
+      (notesData.notes || []).forEach(function (n) {
+        index.push({
+          kind: 'History note', title: n.title,
+          url: BASE + 'history-notes.html#' + encodeURIComponent(n.id),
+          fullText: plain(n.text), snippet: plain(n.text).slice(0, 180),
+          haystack: [n.title, plain(n.text), plain(n.caption), n.credit, n.author, n.topic]
+            .filter(Boolean).join(' ').toLowerCase()
+        });
+      });
+    }
     if (timelineData) {
       (timelineData.entries || []).forEach(function (t) {
         index.push({
@@ -2088,6 +2203,7 @@
     const SOURCES = [
       { kind: 'Page', label: 'Website pages' },
       { kind: 'Article', label: 'Articles' },
+      { kind: 'History note', label: 'History notes' },
       { kind: 'Photograph', label: 'Photo archive' },
       { kind: 'Timeline', label: 'City timeline' },
       { kind: 'Newsletter', label: 'Newsletters' },

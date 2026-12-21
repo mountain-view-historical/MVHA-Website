@@ -29,6 +29,7 @@ const PLACES = {
   site: 'Site search',
   photos: 'Photos',
   newsletters: 'Newsletters',
+  'history-notes': 'History notes',
   'oral-histories': 'Oral histories',
   'finding-aids': 'Collection finding aids'
 };

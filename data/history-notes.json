@@ -1,0 +1,44 @@
+{
+  "_comment": "History notes: short, lasting pieces of local history, most of them first posted on our Facebook Page. One list; the page sorts them newest first by 'date' (the day the post appeared, YYYY-MM-DD). Not for announcements -- those belong in Events. For the picture, give either 'archiveId' (the short name of a photograph already on the Photos page, such as cmv_001005) or 'image' (an uploaded file we have the right to use), or neither.",
+  "notes": [
+    {
+      "id": "the-bubble",
+      "title": "The Bubble on Ferguson Drive",
+      "date": "2026-12-20",
+      "topic": "Business & technology",
+      "text": "“The Bubble” became a landmark on Ferguson Drive after it was built in 1963. GTE Sylvania used it to develop and test antennas.",
+      "archiveId": "cmv_001005",
+      "image": "",
+      "caption": "The Bubble on Ferguson Drive",
+      "credit": "Photo by Gene Tupper",
+      "author": "",
+      "facebook": "https://www.facebook.com/MVHistory/posts/pfbid02pc4s34QvfBxVhy1GZnQcN9ZZqHtnYHaq6GE92tMSdQwPY5H7jsBRN7KE1BVjQ9utl"
+    },
+    {
+      "id": "nobel-prize-winners",
+      "title": "Mountain View’s Nobel Prize Connections",
+      "date": "2026-12-10",
+      "topic": "People",
+      "text": "Several Nobel Prize recipients have connections to Mountain View. William Shockley shared the 1956 prize in physics for his research on semiconductors, and Melvin Schwartz shared the 1988 prize in physics for his work with neutrino beams.",
+      "archiveId": "",
+      "image": "assets/images/history-notes/nobel-shockley-schwartz.jpg",
+      "caption": "William B. Shockley and Melvin Schwartz",
+      "credit": "",
+      "author": "",
+      "facebook": "https://www.facebook.com/MVHistory/posts/pfbid02CNyRphRmvEcB47Xf5BMrQYgtQyiqYavgMeemgfxA4ZgKTA18Jemnf7RwsABF3oJKl"
+    },
+    {
+      "id": "disneyland-rides",
+      "title": "The Disneyland Rides Made in Mountain View",
+      "date": "2026-12-07",
+      "topic": "Business & technology",
+      "text": "The Mad Hatter’s Tea Party, Mr. Toad’s Wild Ride, Snow White’s Adventures, and other Disneyland rides were made at Arrow Development in Mountain View and shipped to the park for its opening day in July 1955.\n\nIn later years, Arrow helped design and build Pirates of the Caribbean, It’s a Small World, the Haunted Mansion, and the Matterhorn Bobsleds.",
+      "archiveId": "",
+      "image": "assets/images/history-notes/arrow-disneyland-tea-party-1955.jpg",
+      "caption": "The Mad Hatter’s Tea Party in the Mountain View *Register Leader*, July 1955",
+      "credit": "UP Telephoto",
+      "author": "",
+      "facebook": "https://www.facebook.com/MVHistory/posts/pfbid023tSGouDJovcP7JBPz28Q9uSDQrT5iddxmbwaqYy4U7kTfhZtfmuby6qcTK7uKQyjl"
+    }
+  ]
+}

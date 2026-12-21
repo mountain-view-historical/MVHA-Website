@@ -140,6 +140,40 @@ collections:
           - { name: note, label: One line about it, widget: text, required: false }
 
   # ------------------------------------------------------------------
+  # History notes — short, lasting pieces, most first posted on Facebook.
+  # ------------------------------------------------------------------
+  - name: history-notes
+    label: History notes
+    files:
+      - name: history-notes
+        label: History notes
+        file: data/history-notes.json
+        description: "Short pieces of local history, usually from our Facebook page. Announcements go in Events, and longer pieces in Articles."
+        fields:
+          - name: _comment
+            label: Note to editors
+            widget: hidden
+            default: "History notes: short, lasting pieces of local history, most of them first posted on our Facebook Page. One list; the page sorts them newest first by 'date' (the day the post appeared, YYYY-MM-DD). Not for announcements -- those belong in Events. For the picture, give either 'archiveId' (the short name of a photograph already on the Photos page, such as cmv_001005) or 'image' (an uploaded file we have the right to use), or neither."
+          - name: notes
+            label: Notes
+            label_singular: Note
+            widget: list
+            add_to_top: true
+            summary: '{{fields.title}} ({{fields.date}})'
+            fields:
+              - { name: id, label: Short name (no spaces), widget: string, pattern: ['^[a-z0-9-]+$', 'Lower-case letters, numbers and hyphens only'] }
+              - { name: title, label: Title, widget: string }
+              - { name: date, label: Date posted, widget: datetime, date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true }
+              - { name: topic, label: Topic, widget: select, options: ['Business & technology', 'Community & events', 'Early days & farming', 'People', 'Places & buildings'] }
+              - { name: text, label: The note, widget: text, hint: 'Leave a blank line between paragraphs. Leave out hashtags and "today is" openings, which go out of date.' }
+              - { name: archiveId, label: Photo already on the Photos page, widget: string, required: false, default: '', pattern: ['^[A-Za-z0-9_.-]*$', 'Just the short name, such as cmv_001005'], hint: 'Internet Archive photos only. Use the last part of the photo''s Internet Archive address — for example: cmv_001005. If this is filled in, the uploaded picture below is not used.' }
+              - { name: image, label: Or upload a picture, widget: image, required: false, default: '', hint: 'Only a picture we have the right to use.' }
+              - { name: caption, label: Caption, widget: string, required: false, default: '' }
+              - { name: credit, label: Credit, widget: string, required: false, default: '', hint: 'For example: Photo by Gene Tupper' }
+              - { name: author, label: Written by, widget: string, required: false, default: '' }
+              - { name: facebook, label: Link to the Facebook post, widget: string, required: false, default: '', hint: 'On Facebook, select the date of the post and copy the address.' }
+
+  # ------------------------------------------------------------------
   # Events — a single file with several lists inside it.
   # ------------------------------------------------------------------
   - name: events
