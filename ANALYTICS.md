@@ -70,7 +70,9 @@ the same report page.
 The password is kept in the Cloudflare dashboard, not in any file:
 Compute → Workers → **mvha-website** → Settings → Variables and Secrets →
 **SEARCH_REPORT_PASSWORD**. Anyone who can sign in to our Cloudflare account
-can see or change it.
+can change it, but nobody can read it there: once a secret is saved,
+Cloudflare hides it for good. So keep a copy somewhere safe, and note in the
+accounts register where it is. If everyone forgets it, set a new one.
 
 To change it: edit that secret, save, then go to the Worker's **Deployments**
 tab, click ⋯ on the newest version, and choose **Deploy**. Saving alone does
