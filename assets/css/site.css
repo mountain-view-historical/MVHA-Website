@@ -962,7 +962,7 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 .footer ul { list-style: none; padding: 0; margin: 0; font-size: .92rem; }
 .footer ul li { margin-bottom: .55rem; }
 .footer-logo { height: 40px; margin-bottom: 1.1rem; filter: brightness(0) invert(1); opacity: .9; }
-.footer-social { display: flex; gap: 1rem; margin-top: 1rem; font-size: .88rem; }
+.footer-social { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1rem; font-size: .88rem; }
 .footer-bottom {
   border-top: 1px solid rgba(255,255,255,.15);
   padding: 1.5rem 0; font-size: .84rem;

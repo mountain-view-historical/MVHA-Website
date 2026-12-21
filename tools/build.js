@@ -96,7 +96,9 @@ const SOCIAL = [
   ['Facebook', 'https://www.facebook.com/MVHistory'],
   ['Instagram', 'https://www.instagram.com/mountain_view_historical_'],
   ['X', 'https://x.com/MtnViewHistory/'],
-  ['YouTube', 'https://www.youtube.com/channel/UCAFiwAd-1vbl7DSoFTzEbZQ']
+  ['YouTube', 'https://www.youtube.com/channel/UCAFiwAd-1vbl7DSoFTzEbZQ'],
+  ['Nextdoor', 'https://nextdoor.com/page/mountain-view-historical-association-mountain-view-ca'],
+  ['Bluesky', 'https://bsky.app/profile/mvhistoricalassn.bsky.social']
 ];
 
 /* ---- Layout pieces ---- */
