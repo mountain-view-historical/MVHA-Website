@@ -24,7 +24,7 @@ The areas of Mountain View north of Central Expressway and south of El Camino Re
 Use the map to plan a walking or driving tour. Select any pin for more about that site.
 
 <div class="map-embed">
-  <iframe src="https://www.google.com/maps/d/embed?mid=1ny9QnDJgzKIuWTQYKVqJVSzkbsKLSkZd&amp;ehbc=2E312F" title="Map of historical landmarks in Mountain View" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <iframe src="https://www.google.com/maps/d/embed?mid=19oDhqb-H0ofeaNpNfj6PRGQX1BsqZOM&amp;ehbc=2E312F" title="Map of historical landmarks in Mountain View" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 </div>
 
 Or [join a guided walking tour](events.html).
