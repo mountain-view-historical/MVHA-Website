@@ -18,6 +18,13 @@ _to_delete/
 photo-export/
 mvha-photographs.zip
 
+# The finding-aid spreadsheets. Each one says which shelf its collection is on,
+# and the repository is public, so they stay on this Mac. Only
+# data/finding-aids.json, which leaves the shelf out, is published.
+tools/finding-aids/private/
+tools/finding-aids/source/
+*.xlsx
+
 # Board documents. The repository is public, so anything naming who holds
 # which account stays out of it.
 *.docx

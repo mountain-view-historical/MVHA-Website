@@ -1000,11 +1000,10 @@ function collectionListHtml(collections) {
   const rows = collections.map(c => `      <tr>
         <td class="fa-col-title"><a href="collections/${c.slug}.html">${escapeHtml(c.title)}</a>${c.significance ? `<span class="fa-col-note">${escapeHtml(c.significance)}</span>` : ''}</td>
         <td class="fa-col-extent">${collectionSummaryLine(c)}</td>
-        <td class="fa-col-loc">${escapeHtml(c.location || '')}</td>
       </tr>`).join('\n');
   return `<div class="dir-table fa-list">
     <table>
-      <thead><tr><th>Collection</th><th>Size and dates</th><th>Where it is kept</th></tr></thead>
+      <thead><tr><th>Collection</th><th>Size and dates</th></tr></thead>
       <tbody>
 ${rows}
       </tbody>
@@ -1025,7 +1024,6 @@ function collectionPage(c) {
   ].filter(([, v]) => v);
 
   const held = [
-    ['Where it is kept', c.location ? `<strong>${escapeHtml(c.location)}</strong>` : 'Ask the librarian'],
     ['Owned by', escapeHtml(c.ownerName || c.owner || '')],
     ['Given by', escapeHtml(c.donor || '')],
     ['Accession number', escapeHtml(c.accession || '')],
@@ -1079,7 +1077,7 @@ ${b.items.map(i => `          <tr>${cols.map(([k]) => `<td class="fa-${k}">${cel
       </div>
       <div class="callout fa-visit">
         <h3>Seeing it in person</h3>
-        <p>This collection is kept at the Mountain View Public Library and is not on open shelves. Ask the librarian at the <a href="history-center.html">History Center</a> to bring it out, and give them the location and box number below&mdash;it saves them a search.</p>
+        <p>This collection is kept at the Mountain View Public Library and is not on open shelves. Ask the librarian at the <a href="history-center.html">History Center</a> to bring it out, and give them the name of the collection and the box number.</p>
     ${dl(held)}
       </div>
     </div>
@@ -1249,8 +1247,7 @@ if (collections.length) {
   }
 
   for (const c of collections) {
-    const description = (c.significance || c.scope || `What is in the ${c.title}, box by box.`)
-      + (c.location ? ` Kept at the Mountain View History Center: ${c.location}.` : '');
+    const description = (c.significance || c.scope || `What is in the ${c.title}, box by box.`);
     fs.writeFileSync(path.join(COLLECTIONS_DIR, c.slug + '.html'), layout({
       title: c.title,
       description: escapeHtml(description),

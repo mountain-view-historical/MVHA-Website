@@ -111,7 +111,7 @@ async function render(page, query, patch) {
   check('undated pictures can be filtered for',
     [...doc.querySelectorAll('[data-archive-decade] option')].some(o => o.value === 'unknown'));
   check('topic dropdown merges both files', doc.querySelectorAll('[data-archive-topic] option').length === 16);
-  check('collection dropdown populated', doc.querySelectorAll('[data-archive-collection] option').length === 3);
+  check('no filter by owner', !doc.querySelector('[data-archive-collection]'));
   check('counts every match, not just the ones drawn',
     /Showing 60 of 1,340 photographs/.test(doc.querySelector('[data-archive-count]').textContent),
     doc.querySelector('[data-archive-count]').textContent);

@@ -429,7 +429,6 @@
     const qInput = $('[data-archive-search]');
     const decadeSel = $('[data-archive-decade]');
     const topicSel = $('[data-archive-topic]');
-    const placeSel = $('[data-archive-collection]');
     const counter = $('[data-archive-count]');
     const moreWrap = $('[data-gallery-more]');
     const notice = $('[data-archive-note]');
@@ -465,17 +464,12 @@
     }
     /* Which collection holds a photograph is a different question from who took
        it: photos.json may carry a photographer's credit, and everything in it
-       belongs to the Association. */
+       belongs to the Association. It is shown in the credit under each
+       photograph; there is no filter for it, because visitors ask for all of
+       them at the same desk. */
     const OURS = 'Mountain View Historical Association';
     photos.forEach(function (p) { if (!p.collection) p.collection = OURS; });
 
-    if (placeSel) {
-      const places = Array.from(new Set(photos.map(function (p) { return p.collection; })))
-        .filter(Boolean).sort();
-      placeSel.insertAdjacentHTML('beforeend', places.map(function (c) {
-        return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
-      }).join(''));
-    }
     if (notice && ia && ia.oralHistories) {
       notice.innerHTML = 'The same collections hold recorded oral history interviews, which are not photographs and so are not listed here. ' +
         '<a href="' + BASE + 'oral-histories.html">See the list and listen to them</a>.';
@@ -516,13 +510,11 @@
       const terms = searchTerms(qInput && qInput.value);
       const dec = (decadeSel && decadeSel.value) || '';
       const top = (topicSel && topicSel.value) || '';
-      const place = (placeSel && placeSel.value) || '';
 
       visible = photos.filter(function (p) {
         if (dec === 'unknown') { if (typeof p.decade === 'number') return false; }
         else if (dec && String(p.decade) !== dec) return false;
         if (top && p.topic !== top) return false;
-        if (place && p.collection !== place) return false;
         if (terms.length && !matchesTerms(p.hay, terms)) return false;
         return true;
       });
@@ -534,7 +526,6 @@
     if (qInput) qInput.addEventListener('input', apply);
     if (decadeSel) decadeSel.addEventListener('change', apply);
     if (topicSel) topicSel.addEventListener('change', apply);
-    if (placeSel) placeSel.addEventListener('change', apply);
     if (moreWrap) {
       moreWrap.addEventListener('click', function (e) {
         if (!e.target.closest('[data-more]')) return;
@@ -556,21 +547,82 @@
     const boxText = $('[data-lb-text]', box);
     const boxLink = $('[data-lb-link]', box);
     const boxCredit = $('[data-lb-credit]', box);
+    const boxLoading = $('[data-lb-loading]', box);
     let current = 0;
+    let turn = 0;
     let lastFocus = null;
+
+    /* Fetch a picture out of sight, and say when it has arrived. */
+    function fetchPicture(src, ready, failed) {
+      const im = new Image();
+      im.onload = function () { ready(src); };
+      im.onerror = function () { if (failed) failed(); };
+      im.src = src;
+    }
+
+    /* A browser keeps showing the old picture until the new one has arrived,
+       which can take seconds from the Internet Archive -- and all that time
+       the new caption would sit under the wrong photograph. So the old picture
+       is hidden at once, the small copy is shown as soon as it is here, and
+       the large one replaces it when it is ready.
+
+       "turn" counts the photographs asked for. A picture that arrives after
+       the visitor has moved on belongs to an earlier turn and is ignored.
+
+       The Archive serves a large copy under a predictable address, but a
+       handful of items are filed differently. If the large copy does not load,
+       the small one stays. */
+    function showPicture(p, next) {
+      const mine = ++turn;
+      let small = false, settled = false;
+      const large = p.full || p.src;
+
+      boxImg.classList.add('is-waiting');
+      boxImg.alt = p.title;
+      boxLoading.textContent = 'Loading the photograph…';
+      boxLoading.hidden = false;
+
+      function put(src, preview) {
+        boxImg.src = src;
+        boxImg.classList.toggle('is-preview', preview);
+        boxImg.classList.remove('is-waiting');
+      }
+      function giveUp() {
+        boxLoading.textContent = 'This photograph could not be loaded.' +
+          (p.link ? ' Try the link to the Internet Archive below.' : '');
+        boxLoading.hidden = false;
+      }
+
+      if (large !== p.src) {
+        fetchPicture(p.src, function (src) {
+          if (mine !== turn) return;
+          small = true;
+          if (settled === 'large') return;
+          put(src, !settled);
+          if (settled) boxLoading.hidden = true;
+        });
+      }
+      fetchPicture(large, function (src) {
+        if (mine !== turn) return;
+        settled = 'large';
+        put(src, false);
+        boxLoading.hidden = true;
+        // Have the next one ready, since most people go on to it.
+        if (next && next !== p) fetchPicture(next.full || next.src, function () {});
+      }, function () {
+        if (mine !== turn) return;
+        settled = 'failed';
+        boxImg.classList.remove('is-preview');
+        if (small) boxLoading.hidden = true; else giveUp();
+      });
+    }
 
     function show(i) {
       if (!visible.length) return;
       current = (i + visible.length) % visible.length;
       const p = visible[current];
 
-      /* The Archive serves a large copy under a predictable address, but a
-         handful of items are filed differently. If the large copy does not
-         load, fall back to the thumbnail rather than showing a broken frame --
-         the link below it always goes to the item itself. */
-      boxImg.onerror = function () { boxImg.onerror = null; boxImg.src = p.src; };
-      boxImg.src = p.full || p.src;
-      boxImg.alt = p.title;
+      showPicture(p, visible[(current + 1) % visible.length]);
       boxTitle.textContent = p.title;
       boxText.innerHTML = [esc(p.date), rich(p.caption)].filter(Boolean).join(' — ');
       if (boxCredit) {
@@ -590,6 +642,7 @@
     }
 
     function hide() {
+      turn++;   // anything still on its way is no longer wanted
       box.classList.remove('is-open');
       document.body.style.overflow = '';
       if (lastFocus) lastFocus.focus();
@@ -1873,8 +1926,8 @@
      collections.html lists every collection already, built from
      data/finding-aids.json. This adds the search box: it looks through
      every item in every box and shows the matches grouped by collection,
-     each with its box number and shelf location -- what a visitor needs
-     to ask the librarian for it.
+     each with its box number -- what a visitor needs to ask the
+     librarian for it.
 
      Each item is searched together with the name of its collection, so
      "Ames photo" finds the photographs in the Ames Family Archives.
@@ -1994,10 +2047,9 @@
           : '';
         return '<div class="dir-group fa-group">' +
           '<h3><a href="' + url + '">' + mark(c.title, terms) + '</a></h3>' +
-          '<p class="dir-group-meta">' +
-            (g.items.length ? g.items.length + ' matching item' + (g.items.length === 1 ? '' : 's') + ' · ' : '') +
-            (c.location ? 'Kept at ' + esc(c.location) : 'Ask the librarian where it is kept') +
-          '</p>' + note +
+          (g.items.length
+            ? '<p class="dir-group-meta">' + g.items.length + ' matching item' + (g.items.length === 1 ? '' : 's') + '</p>'
+            : '') + note +
           (rows ? '<div class="dir-table"><table><tbody>' + rows + '</tbody></table></div>' : '') +
           more +
         '</div>';
@@ -2037,6 +2089,17 @@
 
     const input = $('[data-search-input]');
     const summary = $('[data-search-summary]');
+    const bar = $('[data-search-bar]');
+    const sortWrap = $('[data-search-sort-wrap]');
+    const sortSel = $('[data-search-sort]');
+    const sortNote = $('[data-search-sort-note]');
+
+    /* The year a result belongs to, for sorting by date: the first four-digit
+       year in its date as written, or its decade if that is all we have. */
+    function yearIn(date, decade) {
+      const m = /\b(1[5-9]|20)\d\d/.exec(String(date || ''));
+      return m ? Number(m[0]) : (typeof decade === 'number' ? decade : null);
+    }
 
     const [pagesData, photosData, timelineData, newsData, articlesData] = await Promise.all([
       loadData('pages'), loadData('photos'), loadData('timeline'), loadData('newsletters'),
@@ -2070,7 +2133,7 @@
     function indexPhotos(list) {
       (list || []).forEach(function (p) {
         index.push({
-          kind: 'Photograph', title: p.title, url: BASE + 'archive.html?photo=' + encodeURIComponent(p.id),
+          kind: 'Photograph', year: yearIn(p.date, p.decade), title: p.title, url: BASE + 'archive.html?photo=' + encodeURIComponent(p.id),
           snippet: [p.date, plain(p.caption)].filter(Boolean).join(' — '),
           haystack: (p.title + ' ' + plain(p.caption) + ' ' + (p.date || '') + ' ' + p.topic).toLowerCase()
         });
@@ -2083,7 +2146,7 @@
     if (articlesData) {
       (articlesData.articles || []).forEach(function (a) {
         index.push({
-          kind: 'Article', title: a.title, url: BASE + a.url,
+          kind: 'Article', year: yearIn(a.date), title: a.title, url: BASE + a.url,
           fullText: a.text || '',
           snippet: a.summary,
           haystack: (a.title + ' ' + a.summary + ' ' + (a.author || '') + ' ' + (a.text || '')).toLowerCase()
@@ -2094,7 +2157,7 @@
     if (notesData) {
       (notesData.notes || []).forEach(function (n) {
         index.push({
-          kind: 'History note', title: n.title,
+          kind: 'History note', year: yearIn(n.date), title: n.title,
           url: BASE + 'history-notes.html#' + encodeURIComponent(n.id),
           fullText: plain(n.text), snippet: plain(n.text).slice(0, 180),
           haystack: [n.title, plain(n.text), plain(n.caption), n.credit, n.author, n.topic]
@@ -2105,7 +2168,7 @@
     if (timelineData) {
       (timelineData.entries || []).forEach(function (t) {
         index.push({
-          kind: 'Timeline', title: t.year + ' — ' + t.title, url: BASE + 'timeline.html',
+          kind: 'Timeline', year: t.sort || yearIn(t.year), title: t.year + ' — ' + t.title, url: BASE + 'timeline.html',
           snippet: plain(t.text), haystack: (t.year + ' ' + t.title + ' ' + plain(t.text)).toLowerCase()
         });
       });
@@ -2114,7 +2177,7 @@
       (newsData.issues || []).forEach(function (n) {
         var body = (n.text || '') + ' ' + (n.highlights || []).join(' ');
         index.push({
-          kind: 'Newsletter',
+          kind: 'Newsletter', year: yearIn(n.date || n.title),
           title: 'Mountain ReView — ' + n.title,
           url: n.url,
           external: true,
@@ -2134,7 +2197,7 @@
       (oralData.interviews || []).forEach(function (o) {
         const community = communities[o.community] || '';
         index.push({
-          kind: 'Oral history', title: 'Interview with ' + o.name,
+          kind: 'Oral history', year: yearIn(o.date), title: 'Interview with ' + o.name,
           url: BASE + 'oral-histories.html#' + o.id,
           snippet: ['Recorded interview', community, o.date, o.note].filter(Boolean).join(' — '),
           haystack: ('oral history recorded interview with ' + o.name + ' ' + (o.date || '') + ' ' + (o.note || '') + ' ' + community).toLowerCase()
@@ -2142,7 +2205,7 @@
       });
       (oralData.talks || []).forEach(function (t) {
         index.push({
-          kind: 'Oral history', title: t.title,
+          kind: 'Oral history', year: yearIn(t.date), title: t.title,
           url: BASE + 'oral-histories.html#' + t.id,
           snippet: ['Recorded talk', t.speaker, t.date].filter(Boolean).join(' — '),
           haystack: ('recorded talk ' + t.title + ' ' + t.speaker + ' ' + (t.date || '') + ' ' + (communities[t.community] || '')).toLowerCase()
@@ -2164,8 +2227,7 @@
         index.push({
           kind: 'Finding aid', title: c.title, url: BASE + 'collections/' + c.slug + '.html',
           fullText: fullText,
-          snippet: [c.extent, c.location ? 'kept at ' + c.location : ''].filter(Boolean).join(', ') +
-            (about ? ' — ' + about : ''),
+          snippet: [c.extent, about].filter(Boolean).join(' — '),
           haystack: ('collection finding aid ' + c.title + ' ' + about + ' ' + fullText).toLowerCase()
         });
       });
@@ -2244,15 +2306,19 @@
         $$('[data-count-for]').forEach(function (el) {
           const n = index.filter(function (i) { return i.kind === el.dataset.countFor; }).length;
           el.textContent = n.toLocaleString();
+          el.closest('.source').classList.remove('is-empty');
         });
         /* Nothing typed yet, so nothing to say: the examples in the search
            box itself already show what to try. The line is hidden rather
            than merely emptied, so it leaves no gap above the results. */
-        if (summary) { summary.textContent = ''; summary.hidden = true; }
+        if (summary) summary.textContent = '';
+        if (bar) bar.hidden = true;
+        if (sortNote) sortNote.hidden = true;
         return;
       }
 
       const terms = searchTerms(q);
+      const order = (sortSel && sortSel.value) || 'best';
 
       // Score everything first, so the per-source counts stay honest even for
       // sources the visitor has switched off.
@@ -2275,11 +2341,27 @@
 
       const hits = scored
         .filter(function (h) { return active.has(h.item.kind); })
-        .sort(function (a, b) { return b.score - a.score; });
+        .sort(function (a, b) {
+          if (order !== 'best') {
+            // Anything with no date goes last, whichever way round.
+            const ay = a.item.year, by = b.item.year;
+            if (!ay !== !by) return ay ? -1 : 1;
+            if (ay && by && ay !== by) return order === 'new' ? by - ay : ay - by;
+          }
+          return b.score - a.score;
+        });
       logSearch('site', query, scored.length);
+      if (sortNote) {
+        const undated = hits.filter(function (h) { return !h.item.year; }).length;
+        sortNote.hidden = order === 'best' || !undated || undated === hits.length;
+        sortNote.textContent = undated === 1
+          ? 'One result has no date and is listed last.'
+          : undated.toLocaleString() + ' results have no date and are listed last.';
+      }
 
       if (summary) {
-        summary.hidden = false;
+        if (bar) bar.hidden = false;
+        if (sortWrap) sortWrap.hidden = hits.length < 2;
         const hidden = scored.length - hits.length;
         if (hits.length) {
           summary.textContent = hits.length + ' result' + (hits.length === 1 ? '' : 's') +
@@ -2306,7 +2388,7 @@
           '<p>' + highlight(snippet, terms) + '</p>' +
         '</li>';
       }).join('') + (hits.length > LIMIT
-        ? '<li class="more-results">Showing the best ' + LIMIT + ' of ' + hits.length +
+        ? '<li class="more-results">Showing the ' + ({ best: 'best ', new: 'newest ', old: 'oldest ' })[order] + LIMIT + ' of ' + hits.length +
           ' matches—add another word to narrow it down.</li>'
         : '');
     }
@@ -2318,6 +2400,7 @@
       input.addEventListener('input', function () { run(input.value); });
       input.focus();
     }
+    if (sortSel) sortSel.addEventListener('change', function () { run(input ? input.value : ''); });
     run(initial);
   })();
 

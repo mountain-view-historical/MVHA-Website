@@ -513,6 +513,15 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 .lightbox.is-open { display: flex; }
 .lightbox-inner { max-width: 1100px; width: 100%; max-height: 100%; overflow-y: auto; }
 .lightbox img { max-height: 72vh; width: auto; max-width: 100%; margin: 0 auto; border-radius: var(--radius); }
+/* While a photograph is on its way: nothing, then the small copy enlarged. */
+.lightbox-frame { position: relative; min-height: 6rem; }
+.lightbox-frame img.is-waiting { visibility: hidden; }
+.lightbox-frame img.is-preview { height: 72vh; object-fit: contain; }
+.lightbox-loading {
+  position: absolute; left: 50%; bottom: 1rem; transform: translateX(-50%); margin: 0;
+  background: rgba(20,18,16,.85); color: #fff; font-size: .9rem;
+  padding: .5rem 1rem; border-radius: var(--radius); text-align: center;
+}
 .lightbox-caption { color: #e8e2d8; text-align: center; margin-top: 1.25rem; }
 .lightbox-caption h3 { color: #fff; font-size: 1.2rem; margin-bottom: .3rem; }
 .lightbox-caption p { font-size: .92rem; color: #b9b2a7; margin: 0; }
@@ -878,7 +887,6 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 .fa-list .fa-col-title a { font-weight: 600; }
 .fa-col-note { display: block; font-size: .85rem; color: var(--ink-soft); margin-top: .15rem; }
 .fa-col-extent { width: 210px; color: var(--ink-soft); }
-.fa-col-loc { width: 230px; color: var(--ink-soft); }
 
 .fa-group h3 a { text-decoration: none; }
 .fa-group h3 mark, .fa-group td mark, .fa-about mark { background: #fbeaba; color: inherit; border-radius: 2px; padding: 0 .1em; }
@@ -961,6 +969,16 @@ blockquote cite { display: block; margin-top: .6rem; font-size: .9rem; font-styl
 }
 .source:has(input:checked) .source-count { background: rgba(255,255,255,.7); color: var(--green-dark); }
 .source.is-empty { opacity: .5; }
+
+.search-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; margin-top: 1.25rem; }
+.search-bar[hidden], .search-sort[hidden] { display: none; }
+.search-bar .result-count { margin: 0; padding: 0; }
+.search-sort { display: flex; align-items: center; gap: .5rem; font-size: .88rem; color: var(--ink-faint); }
+.search-sort select {
+  font: inherit; padding: .35rem .6rem; color: var(--ink); background: var(--card);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+}
+.search-sort-note { font-size: .85rem; color: var(--ink-faint); margin: .5rem 0 0; }
 
 .search-results p { font-size: .94rem; color: var(--ink-soft); margin: 0; }
 .search-results mark { background: #fbeaba; color: inherit; padding: 0 .1em; }

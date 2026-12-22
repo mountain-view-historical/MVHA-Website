@@ -295,7 +295,8 @@ if (!fs.existsSync(faPath)) {
     slugsSeen.add(c.slug);
     if (!Array.isArray(c.boxes)) fail(`finding aid ${c.slug} has no box list`);
     items += (c.boxes || []).reduce((n, b) => n + b.items.length, 0);
-    if (!c.location) warn(`finding aid "${c.title}" says nothing about where it is kept`);
+    // Storage locations are kept off the public site, at the librarian's request.
+    if (c.location) fail(`finding aid "${c.title}" gives its storage location, which must not be published`);
   }
   const dir = path.join(ROOT, 'collections');
   const built = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.html')) : [];

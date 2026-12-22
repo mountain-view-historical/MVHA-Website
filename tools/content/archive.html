@@ -10,7 +10,7 @@
   <div class="wrap">
     <p class="breadcrumb"><a href="index.html">Home</a><span>&rsaquo;</span>Photos</p>
     <h1>Photos</h1>
-    <p>More than 1,300 photographs of Mountain View, from our own collection and from the Mountain View Public Library. Search by keyword, or narrow by decade, topic, and collection. Select any photograph to see it larger.</p>
+    <p>More than 1,300 photographs of Mountain View, from our own collection and from the Mountain View Public Library. Search by keyword, or narrow by decade and topic. Select any photograph to see it larger.</p>
   </div>
 </section>
 
@@ -32,12 +32,6 @@
         <label for="archive-topic">Topic</label>
         <select id="archive-topic" data-archive-topic>
           <option value="">All topics</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="archive-collection">Collection</label>
-        <select id="archive-collection" data-archive-collection>
-          <option value="">All collections</option>
         </select>
       </div>
       <p class="result-count" data-archive-count></p>
@@ -85,7 +79,10 @@
   <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous photograph">&lsaquo;</button>
   <button class="lightbox-nav lightbox-next" type="button" aria-label="Next photograph">&rsaquo;</button>
   <div class="lightbox-inner">
-    <img data-lb-img src="" alt="">
+    <div class="lightbox-frame">
+      <img data-lb-img alt="">
+      <p class="lightbox-loading" data-lb-loading role="status" hidden></p>
+    </div>
     <div class="lightbox-caption">
       <h3 data-lb-title></h3>
       <p data-lb-text></p>
