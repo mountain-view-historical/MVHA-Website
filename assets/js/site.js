@@ -364,6 +364,66 @@
   })();
 
   /* ====================================================================
+     3b. Sharper previews of Internet Archive photographs
+     --------------------------------------------------------------------
+     The Archive's ready-made preview is only 180 pixels wide, which looks
+     blurred in our cards. Its image service will make one 600 pixels wide,
+     but takes a second or so. So the small one is shown first, and changed
+     for the larger one when that arrives -- only for pictures on or near the
+     screen, and a few at a time, to go easy on the Archive. If the larger
+     one does not come, the small one simply stays.
+     ==================================================================== */
+
+  const sharper = {};   // small preview's address -> larger one, once loaded
+
+  const sharpenPreviews = (function () {
+    const saving = navigator.connection && navigator.connection.saveData;
+    if (typeof IntersectionObserver !== 'function' || saving) return function () {};
+
+    const AT_ONCE = 4;
+    const waiting = [];
+    let busy = 0;
+
+    function next() {
+      while (busy < AT_ONCE && waiting.length) {
+        const img = waiting.shift();
+        if (!img.isConnected) continue;      // filtered away since
+        busy++;
+        const small = img.getAttribute('src');
+        const id = small.split('/').pop();
+        const file = img.dataset.file || id + '_access.jpg';
+        const large = 'https://iiif.archive.org/image/iiif/3/' + id + '%2F' + file + '/full/600,/0/default.jpg';
+        const im = new Image();
+        im.onload = function () {
+          sharper[small] = large;
+          if (img.getAttribute('src') === small) img.src = large;
+          busy--; next();
+        };
+        im.onerror = function () { busy--; next(); };
+        im.src = large;
+      }
+    }
+
+    const watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        watcher.unobserve(e.target);
+        waiting.push(e.target);
+      });
+      next();
+    }, { rootMargin: '300px' });
+
+    return function (root) {
+      $$('img[src^="https://archive.org/services/img/"]', root).forEach(function (img) {
+        watcher.observe(img);
+      });
+    };
+  })();
+
+  // Previews the build wrote into the page, such as an article's related photographs.
+  sharpenPreviews(document);
+
+  /* ====================================================================
      4. Photo archive: filtering + lightbox
      ==================================================================== */
 
@@ -392,6 +452,7 @@
         caption: p.caption, collection: p.collection, creator: p.creator || '',
         rights: p.pd ? 'Public domain. No restrictions on use.' : 'Copyright status unknown.',
         src: base + 'services/img/' + p.id,
+        file: p.id + (p.many ? '_f00001' : '') + '_access.jpg',
         full: base + 'download/' + p.id + '/' + p.id + (p.many ? '_f00001' : '') + '_access.jpg',
         link: base + 'details/' + p.id
       };
@@ -477,7 +538,8 @@
 
     function card(p, i) {
       return '<button type="button" class="photo" data-index="' + i + '" data-id="' + esc(p.id) + '">' +
-        '<span class="photo-img"><img src="' + esc(p.src) + '" alt="' + esc(p.title) + '" loading="lazy"></span>' +
+        '<span class="photo-img"><img src="' + esc(sharper[p.src] || p.src) + '"' +
+          (p.file ? ' data-file="' + esc(p.file) + '"' : '') + ' alt="' + esc(p.title) + '" loading="lazy"></span>' +
         '<span class="photo-meta">' +
           '<span class="date">' + esc(p.date || 'Date unknown') + '</span>' +
           '<h3>' + esc(p.title) + '</h3>' +
@@ -504,6 +566,7 @@
             count(Math.min(PAGE, left)) + ' more</button>'
           : '';
       }
+      sharpenPreviews(mount);
     }
 
     function apply() {
@@ -594,7 +657,7 @@
       }
 
       if (large !== p.src) {
-        fetchPicture(p.src, function (src) {
+        fetchPicture(sharper[p.src] || p.src, function (src) {
           if (mine !== turn) return;
           small = true;
           if (settled === 'large') return;
