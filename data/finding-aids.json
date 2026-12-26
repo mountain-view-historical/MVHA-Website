@@ -473,6 +473,50 @@
    "count": 11
   },
   {
+   "slug": "bates-family-archives",
+   "repository": "Mountain View History Center",
+   "title": "Bates Family Archives",
+   "creator": "various",
+   "dates": "1906",
+   "place": "Mountain View",
+   "significance": "Members of the Bates family lived in Mountain View from the late 1800s until at least 1936. Flora Bates was born on May 27, 1859 in Union, Wisconsin. (Throne gives the year as 1858.) Flora was the ninth and last child of Asahel Warren and his wife Eliza. Asahel was born in New York and Eliza in Vermont. The family moved quite a bit over the course of their lives. Two children, Warren and Hellen, were born in Pennsylvania; five children, Abner, Nancy, Mortipher, Netti, and Kate were born in Ohio; and two children, Frank and Flora, were born in Wisconsin. Shortly after Flora’s birth the family moved to Fredericksburg, Iowa, a town which had been first settled only a few years before.\nFlora was married to William Bates on March 13, 1878 in Fredericksburg, Iowa. Flora and William’s son Warren was born in Fredericksburg on January 6, 1880. According to the 1880 census, Flora and William were living in Burr Oak, Kansas. Their street in Burr Oak was enumerated on June 18, 1880, so they must have moved from Iowa to Kansas shortly after Warren’s birth. They were still in Burr Oak when daughter Bessie was born in 1888. By the 1900 census they are living in Fremont Judicial Township, California. Available public records do not make clear when the family moved to California. According to the census records for 1910, 1920, and 1930 Flora was living with her family on View Street in downtown Mountain View. William died in California in 1918. Flora died on March 12, 1936 in Santa Clara and was buried in Palo Alto.",
+   "extent": "1 box",
+   "scope": "This scrapbook contains over 150 black-and-white photos. There are 36 photos of individuals, 60 group photos, 23 photos of people and their carriages, and 24 photos of animals and people. None of the photos of people are labeled, but page 8 shows a family portrait with Floar, her husband William, son Warren, and daughter Besse. There are at least 3 photos showing damage from the 1906 earthquake. There are a number of photos of homes and businesses as well. Photos of these businesses include: the Capital Saloon, the Pacific Press, Lovejoy's Candy Factory, H.D. Farr Livery Stable, Century Electric Company, and Parkinson Lumber & Hardware.",
+   "subjects": "Mountain View photos, Mountain View families",
+   "owner": "MVHA",
+   "donor": "Mr. Paul Warren Throne, descendant of Flora Bates",
+   "accession": "2025-xx-xxx",
+   "access": "None",
+   "language": "English",
+   "archivist": "David Burzillo",
+   "created": "Nov 24, 2026",
+   "ownerName": "Mountain View Historical Association",
+   "source": "BatesFamily_findingaid.xlsx",
+   "boxes": [
+    {
+     "box": "Box 1",
+     "items": [
+      {
+       "d": "Donor letter from original donation",
+       "dates": "Jun 11, 2025",
+       "container": "Item donation form"
+      },
+      {
+       "d": "Description of Bates Family by donor, including a brief family history and photographs with names of individuals",
+       "dates": "Jun 11, 2025",
+       "container": "typed letter"
+      },
+      {
+       "d": "Scrapbook: 156 black-and-white photographs of individuals, groups, and buildings pasted onto 32 pages. Individuals in photos are not identified, but the donor noted that the photo on page 8 shows Flora, her husband William, and her children Warren and Bessie. Photos images circa 1906.",
+       "dates": "1906",
+       "container": "scrapbook"
+      }
+     ]
+    }
+   ],
+   "count": 3
+  },
+  {
    "slug": "campbell-family-archives",
    "repository": "Mountain View History Center",
    "title": "Campbell Family Archives",
