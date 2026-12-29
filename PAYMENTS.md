@@ -97,13 +97,19 @@ to the Donate page. That was the board's choice.
 
 **What the form asks**, copied from the old website's form:
 
-- Whether this is a new membership or a renewal
+- Whether this is a new membership, a renewal, or an upgrade to Lifetime
 - Names of other household members (asked for Household only)
 - Newsletter preference: digital, print, both, or none
 - Interest in volunteering or serving on the board
 - Phone number (optional)
 
 Name, email, and mailing address are collected by Zeffy anyway.
+
+**The paper form.** People who pay by check print a PDF with the same
+questions, linked from the Membership page. It is
+`assets/documents/MVHA-Membership-Form.pdf`. If a price or a question changes
+on Zeffy, change the PDF too, and keep the same file name so the link still
+works.
 
 **Notifications.** The Membership Chair gets an email for every new
 membership. Anyone else can be added later, under the form's settings →
