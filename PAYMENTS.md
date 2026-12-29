@@ -79,7 +79,7 @@ One form offers both levels.
 - **Household, $30.** Set to renew **yearly on a specific date: December 31.**
   Everyone's membership ends on the same day, which makes the list easy to
   keep.
-- **Lifetime, $300.** No expiration.
+- **Lifetime, $300.** No expiration. Covers one person, not a household.
 
 **Joining late in the year.** Zeffy carries a new member over to the
 following year if they join within three months of the end date. So anyone
@@ -98,7 +98,7 @@ to the Donate page. That was the board's choice.
 **What the form asks**, copied from the old website's form:
 
 - Whether this is a new membership or a renewal
-- Names of other household members
+- Names of other household members (asked for Household only)
 - Newsletter preference: digital, print, both, or none
 - Interest in volunteering or serving on the board
 - Phone number (optional)
